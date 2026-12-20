@@ -35,14 +35,14 @@ const InstanceEmailPage = observer(function InstanceEmailPage(_props: Route.Comp
         await disableEmail();
         setIsSMTPEnabled(false);
         setToast({
-          title: "Email feature disabled",
-          message: "Email feature has been disabled",
+          title: "Recurso de e-mail desativado",
+          message: "O recurso de e-mail foi desativado",
           type: "success",
         });
       } catch (_error) {
         setToast({
-          title: "Error disabling email",
-          message: "Failed to disable email feature. Please try again.",
+          title: "Erro ao desativar o e-mail",
+          message: "Não foi possível desativar o recurso de e-mail. Tente novamente.",
           type: "error",
         });
       } finally {
@@ -61,13 +61,13 @@ const InstanceEmailPage = observer(function InstanceEmailPage(_props: Route.Comp
   return (
     <PageWrapper
       header={{
-        title: "Secure emails from your own instance",
+        title: "E-mails seguros a partir da sua própria instância",
         description: (
           <>
-            Plane can send useful emails to you and your users from your own instance without talking to the Internet.
+            O Plane pode enviar e-mails úteis para você e seus usuários a partir da sua própria instância, sem depender da internet.
             <div className="text-body-xs-regular text-tertiary">
-              Set it up below and please test your settings before you save them.&nbsp;
-              <span className="text-danger-primary">Misconfigs can lead to email bounces and errors.</span>
+              Configure abaixo e teste as configurações antes de salvar.&nbsp;
+              <span className="text-danger-primary">Configurações erradas podem causar devolução de e-mails e erros.</span>
             </div>
           </>
         ),
@@ -77,7 +77,7 @@ const InstanceEmailPage = observer(function InstanceEmailPage(_props: Route.Comp
           </Skeleton>
         ) : (
           <Switch
-            aria-label="Enable SMTP email"
+            aria-label="Ativar e-mail via SMTP"
             checked={isSMTPEnabled}
             onCheckedChange={handleToggle}
             size="sm"
@@ -105,6 +105,6 @@ const InstanceEmailPage = observer(function InstanceEmailPage(_props: Route.Comp
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "Email Settings - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: "Configurações de e-mail - God Mode" }];
 
 export default InstanceEmailPage;

@@ -121,9 +121,9 @@ export const BaseCalendarRoot = observer(function BaseCalendarRoot(props: IBaseC
       updateIssue
     ).catch((err) => {
       setToast({
-        title: "Error!",
+        title: "Erro!",
         type: "error",
-        message: err?.detail ?? "Failed to perform this action",
+        message: err?.detail ?? "Não foi possível realizar esta ação",
       });
     });
   };

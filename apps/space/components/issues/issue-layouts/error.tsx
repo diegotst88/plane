@@ -14,8 +14,8 @@ export function SomethingWentWrongError() {
         align="center"
         assetKey="server-error"
         assetClassName="size-40"
-        title="Oops! Something went wrong."
-        description="The public board does not exist. Please check the URL."
+        title="Ops! Algo deu errado."
+        description="O quadro público não existe. Confira a URL."
       />
     </div>
   );

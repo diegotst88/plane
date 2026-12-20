@@ -240,7 +240,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
           ref={setModalRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Fullscreen image viewer"
+          aria-label="Visualizador de imagem em tela cheia"
           onKeyDown={handleKeyDown}
           onMouseDown={(e) => {
             if (e.target !== modalRef.current) return;
@@ -255,7 +255,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
               type="button"
               variant="secondary"
               size="md"
-              aria-label="Close image viewer"
+              aria-label="Fechar visualizador de imagem"
               showTooltip={false}
               icon={<Icon icon={CloseOutline} />}
               onClick={handleClose}
@@ -264,7 +264,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
           <img
             ref={setImageRef}
             src={src}
-            alt="Preview"
+            alt="Pré-visualizar"
             className="read-only-image rounded-lg"
             style={{
               width: `${widthInNumber * initialMagnification}px`,
@@ -279,8 +279,8 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
             onMouseDown={handleMouseDown}
           />
           <div className="fixed bottom-10 left-1/2 z-10 -translate-x-1/2">
-            <Toolbar size="md" elevation="raised" role="group" aria-label="Image viewer controls">
-              <ToolbarGroup role="group" aria-label="Image zoom">
+            <Toolbar size="md" elevation="raised" role="group" aria-label="Controles do visualizador de imagem">
+              <ToolbarGroup role="group" aria-label="Zoom da imagem">
                 <ToolbarButton
                   type="button"
                   size="md"
@@ -293,7 +293,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
                     handleMagnification("decrease");
                   }}
                   disabled={magnification <= MIN_ZOOM}
-                  aria-label="Zoom out"
+                  aria-label="Diminuir zoom"
                 >
                   <Icon icon={MinusOutline} />
                 </ToolbarButton>
@@ -312,7 +312,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
                     handleMagnification("increase");
                   }}
                   disabled={magnification >= MAX_ZOOM}
-                  aria-label="Zoom in"
+                  aria-label="Aumentar zoom"
                 >
                   <Icon icon={AddOutline} />
                 </ToolbarButton>
@@ -324,7 +324,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
                   size="md"
                   labeled={false}
                   onClick={() => openImageInNewTab(downloadSrc)}
-                  aria-label="Download image"
+                  aria-label="Baixar imagem"
                 >
                   <Icon icon={DownloadOutline} />
                 </ToolbarButton>
@@ -335,7 +335,7 @@ function ImageFullScreenModalWithoutPortal(props: Props) {
                   size="md"
                   labeled={false}
                   onClick={() => openImageInNewTab(src)}
-                  aria-label="Open image in new tab"
+                  aria-label="Abrir imagem em nova aba"
                 >
                   <Icon icon={NewTabOutline} />
                 </ToolbarButton>

@@ -47,18 +47,18 @@ export function InstanceGoogleConfigForm(props: Props) {
     {
       key: "GOOGLE_CLIENT_ID",
       type: "text",
-      label: "Client ID",
+      label: "ID do cliente",
       description: (
         <>
-          Your client ID lives in your Google API Console.{" "}
+          Seu client ID fica no Google API Console.{" "}
           <a
             href="https://developers.google.com/identity/protocols/oauth2/javascript-implicit-flow#creatingcred"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Google OAuth client ID documentation"
+            aria-label="Documentação do ID do cliente OAuth do Google"
           >
-            Learn more
+            Saiba mais
           </a>
         </>
       ),
@@ -69,18 +69,18 @@ export function InstanceGoogleConfigForm(props: Props) {
     {
       key: "GOOGLE_CLIENT_SECRET",
       type: "password",
-      label: "Client secret",
+      label: "Segredo do cliente",
       description: (
         <>
-          Your client secret should also be in your Google API Console.{" "}
+          Seu client secret também deve estar no Google API Console.{" "}
           <a
             href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Google OAuth client secret documentation"
+            aria-label="Documentação do segredo do cliente OAuth do Google"
           >
-            Learn more
+            Saiba mais
           </a>
         </>
       ),
@@ -93,18 +93,18 @@ export function InstanceGoogleConfigForm(props: Props) {
   const GOOGLE_COMMON_SERVICE_DETAILS: TCopyField[] = [
     {
       key: "Origin_URL",
-      label: "Origin URL",
+      label: "URL de origem",
       url: originURL,
       description: (
         <p>
-          We will auto-generate this. Paste this into your{" "}
-          <CodeBlock darkerShade>Authorized JavaScript origins</CodeBlock> field. For this OAuth client{" "}
+          Geramos isso automaticamente. Cole no seu{" "}
+          <CodeBlock darkerShade>Origens JavaScript autorizadas</CodeBlock> campo. Para este cliente OAuth{" "}
           <a
             href="https://console.cloud.google.com/apis/credentials/oauthclient"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Google Cloud Console OAuth client credentials"
+            aria-label="credenciais do cliente OAuth no Google Cloud Console"
           >
             here.
           </a>
@@ -120,14 +120,14 @@ export function InstanceGoogleConfigForm(props: Props) {
       url: `${originURL}/auth/google/callback/`,
       description: (
         <p>
-          We will auto-generate this. Paste this into your <CodeBlock darkerShade>Authorized Redirect URI</CodeBlock>{" "}
-          field. For this OAuth client{" "}
+          Geramos isso automaticamente. Cole no seu <CodeBlock darkerShade>URI de redirecionamento autorizada</CodeBlock>{" "}
+          campo. Para este cliente OAuth{" "}
           <a
             href="https://console.cloud.google.com/apis/credentials/oauthclient"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Google Cloud Console OAuth client credentials"
+            aria-label="credenciais do cliente OAuth no Google Cloud Console"
           >
             here.
           </a>

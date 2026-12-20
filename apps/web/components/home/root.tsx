@@ -15,6 +15,7 @@ import { useUserProfile, useUser } from "@/hooks/store/user";
 // plane web imports
 import { TourRoot } from "@/components/onboarding/tour/root";
 // local imports
+import { AgendaDePapel } from "./agenda/agenda-de-papel";
 import { DashboardWidgets } from "./home-dashboard-widgets";
 import { UserGreetingsView } from "./user-greetings";
 import { HomePeekOverviewsRoot } from "../issues/peek-overview/peek-overviews";
@@ -55,8 +56,11 @@ export const WorkspaceHomeView = observer(function WorkspaceHomeView() {
       <>
         <HomePeekOverviewsRoot />
         <ContentWrapper className="mx-auto scrollbar-hide gap-6 bg-surface-1 px-page-x">
+          {currentUser && <UserGreetingsView user={currentUser} />}
+          {currentUser && workspaceSlug && (
+            <AgendaDePapel user={currentUser} workspaceSlug={workspaceSlug.toString()} />
+          )}
           <div className="mx-auto w-full max-w-[750px]">
-            {currentUser && <UserGreetingsView user={currentUser} />}
             <DashboardWidgets />
           </div>
         </ContentWrapper>

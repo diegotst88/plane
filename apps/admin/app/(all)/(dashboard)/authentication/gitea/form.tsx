@@ -51,9 +51,9 @@ export function InstanceGiteaConfigForm(props: Props) {
     {
       key: "GITEA_HOST",
       type: "text",
-      label: "Gitea Host",
+      label: "Host do Gitea",
       description: (
-        <>Use the URL of your Gitea instance. For the official Gitea instance, use &quot;https://gitea.com&quot;.</>
+        <>Use a URL da sua instância do Gitea. Para a instância oficial, use &quot;https://gitea.com&quot;.</>
       ),
       placeholder: "https://gitea.com",
       error: Boolean(errors.GITEA_HOST),
@@ -62,17 +62,17 @@ export function InstanceGiteaConfigForm(props: Props) {
     {
       key: "GITEA_CLIENT_ID",
       type: "text",
-      label: "Client ID",
+      label: "ID do cliente",
       description: (
         <>
-          You will get this from your{" "}
+          Você encontra isso no seu{" "}
           <a
             href="https://gitea.com/user/settings/applications"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            Gitea OAuth application settings.
+            Configurações do aplicativo OAuth do Gitea.
           </a>
         </>
       ),
@@ -83,17 +83,17 @@ export function InstanceGiteaConfigForm(props: Props) {
     {
       key: "GITEA_CLIENT_SECRET",
       type: "password",
-      label: "Client secret",
+      label: "Segredo do cliente",
       description: (
         <>
-          Your client secret is also found in your{" "}
+          Seu client secret também fica no seu{" "}
           <a
             href="https://gitea.com/user/settings/applications"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            Gitea OAuth application settings.
+            Configurações do aplicativo OAuth do Gitea.
           </a>
         </>
       ),
@@ -110,14 +110,14 @@ export function InstanceGiteaConfigForm(props: Props) {
       url: `${originURL}/auth/gitea/callback/`,
       description: (
         <>
-          We will auto-generate this. Paste this into your <CodeBlock darkerShade>Authorized Callback URI</CodeBlock>{" "}
+          Geramos isso automaticamente. Cole no seu <CodeBlock darkerShade>URI de callback autorizada</CodeBlock>{" "}
           field{" "}
           <a
             href={`${giteaHost || "https://gitea.com"}/user/settings/applications`}
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="Gitea OAuth application settings"
+            aria-label="Configurações do aplicativo OAuth do Gitea"
           >
             here.
           </a>

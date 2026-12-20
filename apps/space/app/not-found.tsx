@@ -14,8 +14,8 @@ function NotFound() {
         align="center"
         assetKey="error-404"
         assetClassName="size-40"
-        title="That didn't work"
-        description="Check the URL you are entering in the browser's address bar and try again."
+        title="Não funcionou"
+        description="Confira o endereço digitado na barra do navegador e tente novamente."
       />
     </div>
   );

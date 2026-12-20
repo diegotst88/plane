@@ -43,16 +43,16 @@ export function ArchiveModuleModal(props: Props) {
       await archiveModule(workspaceSlug, projectId, moduleId);
       setToast({
         type: "success",
-        title: "Archive success",
-        message: "Your archives can be found in project archives.",
+        title: "Arquivado com sucesso",
+        message: "Seus arquivados ficam nos arquivos do projeto.",
       });
       onClose();
       router.push(`/${workspaceSlug}/projects/${projectId}/modules`);
     } catch {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Module could not be archived. Please try again.",
+        title: "Erro!",
+        message: "Não foi possível arquivar o módulo. Tente novamente.",
       });
     } finally {
       setIsArchiving(false);
@@ -66,10 +66,10 @@ export function ArchiveModuleModal(props: Props) {
       handleSubmit={handleArchiveModule}
       isSubmitting={isArchiving}
       variant="primary"
-      title={`Archive module ${moduleName}`}
-      content="Are you sure you want to archive the module? All your archives can be restored later."
-      primaryButtonText={{ loading: "Archiving", default: "Archive" }}
-      secondaryButtonText="Cancel"
+      title={`Arquivar módulo ${moduleName}`}
+      content="Tem certeza de que deseja arquivar o módulo? Tudo o que for arquivado pode ser restaurado depois."
+      primaryButtonText={{ loading: "Arquivando", default: "Arquivar" }}
+      secondaryButtonText="Cancelar"
     />
   );
 }

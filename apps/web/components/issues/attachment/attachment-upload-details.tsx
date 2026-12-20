@@ -40,12 +40,12 @@ export const IssueAttachmentsUploadDetails = observer(function IssueAttachmentsU
             <span className="truncate text-body-xs-medium text-primary">{fileName}</span>
           </Tooltip>
           <span className="text-caption-sm-regular text-tertiary">
-            {fileExtension.toUpperCase()} · {uploadStatus.progress}% done
+            {fileExtension.toUpperCase()} · {uploadStatus.progress}% concluído
           </span>
         </div>
       </div>
       <span className="shrink-0">
-        <CircularProgress value={uploadStatus.progress} size="md" variant="brand" aria-label="Upload progress" />
+        <CircularProgress value={uploadStatus.progress} size="md" variant="brand" aria-label="Progresso do envio" />
       </span>
     </div>
   );

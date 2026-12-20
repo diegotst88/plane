@@ -31,13 +31,12 @@ export const UserLoggedIn = observer(function UserLoggedIn() {
         <div className="text-center">
           <div className="mx-auto grid size-32 place-items-center rounded-full bg-layer-1 md:size-52">
             <div className="grid size-16 place-items-center md:size-32">
-              <img src={UserLoggedInImage} alt="User already logged in" className="h-full w-full object-cover" />
+              <img src={UserLoggedInImage} alt="O usuário já está conectado" className="h-full w-full object-cover" />
             </div>
           </div>
-          <h1 className="mt-8 text-h5-semibold md:mt-12 md:text-h3-semibold">Nice! Just one more step.</h1>
+          <h1 className="mt-8 text-h5-semibold md:mt-12 md:text-h3-semibold">Ótimo! Só mais um passo.</h1>
           <p className="mt-2 text-body-xs-regular md:mt-4 md:text-body-sm-regular">
-            Enter the public-share URL or link of the view or Page you are trying to see in the browser{"'"}s address
-            bar.
+            Digite no navegador a URL pública ou o link da visualização ou página que você quer ver.
           </p>
         </div>
       </div>

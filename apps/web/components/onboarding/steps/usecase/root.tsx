@@ -53,14 +53,14 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
       [await updateUserProfile(profileUpdatePayload)];
       setToast({
         type: "success",
-        title: "Success",
-        message: "Profile setup completed!",
+        title: "Sucesso",
+        message: "Perfil configurado!",
       });
     } catch {
       setToast({
         type: "error",
-        title: "Error",
-        message: "Profile setup failed. Please try again!",
+        title: "Erro",
+        message: "Falha ao configurar o perfil. Tente novamente!",
       });
     }
   };
@@ -83,11 +83,14 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title="What brings you to Plane?" description="Tell us your goals and team size." />
+      <CommonOnboardingHeader
+        title="O que traz você ao Plane?"
+        description="Conte seus objetivos e o tamanho da equipe."
+      />
 
       {/* Use Case Selection */}
       <fieldset className="flex min-w-0 flex-col gap-3">
-        <legend className="mb-3 text-body-sm-semibold text-placeholder">Select one or more</legend>
+        <legend className="mb-3 text-body-sm-semibold text-placeholder">Selecione um ou mais</legend>
 
         <Controller
           control={control}
@@ -157,8 +160,15 @@ export const UseCaseSetupStep = observer(function UseCaseSetupStep({ handleStepC
 
       {/* Action Buttons */}
       <div className="space-y-3">
-        <Button variant="primary" type="submit" stretch="full" size="lg" disabled={isButtonDisabled} label="Continue" />
-        <Button variant="ghost" onClick={handleSkip} stretch="full" size="lg" label="Skip" />
+        <Button
+          variant="primary"
+          type="submit"
+          stretch="full"
+          size="lg"
+          disabled={isButtonDisabled}
+          label="Continuar"
+        />
+        <Button variant="ghost" onClick={handleSkip} stretch="full" size="lg" label="Pular" />
       </div>
     </form>
   );

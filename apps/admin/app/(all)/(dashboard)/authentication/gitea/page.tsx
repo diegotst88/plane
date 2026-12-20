@@ -44,11 +44,11 @@ const InstanceGiteaAuthenticationPage = observer(function InstanceGiteaAuthentic
     setPromiseToast(updateConfigPromise, {
       loading: "Saving Configuration",
       success: {
-        title: "Configuration saved",
+        title: "Configuração salva",
         message: () => `Gitea authentication is now ${value === "1" ? "active" : "disabled"}.`,
       },
       error: {
-        title: "Error",
+        title: "Erro",
         message: () => "Failed to save configuration",
       },
     });
@@ -70,11 +70,11 @@ const InstanceGiteaAuthenticationPage = observer(function InstanceGiteaAuthentic
       customHeader={
         <AuthenticationMethodCard
           name="Gitea"
-          description="Allow members to login or sign up to plane with their Gitea accounts."
-          icon={<img src={giteaLogo} height={24} width={24} alt="Gitea Logo" />}
+          description="Permitir que membros entrem ou criem conta no Plane com a conta do Gitea."
+          icon={<img src={giteaLogo} height={24} width={24} alt="Logo do Gitea" />}
           config={
             <Switch
-              aria-label="Enable Gitea authentication"
+              aria-label="Ativar autenticação pelo Gitea"
               checked={isGiteaEnabled}
               onCheckedChange={() => {
                 updateConfig("IS_GITEA_ENABLED", isGiteaEnabled ? "0" : "1");
@@ -102,6 +102,6 @@ const InstanceGiteaAuthenticationPage = observer(function InstanceGiteaAuthentic
     </PageWrapper>
   );
 });
-export const meta: Route.MetaFunction = () => [{ title: "Gitea Authentication - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: "Autenticação Gitea - God Mode" }];
 
 export default InstanceGiteaAuthenticationPage;

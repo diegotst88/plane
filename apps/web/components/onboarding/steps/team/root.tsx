@@ -142,7 +142,7 @@ const InviteMemberInput = observer(function InviteMemberInput(props: InviteMembe
               rules={{
                 pattern: {
                   value: emailRegex,
-                  message: "Invalid Email ID",
+                  message: "E-mail inválido",
                 },
               }}
               render={({ field: { value, onChange, ref } }) => (
@@ -215,7 +215,7 @@ const InviteMemberInput = observer(function InviteMemberInput(props: InviteMembe
         />
       </div>
       {email && !emailRegex.test(email) && (
-        <p className="mt-1 text-caption-sm-regular text-danger-primary">That doesn{"'"}t look like an email address.</p>
+        <p className="mt-1 text-caption-sm-regular text-danger-primary">Isso não parece um endereço de e-mail.</p>
       )}
     </div>
   );
@@ -265,15 +265,15 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
       .then(async () => {
         setToast({
           type: "success",
-          title: "Success!",
-          message: "Invitations sent successfully.",
+          title: "Sucesso!",
+          message: "Convites enviados com sucesso.",
         });
         await nextStep();
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
+          title: "Erro!",
           message: err?.error,
         });
       });
@@ -307,8 +307,8 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
       }}
     >
       <CommonOnboardingHeader
-        title="Invite your teammates"
-        description="Work in plane happens best with your team. Invite them now to use Plane to its potential."
+        title="Convide sua equipe"
+        description="O trabalho no Plane rende mais com sua equipe. Convide as pessoas agora para aproveitar o Plane ao máximo."
       />
       <div className="flex w-full flex-col gap-6">
         <div className="flex flex-col gap-3">
@@ -350,7 +350,7 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
               onClick={appendField}
               icon={<Icon icon={AddOutline} />}
               iconPosition="start"
-              label="Add another"
+              label="Adicionar outro"
             />
           </div>
         </div>
@@ -362,9 +362,9 @@ export const InviteTeamStep = observer(function InviteTeamStep(props: Props) {
             stretch="full"
             disabled={isInvitationDisabled || !isValid || isSubmitting}
             loading={isSubmitting}
-            label="Continue"
+            label="Continuar"
           />
-          <Button variant="ghost" size="lg" stretch="full" onClick={nextStep} label="I’ll do it later" />
+          <Button variant="ghost" size="lg" stretch="full" onClick={nextStep} label="Farei isso depois" />
         </div>
       </div>
     </form>

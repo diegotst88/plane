@@ -77,11 +77,11 @@ export function BubbleMenuLinkSelector(props: Props) {
             size="md"
             ref={inputRef}
             type="url"
-            aria-label="Link URL"
+            aria-label="URL do link"
             aria-invalid={error || undefined}
             aria-describedby={error ? errorId : undefined}
             data-invalid={error ? "" : undefined}
-            placeholder="Enter or paste a link"
+            placeholder="Digite ou cole um link"
             onClick={(e) => e.stopPropagation()}
             defaultValue={editor.getAttributes("link").href || ""}
             onKeyDown={(e) => {
@@ -99,7 +99,7 @@ export function BubbleMenuLinkSelector(props: Props) {
               type="button"
               variant="ghost"
               size="sm"
-              aria-label="Remove link"
+              aria-label="Remover link"
               showTooltip={false}
               icon={<Icon icon={DeleteOutline} tint="danger" />}
               onClick={(e) => {
@@ -113,7 +113,7 @@ export function BubbleMenuLinkSelector(props: Props) {
               type="button"
               variant="ghost"
               size="sm"
-              aria-label="Apply link"
+              aria-label="Aplicar link"
               showTooltip={false}
               icon={<Icon icon={TickOutline} />}
               onClick={(e) => {
@@ -128,7 +128,7 @@ export function BubbleMenuLinkSelector(props: Props) {
             id={errorId}
             className="animate-in fade-in slide-in-from-top-0 pointer-events-none text-caption-sm-regular text-danger-primary"
           >
-            Please enter a valid URL
+            Digite uma URL válida
           </p>
         )}
       </PopoverPopup>

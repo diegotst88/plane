@@ -45,7 +45,7 @@ export const WorkspaceStickyHeader = observer(function WorkspaceStickyHeader() {
             variant="primary"
             size="md"
             stretch="auto"
-            label="Add sticky"
+            label="Adicionar Sticky"
             onClick={() => {
               toggleShowNewSticky(true);
               stickyOperations.create();

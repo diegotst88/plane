@@ -114,7 +114,7 @@ export const CreateWorkspace = observer(function CreateWorkspace(props: Props) {
             onClick={handleCurrentViewChange}
             render={<button type="button" className="flex items-center gap-2 bg-surface-2 text-body-sm-regular" />}
           >
-            I want to join invited workspaces{" "}
+            Quero entrar nos espaços de trabalho para os quais fui convidado{" "}
             <span className="flex h-4 w-4 items-center justify-center rounded-xs bg-accent-primary/80 text-caption-sm-medium text-on-color">
               {invitedWorkspaces}
             </span>

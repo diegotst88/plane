@@ -53,11 +53,11 @@ function ModuleIssuesPage({ params }: Route.ComponentProps) {
           align="center"
           assetKey="module"
           assetClassName="size-40"
-          title="Module does not exist"
-          description="The module you are looking for does not exist or has been deleted."
+          title="O módulo não existe"
+          description="O módulo que você procura não existe ou foi excluído."
           actions={[
             {
-              label: "View other modules",
+              label: "Ver outros módulos",
               variant: "primary",
               onClick: () => router.push(`/${workspaceSlug}/projects/${projectId}/modules`),
             },

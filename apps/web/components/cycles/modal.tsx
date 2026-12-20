@@ -64,15 +64,15 @@ export function CycleCreateUpdateModal(props: CycleModalProps) {
 
         return setToast({
           type: "success",
-          title: "Success!",
-          message: "Cycle created successfully.",
+          title: "Sucesso!",
+          message: "Ciclo criado com sucesso.",
         });
       })
       .catch((err) => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: err?.detail ?? "Error in creating cycle. Please try again.",
+          title: "Erro!",
+          message: err?.detail ?? "Erro ao criar o ciclo. Tente novamente.",
         });
       });
   };

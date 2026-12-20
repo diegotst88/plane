@@ -71,9 +71,9 @@ export function TableDragHandleDropdownColorSelector(props: Props) {
             </button>
           </div>
         </div> */}
-        <div role="group" aria-label="Background colors">
+        <div role="group" aria-label="Cores de fundo">
           <MenuLabel>
-            <MenuLabelTitle>Background colors</MenuLabelTitle>
+            <MenuLabelTitle>Cores de fundo</MenuLabelTitle>
           </MenuLabel>
           <div className="flex flex-wrap items-center gap-2 px-2 pt-1">
             {COLORS_LIST.map((color) => (
@@ -95,7 +95,7 @@ export function TableDragHandleDropdownColorSelector(props: Props) {
               type="button"
               variant="secondary"
               size="sm"
-              aria-label="Clear background color"
+              aria-label="Limpar cor de fundo"
               onClick={() => {
                 handleBackgroundColorChange(editor, null);
                 onSelect(null);

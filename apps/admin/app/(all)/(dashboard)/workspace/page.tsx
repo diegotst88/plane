@@ -60,11 +60,11 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
     setPromiseToast(updateConfigPromise, {
       loading: "Saving configuration",
       success: {
-        title: "Success",
+        title: "Sucesso",
         message: () => "Configuration saved successfully",
       },
       error: {
-        title: "Error",
+        title: "Erro",
         message: () => "Failed to save configuration",
       },
     });
@@ -82,8 +82,8 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
   return (
     <PageWrapper
       header={{
-        title: "Workspaces on this instance",
-        description: "See all workspaces and control who can create them.",
+        title: "Espaços de trabalho desta instância",
+        description: "Veja todos os espaços de trabalho e controle quem pode criá-los.",
       }}
     >
       <div className="space-y-3">
@@ -92,10 +92,10 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
             <div className="flex min-w-0 grow items-center gap-4">
               <div className="min-w-0 grow">
                 <div className="pb-1 text-body-sm-medium text-primary">
-                  Prevent anyone else from creating a workspace.
+                  Impedir que outras pessoas criem espaços de trabalho.
                 </div>
                 <div className="text-body-xs-regular leading-5 text-tertiary">
-                  Toggling this on will let only you create workspaces. You will have to invite users to new workspaces.
+                  Se ativar, só você poderá criar espaços de trabalho. Será preciso convidar os usuários para os novos espaços.
                 </div>
               </div>
             </div>
@@ -111,7 +111,7 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
                     }
                   }}
                   size="sm"
-                  aria-label="Prevent anyone else from creating a workspace"
+                  aria-label="Impedir que outras pessoas criem espaços de trabalho"
                   disabled={isSubmitting}
                 />
               </div>
@@ -127,14 +127,13 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
             <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-col items-start gap-x-2">
                 <div className="flex items-center gap-2 text-body-md-medium">
-                  All workspaces on this instance <span className="text-tertiary">• {workspaceIds.length}</span>
+                  Todos os espaços de trabalho desta instância <span className="text-tertiary">• {workspaceIds.length}</span>
                   {workspaceLoader && ["mutation", "pagination"].includes(workspaceLoader) && (
                     <LoaderIcon className="h-4 w-4 animate-spin" />
                   )}
                 </div>
                 <div className="text-body-xs-regular leading-5 text-tertiary">
-                  You can&apos;t yet delete workspaces and you can only go to the workspace if you are an Admin or a
-                  Member.
+                  Ainda não é possível excluir espaços de trabalho, e você só pode entrar no espaço se for Administrador ou Membro.
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -144,7 +143,7 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
                   stretch="auto"
                   nativeButton={false}
                   render={<Link href="/workspace/create" />}
-                  label="Create workspace"
+                  label="Criar espaço de trabalho"
                 />
               </div>
             </div>
@@ -168,7 +167,7 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
                   stretch="auto"
                   onClick={() => fetchNextWorkspaces()}
                   loading={workspaceLoader === "pagination"}
-                  label="Load more"
+                  label="Carregar mais"
                 />
               </div>
             )}
@@ -186,6 +185,6 @@ const WorkspaceManagementPage = observer(function WorkspaceManagementPage(_props
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "Workspace Management - God Mode" }];
+export const meta: Route.MetaFunction = () => [{ title: "Gestão de espaços de trabalho - God Mode" }];
 
 export default WorkspaceManagementPage;

@@ -63,6 +63,7 @@ type MergeTokenPair = { from: string; to: string };
  */
 const MERGE_TOKENS: Record<string, { sameYear: MergeTokenPair; sameMonth: MergeTokenPair }> = {
   "MMM dd, yyyy": { sameYear: { from: "MMM dd", to: "MMM dd, yyyy" }, sameMonth: { from: "MMM dd", to: "dd, yyyy" } },
+  "dd MMM yyyy": { sameYear: { from: "dd MMM", to: "dd MMM yyyy" }, sameMonth: { from: "dd", to: "dd MMM yyyy" } },
   "dd/MM/yyyy": { sameYear: { from: "dd/MM", to: "dd/MM/yyyy" }, sameMonth: { from: "dd", to: "dd/MM/yyyy" } },
   "MM/dd/yyyy": { sameYear: { from: "MM/dd", to: "MM/dd/yyyy" }, sameMonth: { from: "MM/dd", to: "dd/yyyy" } },
   "yyyy/MM/dd": { sameYear: { from: "yyyy/MM/dd", to: "MM/dd" }, sameMonth: { from: "yyyy/MM/dd", to: "dd" } },

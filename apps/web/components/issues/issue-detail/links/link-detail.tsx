@@ -53,8 +53,8 @@ export function IssueLinkDetail(props: TIssueLinkDetail) {
             copyTextToClipboard(linkDetail.url);
             setToast({
               type: "success",
-              title: "Link copied!",
-              message: "Link copied to clipboard",
+              title: "Link copiado!",
+              message: "Link copiado para a área de transferência",
             });
           }}
         >
@@ -111,7 +111,7 @@ export function IssueLinkDetail(props: TIssueLinkDetail) {
 
         <div className="px-5">
           <p className="mt-0.5 stroke-[1.5] text-caption-sm-regular text-tertiary">
-            Added {calculateTimeAgo(linkDetail.created_at)}
+            Adicionado {calculateTimeAgo(linkDetail.created_at)}
             <br />
             {createdByDetails && (
               <>

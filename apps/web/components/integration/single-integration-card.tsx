@@ -91,8 +91,8 @@ export const SingleIntegrationCard = observer(function SingleIntegrationCard({ i
 
         setToast({
           type: "success",
-          title: "Deleted successfully!",
-          message: `${integration.title} integration deleted successfully.`,
+          title: "Excluído com sucesso!",
+          message: `Integração com ${integration.title} excluída com sucesso.`,
         });
       })
       .catch(() => {
@@ -100,8 +100,8 @@ export const SingleIntegrationCard = observer(function SingleIntegrationCard({ i
 
         setToast({
           type: "error",
-          title: "Error!",
-          message: `${integration.title} integration could not be deleted. Please try again.`,
+          title: "Erro!",
+          message: `Não foi possível excluir a integração com ${integration.title}. Tente novamente.`,
         });
       });
   };
@@ -117,7 +117,7 @@ export const SingleIntegrationCard = observer(function SingleIntegrationCard({ i
           <img
             src={integrationDetails[integration.provider].logo}
             className="h-full w-full object-cover"
-            alt={`${integration.title} Logo`}
+            alt={`Logo do ${integration.title}`}
           />
         </div>
         <div>
@@ -132,7 +132,7 @@ export const SingleIntegrationCard = observer(function SingleIntegrationCard({ i
               ? isInstalled
                 ? integrationDetails[integration.provider].installed
                 : integrationDetails[integration.provider].notInstalled
-              : "Loading..."}
+              : "Carregando..."}
           </p>
         </div>
       </div>
@@ -140,7 +140,7 @@ export const SingleIntegrationCard = observer(function SingleIntegrationCard({ i
       {workspaceIntegrations ? (
         isInstalled ? (
           <Tooltip
-            label={!isUserAdmin ? "You don't have permission to perform this" : ""}
+            label={!isUserAdmin ? "Você não tem permissão para fazer isso" : ""}
             layout="stacked"
             disabled={isUserAdmin || isMobile}
           >
@@ -155,12 +155,12 @@ export const SingleIntegrationCard = observer(function SingleIntegrationCard({ i
               }}
               disabled={!isUserAdmin}
               loading={deletingIntegration}
-              label={deletingIntegration ? "Uninstalling..." : "Uninstall"}
+              label={deletingIntegration ? "Desinstalando..." : "Desinstalar"}
             />
           </Tooltip>
         ) : (
           <Tooltip
-            label={!isUserAdmin ? "You don't have permission to perform this" : ""}
+            label={!isUserAdmin ? "Você não tem permissão para fazer isso" : ""}
             layout="stacked"
             disabled={isUserAdmin || isMobile}
           >
@@ -174,7 +174,7 @@ export const SingleIntegrationCard = observer(function SingleIntegrationCard({ i
                 startAuth();
               }}
               loading={isInstalling}
-              label={isInstalling ? "Installing..." : "Install"}
+              label={isInstalling ? "Instalando..." : "Instalar"}
             />
           </Tooltip>
         )

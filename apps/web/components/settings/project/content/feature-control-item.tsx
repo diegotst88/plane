@@ -43,11 +43,11 @@ export const ProjectSettingsFeatureControlItem = observer(function ProjectSettin
     setPromiseToast(updateProjectPromise, {
       loading: "Updating project feature...",
       success: {
-        title: "Success!",
+        title: "Sucesso!",
         message: () => "Project feature updated successfully.",
       },
       error: {
-        title: "Error!",
+        title: "Erro!",
         message: () => "Something went wrong while updating project feature. Please try again.",
       },
     });
@@ -66,7 +66,7 @@ export const ProjectSettingsFeatureControlItem = observer(function ProjectSettin
           checked={value}
           onCheckedChange={handleSubmit}
           disabled={disabled}
-          aria-label={typeof title === "string" ? title : "Toggle project feature"}
+          aria-label={typeof title === "string" ? title : "Ativar/desativar recurso do projeto"}
         />
       }
     />

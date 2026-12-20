@@ -34,8 +34,8 @@ export const StateUpdate = observer(function StateUpdate(props: TStateUpdate) {
       await updateStateCallback(state.id, formData);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "State updated successfully.",
+        title: "Sucesso!",
+        message: "Estado atualizado com sucesso.",
       });
       handleClose();
       return { status: "success" };
@@ -44,15 +44,15 @@ export const StateUpdate = observer(function StateUpdate(props: TStateUpdate) {
       if (errorStatus?.status === 400) {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Another state exists with the same name. Please try again with another name.",
+          title: "Erro!",
+          message: "Já existe um estado com esse nome. Tente outro nome.",
         });
         return { status: "already_exists" };
       } else {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "State could not be updated. Please try again.",
+          title: "Erro!",
+          message: "Não foi possível atualizar o estado. Tente novamente.",
         });
         return { status: "error" };
       }
@@ -65,7 +65,7 @@ export const StateUpdate = observer(function StateUpdate(props: TStateUpdate) {
       onSubmit={onSubmit}
       onCancel={onCancel}
       buttonDisabled={loader}
-      buttonTitle={loader ? `Updating` : `Update`}
+      buttonTitle={loader ? `Atualizando` : `Atualizar`}
     />
   );
 });

@@ -29,6 +29,7 @@ interface IHeaderGroupByCard {
   column_id: string;
   icon?: React.ReactNode;
   title: string;
+  color?: string;
   count: number;
   collapsedGroups: TIssueKanbanFilters;
   handleCollapsedGroups: (toggle: "group_by" | "sub_group_by", value: string) => void;
@@ -44,6 +45,7 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
     column_id,
     icon,
     title,
+    color,
     count,
     collapsedGroups,
     handleCollapsedGroups,
@@ -76,14 +78,14 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
 
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Work items added to the cycle successfully.",
+        title: "Sucesso!",
+        message: "Itens de trabalho adicionados ao ciclo com sucesso.",
       });
     } catch (_error) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Selected work items could not be added to the cycle. Please try again.",
+        title: "Erro!",
+        message: "Não foi possível adicionar os itens de trabalho selecionados ao ciclo. Tente novamente.",
       });
     }
   };
@@ -135,9 +137,19 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
         </div>
 
         <div className="relative flex w-full flex-row items-baseline gap-1 overflow-hidden">
-          <div className="line-clamp-1 inline-block truncate overflow-hidden text-body-sm-medium text-primary">
-            {title}
-          </div>
+          {color ? (
+            // ClickUp-style status pill: the group's own color behind its name
+            <div
+              className="line-clamp-1 inline-block truncate overflow-hidden rounded-sm px-2 py-0.5 text-caption-md-semibold text-white uppercase"
+              style={{ backgroundColor: color }}
+            >
+              {title}
+            </div>
+          ) : (
+            <div className="line-clamp-1 inline-block truncate overflow-hidden text-body-sm-medium text-primary">
+              {title}
+            </div>
+          )}
           <div className="flex-shrink-0 pl-2 text-body-xs-medium text-tertiary">{count || 0}</div>
         </div>
 
@@ -165,13 +177,13 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
               />
               <MenuContent side="bottom" align="end">
                 <MenuItem
-                  label="Create work item"
+                  label="Criar item de trabalho"
                   onClick={() => {
                     setIsOpen(true);
                   }}
                 />
                 <MenuItem
-                  label="Add an existing work item"
+                  label="Adicionar um item de trabalho existente"
                   onClick={() => {
                     setOpenExistingIssueListModal(true);
                   }}

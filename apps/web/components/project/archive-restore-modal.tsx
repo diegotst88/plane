@@ -54,8 +54,8 @@ export function ArchiveRestoreProjectModal(props: Props) {
       .then(() => {
         setToast({
           type: "success",
-          title: "Archive success",
-          message: `${projectDetails.name} has been archived successfully`,
+          title: "Arquivado com sucesso",
+          message: `${projectDetails.name} foi arquivado com sucesso`,
         });
         onClose();
         router.push(`/${workspaceSlug}/projects/`);
@@ -64,8 +64,8 @@ export function ArchiveRestoreProjectModal(props: Props) {
       .catch(() =>
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Project could not be archived. Please try again.",
+          title: "Erro!",
+          message: "Não foi possível arquivar o projeto. Tente novamente.",
         })
       )
       .finally(() => setIsLoading(false));
@@ -77,8 +77,8 @@ export function ArchiveRestoreProjectModal(props: Props) {
       .then(() => {
         setToast({
           type: "success",
-          title: "Restore success",
-          message: `You can find ${projectDetails.name} in your projects.`,
+          title: "Restaurado com sucesso",
+          message: `Você encontra ${projectDetails.name} nos seus projetos.`,
         });
         onClose();
         router.push(`/${workspaceSlug}/projects/`);
@@ -87,8 +87,8 @@ export function ArchiveRestoreProjectModal(props: Props) {
       .catch(() =>
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Project could not be restored. Please try again.",
+          title: "Erro!",
+          message: "Não foi possível restaurar o projeto. Tente novamente.",
         })
       )
       .finally(() => setIsLoading(false));
@@ -106,25 +106,25 @@ export function ArchiveRestoreProjectModal(props: Props) {
           <DialogHeader>
             <DialogHeading>
               <DialogTitle>
-                {archive ? "Archive" : "Restore"} {projectDetails.name}
+                {archive ? "Arquivar" : "Restaurar"} {projectDetails.name}
               </DialogTitle>
             </DialogHeading>
           </DialogHeader>
           <DialogBody>
             <p className="text-body-xs-regular text-secondary">
               {archive
-                ? "This project and its work items, cycles, modules, and pages will be archived. Its work items won't appear in search. Only project admins can restore the project."
-                : "Restoring a project will activate it and make it visible to all members of the project. Are you sure you want to continue?"}
+                ? "Este projeto e seus itens de trabalho, ciclos, módulos e páginas serão arquivados. Os itens de trabalho não aparecerão na busca. Só administradores do projeto podem restaurá-lo."
+                : "Restaurar um projeto vai ativá-lo e torná-lo visível para todos os membros. Deseja continuar?"}
             </p>
           </DialogBody>
         </DialogMain>
         <DialogActions>
-          <Button variant="secondary" size="md" stretch="auto" label="Cancel" onClick={onClose} />
+          <Button variant="secondary" size="md" stretch="auto" label="Cancelar" onClick={onClose} />
           <Button
             variant="primary"
             size="md"
             stretch="auto"
-            label={archive ? (isLoading ? "Archiving" : "Archive") : isLoading ? "Restoring" : "Restore"}
+            label={archive ? (isLoading ? "Arquivando" : "Arquivar") : isLoading ? "Restaurando" : "Restaurar"}
             onClick={archive ? handleArchiveProject : handleRestoreProject}
             loading={isLoading}
           />

@@ -27,7 +27,7 @@ export const PageOfflineBadge = observer(function PageOfflineBadge({ page }: Pro
 
   return (
     <Tooltip
-      label="You are offline. You can continue making changes. They will be synced when you are back online."
+      label="Você está offline. Pode continuar fazendo alterações; elas serão sincronizadas quando a conexão voltar."
       layout="stacked"
     >
       <Badge variant="neutral" size="sm" startIcon={<Icon icon={WebDisabledOutline} />} label="Offline" />

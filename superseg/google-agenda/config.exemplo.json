@@ -1,0 +1,11 @@
+{
+    "plane_api_url":  "http://localhost:8000",
+    "plane_web_url":  "http://localhost:3000",
+    "plane_api_key":  "plane_api_...",
+    "workspace_slug":  "super-seg",
+    "projeto_id":  "a1a30727-964a-4bcf-ab6e-1d7624f7da2c",
+    "google_client_id":  "COLE_AQUI_O_ID_DO_CLIENTE.apps.googleusercontent.com",
+    "google_client_secret":  "COLE_AQUI_A_CHAVE_SECRETA",
+    "nome_agenda":  "Ordens de Serviço (Plane)",
+    "fuso_horario":  "America/Sao_Paulo"
+}

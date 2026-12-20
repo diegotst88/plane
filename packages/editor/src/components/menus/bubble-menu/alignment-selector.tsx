@@ -36,7 +36,7 @@ export function TextAlignmentSelector(props: Props) {
     {
       itemKey: "text-align",
       renderKey: "text-align-left",
-      label: "Align left",
+      label: "Alinhar à esquerda",
       icon: AlignLeftOutline,
       command: () =>
         menuItem.command({
@@ -47,7 +47,7 @@ export function TextAlignmentSelector(props: Props) {
     {
       itemKey: "text-align",
       renderKey: "text-align-center",
-      label: "Align center",
+      label: "Centralizar",
       icon: AlignCenterOutline,
       command: () =>
         menuItem.command({
@@ -58,7 +58,7 @@ export function TextAlignmentSelector(props: Props) {
     {
       itemKey: "text-align",
       renderKey: "text-align-right",
-      label: "Align right",
+      label: "Alinhar à direita",
       icon: AlignRightOutline,
       command: () =>
         menuItem.command({
@@ -70,7 +70,7 @@ export function TextAlignmentSelector(props: Props) {
   if (editorState.code) return null;
 
   return (
-    <ToolbarGroup role="group" aria-label="Text alignment">
+    <ToolbarGroup role="group" aria-label="Alinhamento do texto">
       {textAlignmentOptions.map((item) => (
         <ToolbarButton
           key={item.renderKey}

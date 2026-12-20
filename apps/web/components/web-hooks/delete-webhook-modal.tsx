@@ -45,14 +45,14 @@ export function DeleteWebhookModal(props: IDeleteWebhook) {
       router.replace(`/${workspaceSlug}/settings/webhooks/`);
       setToast({
         type: "success",
-        title: "Success!",
-        message: "Webhook deleted successfully.",
+        title: "Sucesso!",
+        message: "Webhook excluído com sucesso.",
       });
     } catch (_error) {
       setToast({
         type: "error",
-        title: "Error!",
-        message: "Webhook could not be deleted. Please try again.",
+        title: "Erro!",
+        message: "Não foi possível excluir o webhook. Tente novamente.",
       });
     }
     setIsDeleting(false);
@@ -64,11 +64,11 @@ export function DeleteWebhookModal(props: IDeleteWebhook) {
       handleSubmit={handleDelete}
       isSubmitting={isDeleting}
       isOpen={isOpen}
-      title="Delete webhook"
+      title="Excluir webhook"
       content={
         <>
-          Are you sure you want to delete this webhook? Future events will not be delivered to this webhook. This action
-          cannot be undone.
+          Tem certeza de que deseja excluir este webhook? Eventos futuros não serão enviados a ele. Esta ação não pode
+          ser desfeita.
         </>
       }
     />

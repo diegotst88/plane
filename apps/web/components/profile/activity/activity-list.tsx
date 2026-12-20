@@ -69,7 +69,7 @@ export const ActivityList = observer(function ActivityList(props: Props) {
                             : activityItem.actor_detail.display_name}
                         </div>
                         <p className="mt-0.5 text-caption-sm-regular text-secondary">
-                          Commented {calculateTimeAgo(activityItem.created_at)}
+                          Comentou {calculateTimeAgo(activityItem.created_at)}
                         </p>
                       </div>
                       <div className="issue-comments-section p-0">
@@ -147,7 +147,7 @@ export const ActivityList = observer(function ActivityList(props: Props) {
                               >
                                 <span className="font-medium text-primary">
                                   {currentUser?.id === activityItem.actor_detail.id
-                                    ? "You"
+                                    ? "Você"
                                     : activityItem.actor_detail.display_name}
                                 </span>
                               </Link>

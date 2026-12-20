@@ -44,8 +44,8 @@ export function InstanceImageConfigForm(props: IInstanceImageConfigForm) {
       reset(formData);
       setToast({
         type: "success",
-        title: "Success",
-        message: "Image Configuration Settings updated successfully",
+        title: "Sucesso",
+        message: "Configurações de imagem atualizadas com sucesso",
       });
     } catch (err) {
       console.error(err);
@@ -59,18 +59,18 @@ export function InstanceImageConfigForm(props: IInstanceImageConfigForm) {
           control={control}
           type="password"
           name="UNSPLASH_ACCESS_KEY"
-          label="Access key from your Unsplash account"
+          label="Chave de acesso da sua conta Unsplash"
           description={
             <>
-              You will find your access key in your Unsplash developer console.&nbsp;
+              Sua chave de acesso está no console de desenvolvedor do Unsplash.&nbsp;
               <a
                 href="https://unsplash.com/documentation#creating-a-developer-account"
                 target="_blank"
                 className="text-accent-primary hover:underline"
                 rel="noreferrer"
-                aria-label="Unsplash developer account documentation"
+                aria-label="documentação da conta de desenvolvedor do Unsplash"
               >
-                Learn more.
+                Saiba mais.
               </a>
             </>
           }
@@ -88,7 +88,7 @@ export function InstanceImageConfigForm(props: IInstanceImageConfigForm) {
           onClick={handleSubmit(onSubmit)}
           loading={isSubmitting}
           disabled={!isDirty}
-          label={isSubmitting ? "Saving" : "Save changes"}
+          label={isSubmitting ? "Salvando" : "Salvar alterações"}
         />
       </div>
     </div>

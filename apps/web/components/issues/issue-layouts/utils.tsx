@@ -128,7 +128,7 @@ export const getGroupByColumns = ({
     return [
       {
         id: "All Issues",
-        name: `All ${isEpic ? "Epics" : "work items"}`,
+        name: isEpic ? "Todos os Epics" : "Todos os itens de trabalho",
         payload: {},
         icon: undefined,
       },
@@ -243,17 +243,21 @@ const getStateColumns = ({ projectId }: TGetColumns): IGroupByColumn[] | undefin
   const { getProjectStates, projectStates } = store.state;
   const _states = projectId ? getProjectStates(projectId) : projectStates;
   if (!_states) return;
-  // map project states to group by columns
-  return _states.map((state) => ({
-    id: state.id,
-    name: state.name,
-    icon: (
-      <div className="size-4 rounded-full">
-        <StateGroupIcon stateGroup={state.group} color={state.color} size={EIconSize.LG} percentage={state.order} />
-      </div>
-    ),
-    payload: { state_id: state.id },
-  }));
+  // map project states to group by columns, in the project's own state order (sequence), like a
+  // ClickUp board, instead of bucketing them by state group first
+  return [..._states]
+    .sort((a, b) => a.sequence - b.sequence)
+    .map((state) => ({
+      id: state.id,
+      name: state.name,
+      color: state.color,
+      icon: (
+        <div className="size-4 rounded-full">
+          <StateGroupIcon stateGroup={state.group} color={state.color} size={EIconSize.LG} percentage={state.order} />
+        </div>
+      ),
+      payload: { state_id: state.id },
+    }));
 };
 
 const getStateGroupColumns = (): IGroupByColumn[] => {

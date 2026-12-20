@@ -171,7 +171,7 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
             variant="ghost"
             size="sm"
             stretch="auto"
-            label={`Add ${estimateType}`}
+            label={`Adicionar ${estimateType}`}
             icon={<Icon icon={AddOutline} />}
             iconPosition="start"
             onClick={handleCreate}

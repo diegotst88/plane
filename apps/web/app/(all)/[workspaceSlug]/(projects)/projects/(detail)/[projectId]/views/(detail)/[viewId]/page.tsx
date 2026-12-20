@@ -37,11 +37,11 @@ function ProjectViewIssuesPage({ params }: Route.ComponentProps) {
         align="center"
         assetKey="view"
         assetClassName="size-40"
-        title="View does not exist"
-        description="The view you are looking for does not exist or you don't have permission to view it."
+        title="A visualização não existe"
+        description="A visualização que você procura não existe ou você não tem permissão para vê-la."
         actions={[
           {
-            label: "View other views",
+            label: "Ver outras visualizações",
             variant: "primary",
             onClick: () => router.push(`/${workspaceSlug}/projects/${projectId}/views`),
           },

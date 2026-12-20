@@ -34,7 +34,9 @@ export function SelectedOptionsDisplay<V extends TFilterValue>(props: TSelectedO
 
   // When no options are found but we have a fallback text
   if (options.length === 0) {
-    return <span className="text-placeholder">{fallbackText ?? `${selectedArray.length} option(s) selected`}</span>;
+    return (
+      <span className="text-placeholder">{fallbackText ?? `${selectedArray.length} opção(ões) selecionada(s)`}</span>
+    );
   }
 
   return (

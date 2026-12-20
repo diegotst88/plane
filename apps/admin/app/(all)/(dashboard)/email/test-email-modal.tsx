@@ -87,10 +87,10 @@ export function SendTestEmailModal(props: Props) {
             <DialogHeading>
               <DialogTitle>
                 {sendEmailStep === ESendEmailSteps.SEND_EMAIL
-                  ? "Send test email"
+                  ? "Enviar e-mail de teste"
                   : sendEmailStep === ESendEmailSteps.SUCCESS
-                    ? "Email send"
-                    : "Failed"}
+                    ? "E-mail enviado"
+                    : "Falhou"}
               </DialogTitle>
             </DialogHeading>
           </DialogHeader>
@@ -101,10 +101,10 @@ export function SendTestEmailModal(props: Props) {
                 type="email"
                 size="lg"
                 orientation="vertical"
-                label="Receiver email"
+                label="E-mail do destinatário"
                 value={receiverEmail}
                 onChange={(e) => setReceiverEmail(e.target.value)}
-                placeholder="Receiver email"
+                placeholder="E-mail do destinatário"
                 autoComplete="email"
                 tabIndex={0}
               />
@@ -112,9 +112,9 @@ export function SendTestEmailModal(props: Props) {
             {sendEmailStep === ESendEmailSteps.SUCCESS && (
               <div className="flex flex-col gap-y-4 text-body-xs-regular">
                 <p>
-                  We have sent the test email to {receiverEmail}. Please check your spam folder if you cannot find it.
+                  Enviamos o e-mail de teste para {receiverEmail}. Please check your spam folder if you cannot find it.
                 </p>
-                <p>If you still cannot find it, recheck your SMTP configuration and trigger a new test email.</p>
+                <p>Se ainda não encontrar, revise a configuração do SMTP e envie um novo e-mail de teste.</p>
               </div>
             )}
             {sendEmailStep === ESendEmailSteps.FAILED && <div className="text-body-xs-regular">{error}</div>}
@@ -127,7 +127,7 @@ export function SendTestEmailModal(props: Props) {
             stretch="auto"
             onClick={handleClose}
             tabIndex={0}
-            label={sendEmailStep === ESendEmailSteps.SEND_EMAIL ? "Cancel" : "Close"}
+            label={sendEmailStep === ESendEmailSteps.SEND_EMAIL ? "Cancelar" : "Fechar"}
           />
           {sendEmailStep === ESendEmailSteps.SEND_EMAIL && (
             <Button
@@ -137,7 +137,7 @@ export function SendTestEmailModal(props: Props) {
               loading={isLoading}
               onClick={handleSubmit}
               tabIndex={0}
-              label={isLoading ? "Sending email" : "Send email"}
+              label={isLoading ? "Enviando e-mail" : "Enviar e-mail"}
             />
           )}
         </DialogActions>

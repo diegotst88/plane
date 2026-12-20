@@ -30,8 +30,8 @@ export type TalkToSalesCardProps = {
 
 const renderPriceContent = (price: TSubscriptionPrice) => (
   <>
-    {price.recurring === "month" && "Monthly"}
-    {price.recurring === "year" && "Yearly"}
+    {price.recurring === "month" && "Mensal"}
+    {price.recurring === "year" && "Anual"}
   </>
 );
 
@@ -60,10 +60,10 @@ export const TalkToSalesCard = observer(function TalkToSalesCard(props: TalkToSa
               <Loader.Item height="36px" width="4rem" />
             </Loader>
           ) : (
-            <>Quote on request</>
+            <>Preço sob consulta</>
           )}
         </div>
-        <div className="text-caption-md-medium text-tertiary">per user per month</div>
+        <div className="text-caption-md-medium text-tertiary">por usuário por mês</div>
       </div>
       {isLoading ? (
         <Loader className="flex flex-col items-center justify-center">
@@ -79,10 +79,10 @@ export const TalkToSalesCard = observer(function TalkToSalesCard(props: TalkToSa
               nativeButton={false}
               render={
                 <a href={href} target="_blank" rel="noreferrer">
-                  Talk to Sales
+                  Falar com vendas
                 </a>
               }
-              label="Talk to Sales"
+              label="Falar com vendas"
             />
           </div>
           {isTrialAllowed && !isSelfHosted && (

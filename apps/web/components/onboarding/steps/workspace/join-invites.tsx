@@ -67,7 +67,10 @@ export function WorkspaceJoinInvitesStep(props: Props) {
 
   return invitations && invitations.length > 0 ? (
     <div className="flex flex-col gap-10">
-      <CommonOnboardingHeader title="Join invites or create a workspace" description="All your work — unified." />
+      <CommonOnboardingHeader
+        title="Aceite convites ou crie um espaço de trabalho"
+        description="Todo o seu trabalho, em um só lugar."
+      />
       <div className="flex flex-col gap-3">
         {invitations &&
           invitations.length > 0 &&
@@ -102,7 +105,7 @@ export function WorkspaceJoinInvitesStep(props: Props) {
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col items-start">
                   <span id={`workspace-invitation-${invitation.id}-name`} className="sr-only">
-                    {invitedWorkspace?.name ?? "Select workspace invitation"}
+                    {invitedWorkspace?.name ?? "Selecionar convite de espaço de trabalho"}
                   </span>
                   <span aria-hidden="true" className="w-full truncate text-body-sm-medium text-primary">
                     {truncateText(invitedWorkspace?.name, 30)}
@@ -121,19 +124,19 @@ export function WorkspaceJoinInvitesStep(props: Props) {
           onClick={submitInvitations}
           disabled={isJoiningWorkspaces || !invitationsRespond.length}
           loading={isJoiningWorkspaces}
-          label="Continue"
+          label="Continuar"
         />
         <Button
           variant="ghost"
           size="lg"
           stretch="full"
-          label="Create new workspace"
+          label="Criar novo espaço de trabalho"
           onClick={handleCurrentViewChange}
           disabled={isJoiningWorkspaces}
         />
       </div>
     </div>
   ) : (
-    <div>No Invitations found</div>
+    <div>Nenhum convite encontrado</div>
   );
 }

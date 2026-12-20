@@ -240,7 +240,7 @@ export function CustomImageUploader(props: CustomImageUploaderProps) {
       <div className="flex-1 text-body-sm-medium">{getDisplayMessage()}</div>
       {!failedToLoadImage && editor.isEditable && !hasDuplicationFailed && (
         <Button
-          label="Choose image"
+          label="Escolher imagem"
           variant="secondary"
           size="sm"
           stretch="auto"
@@ -252,8 +252,8 @@ export function CustomImageUploader(props: CustomImageUploaderProps) {
       )}
       {hasDuplicationFailed && editor.isEditable && (
         <Button
-          label="Retry"
-          aria-label="Retry duplication"
+          label="Tentar novamente"
+          aria-label="Tentar duplicar novamente"
           variant="secondary"
           size="sm"
           stretch="auto"

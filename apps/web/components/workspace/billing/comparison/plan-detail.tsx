@@ -104,7 +104,9 @@ export const PlanDetail = observer(function PlanDetail(props: TPlanDetailProps) 
           variant="primary"
           size="md"
           stretch="full"
-          label={isSubscriptionActive ? `Upgrade to ${subscriptionName}` : t("common.upgrade_cta.talk_to_sales")}
+          label={
+            isSubscriptionActive ? `Fazer upgrade para ${subscriptionName}` : t("common.upgrade_cta.talk_to_sales")
+          }
           onClick={handleRedirection}
         />
       </div>

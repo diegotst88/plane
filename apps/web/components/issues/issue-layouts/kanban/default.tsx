@@ -175,6 +175,7 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
               column_id={subList.id}
               icon={subList.icon}
               title={subList.name}
+              color={subList.color}
               count={getGroupIssueCount(subList.id, undefined, false) ?? 0}
               issuePayload={subList.payload}
               disableIssueCreation={

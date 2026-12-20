@@ -95,7 +95,7 @@ export function GptAssistantPopover(props: Props) {
 
     setToast({
       type: "error",
-      title: "Error!",
+      title: "Erro!",
       message: errorMessage,
     });
 
@@ -121,8 +121,8 @@ export function GptAssistantPopover(props: Props) {
   const handleInvalidTask = () => {
     setToast({
       type: "error",
-      title: "Error!",
-      message: "Please enter some task to get AI assistance.",
+      title: "Erro!",
+      message: "Descreva uma tarefa para receber ajuda da IA.",
     });
   };
 
@@ -174,7 +174,7 @@ export function GptAssistantPopover(props: Props) {
       variant="primary"
       size="sm"
       stretch="auto"
-      label="Use this response"
+      label="Usar esta resposta"
       onClick={() => {
         onResponse(response);
         onClose();
@@ -217,7 +217,7 @@ export function GptAssistantPopover(props: Props) {
               <div className="vertical-scroll-enable max-h-72 space-y-4 overflow-y-auto">
                 {prompt && (
                   <div className="text-body-xs-regular">
-                    Content:
+                    Conteúdo:
                     <RichTextEditor
                       editable={false}
                       id="ai-assistant-content"
@@ -232,7 +232,7 @@ export function GptAssistantPopover(props: Props) {
                 )}
                 {response !== "" && (
                   <div className="page-block-section max-h-[8rem] text-body-xs-regular">
-                    Response:
+                    Resposta:
                     <RichTextEditor
                       editable={false}
                       id="ai-assistant-response"
@@ -246,8 +246,8 @@ export function GptAssistantPopover(props: Props) {
                 )}
                 {invalidResponse && (
                   <div className="text-body-xs-regular text-danger-primary">
-                    No response could be generated. This may be due to insufficient content or task information. Please
-                    try again.
+                    Não foi possível gerar uma resposta. Pode faltar conteúdo ou informação sobre a tarefa. Tente
+                    novamente.
                   </div>
                 )}
               </div>
@@ -282,12 +282,12 @@ export function GptAssistantPopover(props: Props) {
                 <>
                   <div className="flex items-center justify-center gap-2 text-body-xs-regular text-tertiary">
                     <WarningCircleOutline className="h-4 w-4" />
-                    <p>By using this feature, you consent to sharing the message with a 3rd party service. </p>
+                    <p>Ao usar este recurso, você concorda em compartilhar a mensagem com um serviço de terceiros. </p>
                   </div>
                 </>
               )}
               <div className="flex items-center gap-2">
-                <Button variant="secondary" size="sm" stretch="auto" label="Close" onClick={onClose} />
+                <Button variant="secondary" size="sm" stretch="auto" label="Fechar" onClick={onClose} />
                 <Button
                   variant="primary"
                   size="sm"

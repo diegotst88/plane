@@ -83,17 +83,17 @@ function WorkspaceInvitationPage() {
               align="center"
               assetKey="invalid-link"
               assetClassName="size-40"
-              title="INVITATION NOT FOUND"
+              title="CONVITE NÃO ENCONTRADO"
             />
           ) : (
             <EmptyStateDetailed
               align="center"
               assetKey="inbox"
-              title={`You have been invited to ${invitationDetail.workspace.name}`}
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              title={`Você foi convidado para ${invitationDetail.workspace.name}`}
+              description="Seu espaço de trabalho é onde você cria projetos, colabora nos itens de trabalho e organiza as diferentes frentes de trabalho na sua conta do Plane."
               actions={[
-                { label: "Accept", variant: "primary", onClick: handleAccept },
-                { label: "Ignore", variant: "secondary", onClick: handleReject },
+                { label: "Aceitar", variant: "primary", onClick: handleAccept },
+                { label: "Ignorar", variant: "secondary", onClick: handleReject },
               ]}
             />
           )
@@ -102,14 +102,14 @@ function WorkspaceInvitationPage() {
             <EmptyStateDetailed
               align="center"
               assetKey="project"
-              title={`You are already a member of ${invitationDetail.workspace.name}`}
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              title={`Você já é membro de ${invitationDetail.workspace.name}`}
+              description="Seu espaço de trabalho é onde você cria projetos, colabora nos itens de trabalho e organiza as diferentes frentes de trabalho na sua conta do Plane."
               customButton={
                 <Button
                   variant="primary"
                   size="lg"
                   stretch="auto"
-                  label="Continue to home"
+                  label="Continuar para o início"
                   nativeButton={false}
                   render={<Link href="/" />}
                 />
@@ -119,15 +119,15 @@ function WorkspaceInvitationPage() {
             <EmptyStateDetailed
               align="center"
               assetKey="invalid-link"
-              title="This invitation link is not active anymore."
-              description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
+              title="Este link de convite não está mais ativo."
+              description="Seu espaço de trabalho é onde você cria projetos, colabora nos itens de trabalho e organiza as diferentes frentes de trabalho na sua conta do Plane."
               customButton={
                 <div className="flex flex-col items-center gap-4">
                   <Button
                     variant="primary"
                     size="lg"
                     stretch="auto"
-                    label={!currentUser ? "Sign in to continue" : "Continue to home"}
+                    label={!currentUser ? "Entre para continuar" : "Continuar para o início"}
                     nativeButton={false}
                     render={<Link href="/" />}
                   />
@@ -137,20 +137,20 @@ function WorkspaceInvitationPage() {
                       size="md"
                       href="https://github.com/makeplane"
                       external
-                      label="Star us on GitHub"
+                      label="Dê uma estrela no GitHub"
                     />
                     <AnchorButton
                       variant="secondary"
                       size="md"
                       href="https://forum.plane.so"
                       external
-                      label="Join our community of active creators"
+                      label="Participe da nossa comunidade"
                     />
                     <AnchorButton
                       variant="secondary"
                       size="md"
                       render={<Link href="/" />}
-                      label="Or start from an empty project"
+                      label="Ou comece com um projeto vazio"
                     />
                   </div>
                 </div>

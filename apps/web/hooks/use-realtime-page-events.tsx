@@ -119,8 +119,8 @@ export const useRealtimePageEvents = ({
               if (page.id === pageId && data?.user_id !== currentUser?.id) {
                 setToast({
                   type: "error",
-                  title: "Page deleted",
-                  message: `Page deleted${getUserDisplayText(data.user_id)}`,
+                  title: "Página excluída",
+                  message: `Página excluída${getUserDisplayText(data.user_id)}`,
                 });
                 router.push(handlers.getRedirectionLink());
               } else if (page.id === pageId) {
@@ -148,7 +148,7 @@ export const useRealtimePageEvents = ({
             // Show toast notification
             setToast({
               type: "error",
-              title: errorType === "fetch" ? "Failed to load page" : "Failed to save page",
+              title: errorType === "fetch" ? "Não foi possível carregar a página" : "Não foi possível salvar a página",
               message: errorMessage,
             });
 

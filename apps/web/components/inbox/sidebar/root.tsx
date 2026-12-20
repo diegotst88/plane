@@ -168,8 +168,8 @@ export const InboxSidebar = observer(function InboxSidebar(props: IInboxSidebarP
                   // TODO: Add translation
                   <EmptyStateCompact
                     assetKey="intake"
-                    title="No request closed yet"
-                    description="All the work items whether accepted or declined can be found here."
+                    title="Nenhuma solicitação encerrada ainda"
+                    description="Todos os itens de trabalho, aceitos ou recusados, ficam aqui."
                     assetClassName="size-20"
                     className="px-10"
                   />

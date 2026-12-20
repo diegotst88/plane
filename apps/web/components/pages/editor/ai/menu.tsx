@@ -43,26 +43,26 @@ const MENU_ITEMS: {
   {
     key: AI_EDITOR_TASKS.ASK_ANYTHING,
     icon: AiStar1Outline,
-    label: "Ask Pi",
+    label: "Perguntar ao Pi",
   },
 ];
 
 const TONES_LIST = [
   {
     key: "default",
-    label: "Default",
+    label: "Padrão",
     casual_score: 5,
     formal_score: 5,
   },
   {
     key: "professional",
-    label: "💼 Professional",
+    label: "💼 Profissional",
     casual_score: 0,
     formal_score: 10,
   },
   {
     key: "casual",
-    label: "😃 Casual",
+    label: "😃 Descontraído",
     casual_score: 10,
     formal_score: 0,
   },
@@ -236,9 +236,9 @@ export function EditorAIMenu(props: Props) {
                         className="rounded-sm p-1 text-body-xs-medium text-tertiary outline-none hover:bg-layer-1"
                         onClick={() => handleInsertText(false)}
                       >
-                        Replace selection
+                        Substituir seleção
                       </button>
-                      <Tooltip label="Add to next line">
+                      <Tooltip label="Adicionar na próxima linha">
                         <button
                           type="button"
                           className="grid size-6 flex-shrink-0 place-items-center rounded-sm outline-none hover:bg-layer-1"
@@ -247,7 +247,7 @@ export function EditorAIMenu(props: Props) {
                           <CornerRightDownOutline className="size-4 text-tertiary" />
                         </button>
                       </Tooltip>
-                      <Tooltip label="Re-generate response">
+                      <Tooltip label="Gerar resposta novamente">
                         <button
                           type="button"
                           className="grid size-6 flex-shrink-0 place-items-center rounded-sm outline-none hover:bg-layer-1"
@@ -269,7 +269,7 @@ export function EditorAIMenu(props: Props) {
                   </div>
                 ) : (
                   <p className="text-body-xs-regular text-secondary">
-                    {activeTask ? LOADING_TEXTS[activeTask] : "Pi is writing"}...
+                    {activeTask ? LOADING_TEXTS[activeTask] : "Pi está escrevendo"}...
                   </p>
                 )}
               </div>
@@ -304,7 +304,7 @@ export function EditorAIMenu(props: Props) {
             <WarningTriangleOutline className="size-3" />
           </span>
           <p className="flex-shrink-0 text-caption-sm-medium">
-            By using this feature, you consent to sharing the message with a 3rd party service.
+            Ao usar este recurso, você concorda em compartilhar a mensagem com um serviço de terceiros.
           </p>
         </div>
       )}

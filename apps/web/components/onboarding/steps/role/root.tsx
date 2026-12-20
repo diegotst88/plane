@@ -32,13 +32,13 @@ type Props = {
 };
 
 const ROLES = [
-  { id: "product-manager", label: "Product Manager", icon: CubeOutline },
-  { id: "engineering-manager", label: "Engineering Manager", icon: ViewsOutline },
+  { id: "product-manager", label: "Gerente de produto", icon: CubeOutline },
+  { id: "engineering-manager", label: "Gerente de engenharia", icon: ViewsOutline },
   { id: "designer", label: "Designer", icon: PenToolOutline },
-  { id: "developer", label: "Developer", icon: MonitorOutline },
-  { id: "founder-executive", label: "Founder/Executive", icon: RocketOutline },
-  { id: "operations-manager", label: "Operations Manager", icon: RefreshOutline },
-  { id: "others", label: "Others", icon: CubeOutline },
+  { id: "developer", label: "Desenvolvedor", icon: MonitorOutline },
+  { id: "founder-executive", label: "Fundador/Executivo", icon: RocketOutline },
+  { id: "operations-manager", label: "Gerente de operações", icon: RefreshOutline },
+  { id: "others", label: "Outros", icon: CubeOutline },
 ];
 
 const defaultValues = {
@@ -70,14 +70,14 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
       [await updateUserProfile(profileUpdatePayload)];
       setToast({
         type: "success",
-        title: "Success",
-        message: "Profile setup completed!",
+        title: "Sucesso",
+        message: "Perfil configurado!",
       });
     } catch {
       setToast({
         type: "error",
-        title: "Error",
-        message: "Profile setup failed. Please try again!",
+        title: "Erro",
+        message: "Falha ao configurar o perfil. Tente novamente!",
       });
     }
   };
@@ -97,10 +97,13 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-10">
       {/* Header */}
-      <CommonOnboardingHeader title="What's your role?" description="Let's set up Plane for how you work." />
+      <CommonOnboardingHeader
+        title="Qual é a sua função?"
+        description="Vamos configurar o Plane do seu jeito de trabalhar."
+      />
       {/* Role Selection */}
       <fieldset className="flex min-w-0 flex-col gap-3">
-        <legend className="mb-3 text-body-sm-semibold text-placeholder">Select one</legend>
+        <legend className="mb-3 text-body-sm-semibold text-placeholder">Selecione um</legend>
         <Controller
           control={control}
           name="role"
@@ -163,14 +166,21 @@ export const RoleSetupStep = observer(function RoleSetupStep({ handleStepChange 
       </fieldset>
       {/* Action Buttons */}
       <div className="space-y-3">
-        <Button variant="primary" type="submit" stretch="full" size="lg" disabled={isButtonDisabled} label="Continue" />
+        <Button
+          variant="primary"
+          type="submit"
+          stretch="full"
+          size="lg"
+          disabled={isButtonDisabled}
+          label="Continuar"
+        />
         <Button
           variant="ghost"
           onClick={handleSkip}
           stretch="full"
           size="lg"
           render={<button type="button" />}
-          label="Skip"
+          label="Pular"
         />
       </div>
     </form>

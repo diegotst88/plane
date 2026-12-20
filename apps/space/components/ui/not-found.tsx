@@ -14,8 +14,8 @@ export function PageNotFound() {
         align="center"
         assetKey="error-404"
         assetClassName="size-40"
-        title="Oops! Something went wrong."
-        description="Sorry, the page you are looking for cannot be found. It may have been removed, had its name changed, or is temporarily unavailable."
+        title="Ops! Algo deu errado."
+        description="Desculpe, a página que você procura não foi encontrada. Ela pode ter sido removida, renomeada ou estar temporariamente indisponível."
       />
     </div>
   );

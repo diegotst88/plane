@@ -76,12 +76,12 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
       },
       {
         key: "images",
-        title: "Images",
+        title: "Imagens",
         isEnabled: true,
       },
       {
         key: "upload",
-        title: "Upload",
+        title: "Enviar",
         isEnabled: true,
       },
     ],
@@ -141,9 +141,9 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
           console.error("Error uploading user cover image:", error);
           setIsImageUploading(false);
           setToast({
-            message: error?.error ?? "The image could not be uploaded",
+            message: error?.error ?? "Não foi possível enviar a imagem",
             type: "error",
-            title: "Image not uploaded",
+            title: "Imagem não enviada",
           });
         });
     } else {
@@ -162,9 +162,9 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
           console.error("Error uploading project cover image:", error);
           setIsImageUploading(false);
           setToast({
-            message: error?.error ?? "The image could not be uploaded",
+            message: error?.error ?? "Não foi possível enviar a imagem",
             type: "error",
-            title: "Image not uploaded",
+            title: "Imagem não enviada",
           });
         });
     }
@@ -232,7 +232,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                                       value={value}
                                       onChange={(e) => setFormData({ ...formData, search: e.target.value })}
                                       ref={ref}
-                                      placeholder="Search for images"
+                                      placeholder="Buscar imagens"
                                     />
                                   </InputGroup>
                                 )}
@@ -242,7 +242,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                               variant="primary"
                               size="lg"
                               stretch="auto"
-                              label="Search"
+                              label="Buscar"
                               onClick={() => setSearchParams(formData.search)}
                             />
                           </div>
@@ -255,7 +255,9 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                                     key={image.id}
                                     className="relative col-span-2 aspect-video md:col-span-1"
                                     aria-label={
-                                      image.alt_description ? `Select image: ${image.alt_description}` : "Select image"
+                                      image.alt_description
+                                        ? `Selecionar imagem: ${image.alt_description}`
+                                        : "Selecionar imagem"
                                     }
                                     onClick={() => {
                                       setIsOpen(false);
@@ -272,7 +274,9 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                               </div>
                             ) : (
                               <div className="flex min-h-0 flex-1 items-center justify-center">
-                                <p className="text-center text-caption-md-regular text-tertiary">No images found.</p>
+                                <p className="text-center text-caption-md-regular text-tertiary">
+                                  Nenhuma imagem encontrada.
+                                </p>
                               </div>
                             )
                           ) : (
@@ -298,12 +302,12 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                           type="button"
                           key={imageUrl}
                           className="relative col-span-2 aspect-video md:col-span-1"
-                          aria-label={`Select cover image ${index + 1}`}
+                          aria-label={`Selecionar imagem de capa ${index + 1}`}
                           onClick={() => handleStaticImageSelect(imageUrl)}
                         >
                           <img
                             src={imageUrl}
-                            alt={`Cover image ${index + 1}`}
+                            alt={`Imagem de capa ${index + 1}`}
                             className="absolute top-0 left-0 h-full w-full cursor-pointer rounded-sm object-cover transition-opacity hover:opacity-80"
                           />
                         </button>
@@ -322,7 +326,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                           }`}
                         >
                           <div className="absolute top-0 right-1 z-40">
-                            <Button type="button" variant="tertiary" size="xs" stretch="auto" label="Edit" />
+                            <Button type="button" variant="tertiary" size="xs" stretch="auto" label="Editar" />
                           </div>
                           {image !== null || (value && value !== "") ? (
                             <>
@@ -335,7 +339,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                           ) : (
                             <div>
                               <span className="mt-2 block text-body-xs-medium text-secondary">
-                                {isDragActive ? "Drop image here to upload" : "Drag & drop image here"}
+                                {isDragActive ? "Solte a imagem aqui para enviar" : "Arraste e solte a imagem aqui"}
                               </span>
                             </div>
                           )}
@@ -346,21 +350,21 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                       {fileRejections.length > 0 && (
                         <p className="text-body-xs-regular text-danger-primary">
                           {fileRejections[0].errors[0].code === "file-too-large"
-                            ? "The image size cannot exceed 5 MB."
-                            : "Please upload a file in a valid format."}
+                            ? "A imagem não pode passar de 5 MB."
+                            : "Envie um arquivo em um formato válido."}
                         </p>
                       )}
 
                       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1">
                         <p className="min-w-0 truncate text-body-xs-regular text-secondary">
-                          File formats supported- .jpeg, .jpg, .png, .webp
+                          Formatos aceitos: .jpeg, .jpg, .png, .webp
                         </p>
                         <div className="flex flex-shrink-0 items-center gap-2">
                           <Button
                             variant="secondary"
                             size="md"
                             stretch="auto"
-                            label="Cancel"
+                            label="Cancelar"
                             onClick={() => {
                               setIsOpen(false);
                               setImage(null);
@@ -370,7 +374,7 @@ function ImagePickerPopoverComponent<TFieldValues extends FieldValues = FieldVal
                             variant="primary"
                             size="md"
                             stretch="auto"
-                            label={isImageUploading ? "Uploading" : "Upload & Save"}
+                            label={isImageUploading ? "Enviando" : "Enviar e salvar"}
                             onClick={handleSubmit}
                             disabled={!image}
                             loading={isImageUploading}

@@ -51,7 +51,7 @@ export function InstanceGitlabConfigForm(props: Props) {
       label: "Host",
       description: (
         <>
-          This is either https://gitlab.com or the <CodeBlock>domain.tld</CodeBlock> where you host GitLab.
+          Pode ser https://gitlab.com ou o <CodeBlock>domain.tld</CodeBlock> onde você hospeda o GitLab.
         </>
       ),
       placeholder: "https://gitlab.com",
@@ -61,17 +61,17 @@ export function InstanceGitlabConfigForm(props: Props) {
     {
       key: "GITLAB_CLIENT_ID",
       type: "text",
-      label: "Application ID",
+      label: "ID do aplicativo",
       description: (
         <>
-          Get this from your{" "}
+          Obtenha isto em seu{" "}
           <a
             href="https://docs.gitlab.com/ee/integration/oauth_provider.html"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitLab OAuth application settings
+            Configurações do aplicativo OAuth do GitLab
           </a>
           .
         </>
@@ -83,17 +83,17 @@ export function InstanceGitlabConfigForm(props: Props) {
     {
       key: "GITLAB_CLIENT_SECRET",
       type: "password",
-      label: "Secret",
+      label: "Secreto",
       description: (
         <>
-          The client secret is also found in your{" "}
+          O segredo do cliente também está no seu{" "}
           <a
             href="https://docs.gitlab.com/ee/integration/oauth_provider.html"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitLab OAuth application settings
+            Configurações do aplicativo OAuth do GitLab
           </a>
           .
         </>
@@ -111,14 +111,14 @@ export function InstanceGitlabConfigForm(props: Props) {
       url: `${originURL}/auth/gitlab/callback/`,
       description: (
         <>
-          We will auto-generate this. Paste this into the <CodeBlock darkerShade>Redirect URI</CodeBlock> field of your{" "}
+          Geramos isso automaticamente. Cole no campo <CodeBlock darkerShade>URI de redirecionamento</CodeBlock> campo do seu{" "}
           <a
             href="https://docs.gitlab.com/ee/integration/oauth_provider.html"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitLab OAuth application
+            Aplicativo OAuth do GitLab
           </a>
           .
         </>

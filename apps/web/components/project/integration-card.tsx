@@ -26,11 +26,11 @@ type Props = {
 const integrationDetails: { [key: string]: any } = {
   github: {
     logo: GithubLogo,
-    description: "Select GitHub repository to enable sync.",
+    description: "Selecione um repositório do GitHub para ativar a sincronização.",
   },
   slack: {
     logo: SlackLogo,
-    description: "Get regular updates and control which notification you want to receive.",
+    description: "Receba atualizações e escolha quais notificações deseja receber.",
   },
 };
 
@@ -68,7 +68,7 @@ export function IntegrationCard({ integration }: Props) {
 
         setToast({
           type: "success",
-          title: "Success!",
+          title: "Sucesso!",
           message: `${login}/${name} repository synced with the project successfully.`,
         });
       })
@@ -76,8 +76,8 @@ export function IntegrationCard({ integration }: Props) {
         console.error(err);
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Repository could not be synced with the project. Please try again.",
+          title: "Erro!",
+          message: "Não foi possível sincronizar o repositório com o projeto. Tente novamente.",
         });
       });
   };
@@ -91,7 +91,7 @@ export function IntegrationCard({ integration }: Props) {
               <img
                 src={integrationDetails[integration.integration_detail.provider].logo}
                 className="h-full w-full object-cover"
-                alt={`${integration.integration_detail.title} Logo`}
+                alt={`Logo do ${integration.integration_detail.title}`}
               />
             </div>
             <div>
@@ -112,7 +112,7 @@ export function IntegrationCard({ integration }: Props) {
               label={
                 syncedGithubRepository && syncedGithubRepository.length > 0
                   ? `${syncedGithubRepository[0].repo_detail.owner}/${syncedGithubRepository[0].repo_detail.name}`
-                  : "Select Repository"
+                  : "Selecionar repositório"
               }
               onChange={handleChange}
             />

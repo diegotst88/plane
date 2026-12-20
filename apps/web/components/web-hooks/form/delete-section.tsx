@@ -22,14 +22,14 @@ export function WebhookDeleteSection(props: Props) {
       <Collapsible
         open={isOpen}
         onOpenChange={setIsOpen}
-        trigger={<span className="text-body-md-regular tracking-tight">Danger zone</span>}
+        trigger={<span className="text-body-md-regular tracking-tight">Zona de perigo</span>}
       >
         <div className="flex flex-col gap-8">
           <span className="text-body-xs-regular tracking-tight">
-            Once a webhook is deleted, it cannot be restored. Future events will no longer be delivered to this webhook.
+            Depois de excluído, o webhook não pode ser restaurado. Eventos futuros não serão mais enviados a ele.
           </span>
           <div>
-            <Button variant="danger" size="md" stretch="auto" label="Delete webhook" onClick={openDeleteModal} />
+            <Button variant="danger" size="md" stretch="auto" label="Excluir webhook" onClick={openDeleteModal} />
           </div>
         </div>
       </Collapsible>

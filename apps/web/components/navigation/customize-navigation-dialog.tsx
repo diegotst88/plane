@@ -266,8 +266,8 @@ export const CustomizeNavigationDialog = observer(function CustomizeNavigationDi
             <DialogHeading>
               <DialogTitle>{t("customize_navigation")}</DialogTitle>
               <DialogDescription>
-                Selected items will always stay visible in your sidebar. You can still find the others anytime from the
-                More menu. These changes are personal to you and won&apos;t affect anyone else on your workspace.
+                Os itens selecionados ficam sempre visíveis no menu lateral. Os outros continuam disponíveis no menu
+                Mais. Essas mudanças valem só para você e não afetam mais ninguém no espaço de trabalho.
               </DialogDescription>
             </DialogHeading>
           </DialogHeader>
@@ -334,13 +334,13 @@ export const CustomizeNavigationDialog = observer(function CustomizeNavigationDi
                         size="md"
                         value="ACCORDION"
                         label={t("accordion_navigation_control")}
-                        description="Feature tabs will appear as nested items under project and acts as accordion."
+                        description="As abas de recursos aparecerão como itens dentro do projeto, em formato sanfona."
                       />
                       <RadioGroupFieldOption
                         size="md"
                         value="TABBED"
                         label={t("horizontal_navigation_bar")}
-                        description="Feature tabs will appear as horizontal tabs inside a project."
+                        description="As abas de recursos aparecerão como abas horizontais dentro do projeto."
                       />
                     </RadioGroup>
                   </Field>
@@ -388,7 +388,7 @@ export const CustomizeNavigationDialog = observer(function CustomizeNavigationDi
                           </InputGroup>
                           {parseInt(projectCountInput) < 1 && projectCountInput !== "" && (
                             <InputFieldError id={`${projectCountId}-error`} size="md">
-                              Minimum value is 1
+                              O valor mínimo é 1
                             </InputFieldError>
                           )}
                         </InputField>

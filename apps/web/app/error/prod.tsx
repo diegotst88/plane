@@ -14,12 +14,12 @@ import DefaultLayout from "@/layouts/default-layout";
 const linkMap = [
   {
     key: "mail_to",
-    label: "Contact Support",
+    label: "Falar com o suporte",
     value: "mailto:support@plane.so",
   },
   {
     key: "status",
-    label: "Status Page",
+    label: "Página de status",
     value: "https://status.plane.so/",
   },
   {
@@ -44,8 +44,8 @@ export function ProdErrorComponent({ onGoHome, onReload }: ProdErrorComponentPro
           align="center"
           assetKey="server-error"
           assetClassName="size-40"
-          title="🚧 Looks like something went wrong!"
-          description="We track these errors automatically and working on getting things back up and running. If the problem persists feel free to contact us. In the meantime, try refreshing."
+          title="🚧 Parece que algo deu errado!"
+          description="Registramos esses erros automaticamente e estamos trabalhando para normalizar tudo. Se o problema continuar, fale conosco. Enquanto isso, tente recarregar a página."
           customButton={
             <div className="flex flex-col items-center gap-4">
               <div className="flex flex-wrap items-center justify-center gap-6">
@@ -62,8 +62,8 @@ export function ProdErrorComponent({ onGoHome, onReload }: ProdErrorComponentPro
                 ))}
               </div>
               <div className="flex flex-col gap-4 sm:flex-row">
-                <Button variant="primary" size="lg" stretch="auto" label="Reload" onClick={onReload} />
-                <Button variant="secondary" size="lg" stretch="auto" label="Go to home" onClick={onGoHome} />
+                <Button variant="primary" size="lg" stretch="auto" label="Recarregar" onClick={onReload} />
+                <Button variant="secondary" size="lg" stretch="auto" label="Ir para o início" onClick={onGoHome} />
               </div>
             </div>
           }

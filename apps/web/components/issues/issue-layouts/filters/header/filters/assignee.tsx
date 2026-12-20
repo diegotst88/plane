@@ -19,7 +19,7 @@ export const FilterAssignees = observer(function FilterAssignees(props: Props) {
 
   return (
     <MemberFilterSubmenu
-      label="Assignee"
+      label="Responsável"
       memberIds={memberIds}
       appliedFilters={appliedFilters}
       onToggle={handleUpdate}

@@ -63,12 +63,12 @@ export const PaidPlanUpgradeModal = observer(function PaidPlanUpgradeModal(props
               {/* Free Plan Section */}
               <div className={cn(COMMON_CARD_CLASSNAME)}>
                 <h2 id="paid-plan-upgrade-modal-title" className="flex text-h3-bold leading-8">
-                  Upgrade to a paid plan and unlock missing features.
+                  Faça upgrade para um plano pago e libere os recursos que faltam.
                 </h2>
                 <div className="mt-4 mb-2">
                   <p className="mb-4 pr-8 text-body-xs-regular text-primary">
-                    Dashboards, Workflows, Approvals, Time Management, and other superpowers are just a click away.
-                    Upgrade today to unlock features your teams need yesterday.
+                    Painéis, fluxos de trabalho, aprovações, gestão de tempo e outros recursos estão a um clique. Faça
+                    upgrade para liberar o que suas equipes precisam.
                   </p>
                 </div>
 
@@ -90,7 +90,7 @@ export const PaidPlanUpgradeModal = observer(function PaidPlanUpgradeModal(props
                         target="_blank"
                         rel="noreferrer"
                       >
-                        See full features list
+                        Ver lista completa de recursos
                       </a>
                     </p>
                   }
@@ -112,7 +112,7 @@ export const PaidPlanUpgradeModal = observer(function PaidPlanUpgradeModal(props
                         target="_blank"
                         rel="noreferrer"
                       >
-                        See full features list
+                        Ver lista completa de recursos
                       </a>
                     </p>
                   }
@@ -134,7 +134,7 @@ export const PaidPlanUpgradeModal = observer(function PaidPlanUpgradeModal(props
                         target="_blank"
                         rel="noreferrer"
                       >
-                        See full features list
+                        Ver lista completa de recursos
                       </a>
                     </p>
                   }

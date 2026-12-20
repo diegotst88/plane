@@ -31,8 +31,8 @@ export function useOAuthProviderConfigForm<T extends Partial<IFormattedInstanceC
       const response = await updateInstanceConfigurations(formData);
       setToast({
         type: "success",
-        title: "Done!",
-        message: `Your ${providerName} authentication is configured. You should test it now.`,
+        title: "Pronto!",
+        message: `A autenticação com ${providerName} está configurada. Teste agora.`,
       });
       const savedValues = Object.fromEntries(
         Object.keys(formData).map((key) => [key, response.find((item) => item.key === key)?.value])

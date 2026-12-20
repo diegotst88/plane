@@ -53,7 +53,7 @@ export const SettingsMobileNav = observer(function SettingsMobileNav(props: Prop
           size="sm"
           render={<button type="button" className="group z-50 shrink-0" />}
           icon={<Icon icon={MenuOutline} />}
-          aria-label="Toggle settings menu"
+          aria-label="Abrir/fechar menu de configurações"
           onClick={() => toggleSidebar()}
         />
       </div>

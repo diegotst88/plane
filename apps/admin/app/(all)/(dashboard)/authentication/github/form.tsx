@@ -48,17 +48,17 @@ export function InstanceGithubConfigForm(props: Props) {
     {
       key: "GITHUB_CLIENT_ID",
       type: "text",
-      label: "Client ID",
+      label: "ID do cliente",
       description: (
         <>
-          You will get this from your{" "}
+          Você encontra isso no seu{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitHub OAuth application settings.
+            Configurações do aplicativo OAuth do GitHub.
           </a>
         </>
       ),
@@ -69,17 +69,17 @@ export function InstanceGithubConfigForm(props: Props) {
     {
       key: "GITHUB_CLIENT_SECRET",
       type: "password",
-      label: "Client secret",
+      label: "Segredo do cliente",
       description: (
         <>
-          Your client secret is also found in your{" "}
+          Seu client secret também fica no seu{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
           >
-            GitHub OAuth application settings.
+            Configurações do aplicativo OAuth do GitHub.
           </a>
         </>
       ),
@@ -90,8 +90,8 @@ export function InstanceGithubConfigForm(props: Props) {
     {
       key: "GITHUB_ORGANIZATION_ID",
       type: "text",
-      label: "Organization ID",
-      description: <>The organization github ID.</>,
+      label: "ID da organização",
+      description: <>O ID da organização no GitHub.</>,
       placeholder: "123456789",
       error: Boolean(errors.GITHUB_ORGANIZATION_ID),
       required: false,
@@ -101,17 +101,17 @@ export function InstanceGithubConfigForm(props: Props) {
   const GITHUB_COMMON_SERVICE_DETAILS: TCopyField[] = [
     {
       key: "Origin_URL",
-      label: "Origin URL",
+      label: "URL de origem",
       url: originURL,
       description: (
         <>
-          We will auto-generate this. Paste this into the <CodeBlock darkerShade>Authorized origin URL</CodeBlock> field{" "}
+          Geramos isso automaticamente. Cole no campo <CodeBlock darkerShade>URL de origem autorizada</CodeBlock> field{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="GitHub OAuth application settings"
+            aria-label="Configurações do aplicativo OAuth do GitHub"
           >
             here.
           </a>
@@ -127,14 +127,14 @@ export function InstanceGithubConfigForm(props: Props) {
       url: `${originURL}/auth/github/callback/`,
       description: (
         <>
-          We will auto-generate this. Paste this into your <CodeBlock darkerShade>Authorized Callback URI</CodeBlock>{" "}
+          Geramos isso automaticamente. Cole no seu <CodeBlock darkerShade>URI de callback autorizada</CodeBlock>{" "}
           field{" "}
           <a
             href="https://github.com/settings/applications/new"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="GitHub OAuth application settings"
+            aria-label="Configurações do aplicativo OAuth do GitHub"
           >
             here.
           </a>

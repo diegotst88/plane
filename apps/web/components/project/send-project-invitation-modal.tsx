@@ -105,9 +105,9 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
         if (onSuccess) onSuccess();
         onClose();
         setToast({
-          title: "Success!",
+          title: "Sucesso!",
           type: "success",
-          message: "Members added successfully.",
+          message: "Membros adicionados com sucesso.",
         });
       })
       .catch((error) => {
@@ -206,7 +206,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                             onChange={(val: string) => handleMemberChange(index, val, onChange)}
                             variant="select-lg"
                             memberIds={uninvitedPeople}
-                            placeholder="Select co-worker"
+                            placeholder="Selecionar colega"
                           />
                         )}
                       />
@@ -233,7 +233,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                                   onChange={(key) => onChange(parseInt(key))}
                                   getOptionValue={(role) => String(role.key)}
                                   getOptionLabel={(role) => role.label}
-                                  placeholder="Select role"
+                                  placeholder="Selecionar função"
                                   showSearch={false}
                                   pinSelected={false}
                                 >
@@ -243,7 +243,7 @@ export const SendProjectInvitationModal = observer(function SendProjectInvitatio
                                     tooltip={{ emptyContent: "Select role" }}
                                   >
                                     <span className="min-w-0 grow truncate text-left capitalize">
-                                      {value ? ROLE[value] : "Select role"}
+                                      {value ? ROLE[value] : "Selecionar função"}
                                     </span>
                                   </Select.Trigger>
                                 </Select>

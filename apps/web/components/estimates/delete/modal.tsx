@@ -53,16 +53,16 @@ export const DeleteEstimateModal = observer(function DeleteEstimateModal(props: 
       setButtonLoader(false);
       setToast({
         type: "success",
-        title: "Estimate deleted",
-        message: "Estimate has been removed from your project.",
+        title: "Estimativa excluída",
+        message: "A estimativa foi removida do projeto.",
       });
       handleClose();
     } catch (_error) {
       setButtonLoader(false);
       setToast({
         type: "error",
-        title: "Estimate creation failed",
-        message: "We were unable to delete the estimate, please try again.",
+        title: "Falha ao criar a estimativa",
+        message: "Não foi possível excluir a estimativa. Tente novamente.",
       });
     }
   };
@@ -83,16 +83,16 @@ export const DeleteEstimateModal = observer(function DeleteEstimateModal(props: 
           {/* heading */}
           <DialogHeader>
             <DialogHeading>
-              <DialogTitle>Delete Estimate System</DialogTitle>
+              <DialogTitle>Excluir sistema de estimativa</DialogTitle>
             </DialogHeading>
           </DialogHeader>
 
           {/* estimate steps */}
           <DialogBody tabIndex={0}>
             <div className="text-body-sm-regular text-secondary">
-              Deleting the estimate <span className="font-bold text-primary">{estimate?.name}</span>
-              &nbsp;system will remove it from all work items permanently. This action cannot be undone. If you add
-              estimates again, you will need to update all the work items.
+              Excluindo a estimativa <span className="font-bold text-primary">{estimate?.name}</span>
+              &nbsp;o sistema removerá isso de todos os itens de trabalho permanentemente. Esta ação não pode ser
+              desfeita. Se você adicionar estimativas novamente, precisará atualizar todos os itens de trabalho.
             </div>
           </DialogBody>
         </DialogMain>
@@ -104,7 +104,7 @@ export const DeleteEstimateModal = observer(function DeleteEstimateModal(props: 
             onClick={handleClose}
             disabled={buttonLoader}
             stretch="auto"
-            label="Cancel"
+            label="Cancelar"
           />
           <Button
             variant="danger"
@@ -112,7 +112,7 @@ export const DeleteEstimateModal = observer(function DeleteEstimateModal(props: 
             onClick={handleDeleteEstimate}
             disabled={buttonLoader}
             stretch="auto"
-            label={buttonLoader ? "Deleting" : "Delete Estimate"}
+            label={buttonLoader ? "Excluindo" : "Excluir estimativa"}
           />
         </DialogActions>
       </DialogContent>

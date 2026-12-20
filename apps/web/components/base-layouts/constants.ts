@@ -11,16 +11,16 @@ export const BASE_LAYOUTS: IBaseLayoutConfig[] = [
   {
     key: "list",
     icon: ListOutline,
-    label: "List Layout",
+    label: "Layout de lista",
   },
   {
     key: "kanban",
     icon: BoardOutline,
-    label: "Board Layout",
+    label: "Layout de quadro",
   },
   {
     key: "gantt",
     icon: TimelineOutline,
-    label: "Gantt Layout",
+    label: "Layout de Gantt",
   },
 ];

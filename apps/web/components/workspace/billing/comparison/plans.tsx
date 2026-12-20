@@ -62,7 +62,7 @@ export function ComingSoonBadge({ className }: { className?: string }) {
         className
       )}
     >
-      COMING SOON
+      EM BREVE
     </span>
   );
 }
@@ -72,11 +72,11 @@ export const PLANS_LIST: TPlanePlans[] = ["free", "one", "pro", "business", "ent
 export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   {
     id: "project-work-tracking",
-    title: "Project + work tracking",
+    title: "Acompanhamento de projetos + trabalho",
     features: [
       {
-        title: "Projects",
-        description: "Add projects to house work items, cycles, and modules.",
+        title: "Projetos",
+        description: "Adicione projetos para organizar itens de trabalho, ciclos e módulos.",
         cloud: {
           free: true,
           one: true,
@@ -86,8 +86,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Work items",
-        description: "Add work via work items, set properties for tracking, and add to\ncycles or modules.",
+        title: "Itens de trabalho",
+        description:
+          "Registre o trabalho em itens de trabalho, defina propriedades para acompanhamento e adicione a ciclos ou módulos.",
         cloud: {
           free: true,
           one: true,
@@ -97,8 +98,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Comments",
-        description: "Respond to work items, @mention members, and brainstorm\ntogether without leaving Plane.",
+        title: "Comentários",
+        description: "Responda a itens de trabalho, mencione membros com @ e troque ideias sem sair do Plane.",
         cloud: {
           free: true,
           one: true,
@@ -108,8 +109,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Cycles",
-        description: "Track work in timeboxes with differing frequency.",
+        title: "Ciclos",
+        description: "Acompanhe o trabalho em períodos com frequências diferentes.",
         cloud: {
           free: true,
           one: true,
@@ -119,8 +120,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Modules",
-        description: "Group replicable work in modules with their own\nleads.",
+        title: "Módulos",
+        description: "Agrupe trabalho recorrente em módulos com seus próprios líderes.",
         cloud: {
           free: true,
           one: true,
@@ -131,8 +132,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Intake",
-        description:
-          "See suggestions and feedback from viewers and\nguests before you decide to add them to your\nproject.",
+        description: "Veja sugestões e comentários de leitores e convidados antes de adicioná-los ao projeto.",
         cloud: {
           free: true,
           one: true,
@@ -142,8 +142,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Estimates",
-        description: "Measure effort in points in a system that works for\nyou.",
+        title: "Estimativas",
+        description: "Meça o esforço em pontos com o sistema que funciona para você.",
         cloud: {
           free: "Basic",
           one: "Basic",
@@ -156,11 +156,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "project-work-management",
-    title: "Project + work management",
+    title: "Gestão de projetos + trabalho",
     features: [
       {
-        title: "Bulk Ops",
-        description: "Add several work items to cycles or modules, transfer\nthem, or edit their properties.",
+        title: "Operações em massa",
+        description: "Adicione vários itens de trabalho a ciclos ou módulos, transfira-os ou edite suas propriedades.",
         cloud: {
           free: false,
           one: "Limited props",
@@ -168,20 +168,21 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
           business: (
             <span className="flex flex-col items-end gap-1 lg:items-center">
               <ComingSoonBadge />
-              Work item transfers and conversions
+              Transferências e conversões de itens de trabalho
             </span>
           ),
           enterprise: (
             <span className="flex flex-col items-end gap-1 lg:items-center">
               <ComingSoonBadge />
-              Work item transfers and conversions
+              Transferências e conversões de itens de trabalho
             </span>
           ),
         },
       },
       {
-        title: "Time Tracking + Worklogs",
-        description: "Track time per work item, see aggregated reports, and\nfilter by need.",
+        title: "Controle de tempo + registros de trabalho",
+        description:
+          "Registre o tempo por item de trabalho, veja relatórios consolidados e filtre conforme a necessidade.",
         cloud: {
           free: false,
           one: "Basic",
@@ -192,7 +193,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Active Cycles",
-        description: "See all running cycles across all projects, or soon, in\na single project.",
+        description: "Veja todos os ciclos em andamento em todos os projetos.",
         cloud: {
           free: false,
           one: true,
@@ -202,8 +203,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Work item Types",
-        description: "Create your own work item types with your own\nproperties.",
+        title: "Tipos de item de trabalho",
+        description: "Crie seus próprios tipos de item de trabalho com suas propriedades.",
         cloud: {
           free: false,
           one: false,
@@ -213,8 +214,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Custom Properties",
-        description: "Create your own properties and apply them to your\nworkspace or project.",
+        title: "Propriedades personalizadas",
+        description: "Crie suas próprias propriedades e aplique-as ao espaço de trabalho ou projeto.",
         cloud: {
           free: false,
           one: false,
@@ -224,8 +225,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Dependencies in Gantt",
-        description: "Adjust timelines for dependent work items visually on\nour Gantt layout.",
+        title: "Dependências no Gantt",
+        description: "Ajuste visualmente os prazos de itens de trabalho dependentes no layout de Gantt.",
         cloud: {
           free: false,
           one: false,
@@ -235,8 +236,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Work item Transfers",
-        description: "Move a work item from a project or a cycle to\nanother.",
+        title: "Transferências de itens de trabalho",
+        description: "Mova um item de trabalho de um projeto ou ciclo para outro.",
         cloud: {
           free: false,
           one: false,
@@ -246,9 +247,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Auto-transfer Cycle Work items",
+        title: "Transferência automática de itens de trabalho do ciclo",
         description:
-          "Transfer incomplete work items from a completed cycle\nto the next cycle or to the default project state. ",
+          "Transfira itens de trabalho incompletos de um ciclo concluído para o próximo ciclo ou para o estado padrão do projeto.",
         cloud: {
           free: false,
           one: false,
@@ -259,7 +260,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Epics",
-        description: "Organize long-term work in epics that house work items,\ncycles, and modules.",
+        description: "Organize trabalhos de longo prazo em Epics que reúnem itens de trabalho, ciclos e módulos.",
         cloud: {
           free: false,
           one: false,
@@ -269,8 +270,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Initiatives",
-        description: "Create initiatives to roll up several epics.",
+        title: "Iniciativas",
+        description: "Crie iniciativas para agrupar vários Epics.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -281,9 +282,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Checkpoints",
+        title: "Pontos de controle",
         description:
-          "Add markers to Projects, Epics and Initiatives to keep your\nteam on track and report on progress.",
+          "Adicione marcos a projetos, Epics e iniciativas para manter a equipe no rumo e acompanhar o progresso.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -294,8 +295,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Module Overview",
-        description: "Like Cycle Overviews, see relevant details and\nprogress charts for each module.",
+        title: "Resumo do módulo",
+        description: "Assim como no resumo dos ciclos, veja detalhes e gráficos de progresso de cada módulo.",
         cloud: {
           free: false,
           one: false,
@@ -305,8 +306,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Auto-assignment In Modules",
-        description: "Choose assignment rules for work items in a\nmodule including Linear, Round Robin, or Capacity.",
+        title: "Atribuição automática em módulos",
+        description:
+          "Escolha regras de atribuição para itens de trabalho em um módulo: linear, rodízio ou por capacidade.",
         cloud: {
           free: false,
           one: false,
@@ -328,9 +330,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       //   },
       // },
       {
-        title: "Public, Private, and Secret projects",
+        title: "Projetos públicos, privados e secretos",
         description:
-          "Public projects are visible and accessible to\neveryone. Private ones are visible but need approval\nto join. Secret projects aren't visible or accessible.",
+          "Projetos públicos ficam visíveis e acessíveis a todos. Os privados ficam visíveis, mas exigem aprovação para entrar. Projetos secretos não ficam visíveis nem acessíveis.",
         cloud: {
           free: false,
           one: false,
@@ -340,9 +342,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "State Of Projects",
-        description:
-          "See all projects laid across states that highlight\nthose that need attention and those on track.",
+        title: "Situação dos projetos",
+        description: "Veja todos os projetos por estado, destacando os que precisam de atenção e os que estão em dia.",
         cloud: {
           free: false,
           one: false,
@@ -365,9 +366,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       //   },
       // },
       {
-        title: "Pre-defined work item Templates",
+        title: "Modelos de item de trabalho predefinidos",
         description:
-          "Choose from our available work item templates that\ncustomize work item types and properties for several\nuse cases.",
+          "Escolha entre os modelos de item de trabalho disponíveis, que personalizam tipos e propriedades para vários casos de uso.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -378,8 +379,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Teamspace Cycles",
-        description: "See multiple cycles in multiple projects at once.",
+        title: "Ciclos do espaço da equipe",
+        description: "Veja vários ciclos de vários projetos ao mesmo tempo.",
         cloud: {
           free: false,
           one: false,
@@ -389,8 +390,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Project Templates",
-        description: "Save states, workflows, automation, and other project\nsettings into templates.",
+        title: "Modelos de projeto",
+        description: "Salve estados, fluxos, automações e outras configurações do projeto como modelos.",
         cloud: {
           free: false,
           one: false,
@@ -400,8 +401,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Baselines And Deviations",
-        description: "Declare baselines for how your projects progress\nand zoom in on deviations.",
+        title: "Linhas de base e desvios",
+        description: "Defina linhas de base para o andamento dos projetos e analise os desvios.",
         cloud: {
           free: false,
           one: false,
@@ -411,8 +412,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Scheduled Comms",
-        description: "Schedule reports, notifications, and messages to\nthird-party tools.",
+        title: "Comunicações agendadas",
+        description: "Agende relatórios, notificações e mensagens para ferramentas de terceiros.",
         cloud: {
           free: false,
           one: false,
@@ -422,8 +423,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Intake Assignees",
-        description: "Assign approved Intake work items to a member by\ndefault.",
+        title: "Responsáveis do Intake",
+        description: "Atribuir por padrão a um membro os itens de trabalho aprovados no Intake.",
         cloud: {
           free: false,
           one: false,
@@ -433,8 +434,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Custom SLAs",
-        description: "Set SLA matrices for time-sensitive work items.",
+        title: "SLAs personalizados",
+        description: "Defina matrizes de SLA para itens de trabalho com prazo crítico.",
         cloud: {
           free: false,
           one: false,
@@ -444,8 +445,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Intake Forms",
-        description: "Take Intake work items from externally accessible web\nforms.",
+        title: "Formulários do Intake",
+        description: "Receba itens de trabalho no Intake por formulários web externos.",
         cloud: {
           free: false,
           one: false,
@@ -455,8 +456,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Emails For Intake",
-        description: "Get an email address for reporting work items\ndirectly into a project's Intake.",
+        title: "E-mails para o Intake",
+        description: "Receba um endereço de e-mail para registrar itens de trabalho direto no Intake do projeto.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -470,12 +471,12 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "visualization",
-    title: "Visualization",
+    title: "Visualização",
     features: [
       {
         title: "Layouts",
         description:
-          "Choose from the List, the Board, the Calendar, the\nGantt, or the Spreadsheet layout for your work items.",
+          "Escolha entre os layouts de lista, quadro, calendário, Gantt ou planilha para seus itens de trabalho.",
         cloud: {
           free: true,
           one: true,
@@ -485,8 +486,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Views",
-        description: "Save sort, filter, and display options on a layout to a\nview.",
+        title: "Visualizações",
+        description: "Salve ordenação, filtros e opções de exibição de um layout em uma visualização.",
         cloud: {
           free: true,
           one: true,
@@ -496,8 +497,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Shared Views",
-        description: "Choose a few members to share a view with.",
+        title: "Visualizações compartilhadas",
+        description: "Escolha alguns membros para compartilhar uma visualização.",
         cloud: {
           free: false,
           one: false,
@@ -507,8 +508,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Publish Views",
-        description: "Put a view on the Internet and let your customers\ninteract with them.",
+        title: "Publicar visualizações",
+        description: "Publique uma visualização na internet e deixe seus clientes interagirem com ela.",
         cloud: {
           free: false,
           one: false,
@@ -518,8 +519,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Dashboards and Widgets",
-        description: "Create your own dashboards with custom widgets\nand data types.",
+        title: "Painéis e widgets",
+        description: "Crie seus próprios painéis com widgets e tipos de dados personalizados.",
         cloud: {
           free: false,
           one: false,
@@ -532,12 +533,12 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "analytics-reports",
-    title: "Analytics + reports",
+    title: "Análises + relatórios",
     features: [
       {
-        title: "Progress Charts",
+        title: "Gráficos de progresso",
         description:
-          "Track progress in cycles, modules, and overviews\nthroughout Plane without switching to dashboards\nor Analytics.",
+          "Acompanhe o progresso de ciclos, módulos e visões gerais em todo o Plane sem abrir painéis ou Análises.",
         cloud: {
           free: false,
           one: false,
@@ -547,8 +548,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Cycle Reports",
-        description: "Get on-demand cycle reports during and after a\ncycle. Revisit reports anytime from permalinks.",
+        title: "Relatórios de ciclo",
+        description:
+          "Gere relatórios do ciclo durante e depois dele. Consulte os relatórios a qualquer momento por links permanentes.",
         cloud: {
           free: false,
           one: false,
@@ -558,8 +560,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Insights",
-        description: "Hindsight, On-demand insights, Foresights.",
+        title: "Análises",
+        description: "Retrospectiva, análises sob demanda e previsões.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -582,8 +584,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       //   },
       // },
       {
-        title: "Advanced Pages Analytics",
-        description: "See who's viewing, sharing, and commenting on\nyour pages along with other useful info.",
+        title: "Análises avançadas de páginas",
+        description:
+          "Veja quem está vendo, compartilhando e comentando suas páginas, além de outras informações úteis.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -594,8 +597,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Custom Reports",
-        description: "Generate reports by any dimension and metric\nacross your project or workspace.",
+        title: "Relatórios personalizados",
+        description: "Gere relatórios por qualquer dimensão e métrica do projeto ou espaço de trabalho.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -609,11 +612,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "navigation",
-    title: "Navigation",
+    title: "Navegação",
     features: [
       {
         title: "Power K",
-        description: "Access a keyboard-first gateway to almost anything\nin Plane.",
+        description: "Acesse quase tudo no Plane direto pelo teclado.",
         cloud: {
           free: true,
           one: true,
@@ -657,7 +660,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       {
         title: "PQL",
         description:
-          "Write Plane Query Language in search with support\nfor Boolean operators. Soon, you can write natural\nlanguage queries.",
+          "Use a Plane Query Language na busca, com suporte a operadores booleanos. Em breve, você poderá buscar em linguagem natural.",
         cloud: {
           free: false,
           one: false,
@@ -670,11 +673,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "workspace-user-management",
-    title: "Workspace and user management",
+    title: "Gestão de espaço de trabalho e usuários",
     features: [
       {
-        title: "Member limit",
-        description: "Number of seats that can use project and work management features",
+        title: "Limite de membros",
+        description: "Número de licenças que podem usar os recursos de gestão de projetos e trabalho",
         selfHostedDescription: "Number of users that our standard infra supports\nIncrease infra to get more users",
         cloud: {
           free: "12",
@@ -692,8 +695,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Roles",
-        description: "Choose from one of four pre-defined roles or create\ncustom ones with RBAC.",
+        title: "Funções",
+        description: "Escolha uma das quatro funções predefinidas ou crie funções personalizadas com RBAC.",
         cloud: {
           free: "Basic",
           one: "Basic",
@@ -703,8 +706,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Guests",
-        description: "Let some users see everything or just their work items in\na project.",
+        title: "Convidados",
+        description: "Permita que alguns usuários vejam tudo ou só os próprios itens de trabalho em um projeto.",
         cloud: {
           free: false,
           one: "5 per paid member",
@@ -714,8 +717,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Approvals",
-        description: "Set workspace, project, and work item type approvals to\ndesignated admins.",
+        title: "Aprovações",
+        description:
+          "Defina aprovações de espaço de trabalho, projeto e tipo de item de trabalho para administradores designados.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -726,8 +730,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Admin Interface",
-        description: "Get an admin overview to manage workspace and\nproject settings.",
+        title: "Interface de administração",
+        description:
+          "Tenha uma visão de administrador para gerenciar configurações do espaço de trabalho e dos projetos.",
         cloud: {
           free: false,
           one: false,
@@ -737,8 +742,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Workspace Activity Logs",
-        description: "See filterable activity logs for your entire\nworkspace.",
+        title: "Registros de atividade do espaço de trabalho",
+        description: "Veja logs de atividade filtráveis de todo o espaço de trabalho.",
         cloud: {
           free: false,
           one: false,
@@ -748,8 +753,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "API-enabled Audit Logs",
-        description: "See a full-workspace audit log and use APIs to flag\nPlane activity in compliance systems.",
+        title: "Logs de auditoria via API",
+        description:
+          "Veja o log de auditoria de todo o espaço de trabalho e use APIs para enviar a atividade do Plane a sistemas de conformidade.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -763,11 +769,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "automations-workflows",
-    title: "Automations and workflows",
+    title: "Automações e fluxos de trabalho",
     features: [
       {
-        title: "Trigger And Action",
-        description: "Choose a trigger and a corresponding action per\nautomation flow.",
+        title: "Gatilho e ação",
+        description: "Escolha um gatilho e a ação correspondente para cada fluxo de automação.",
         cloud: {
           free: false,
           one: false,
@@ -777,8 +783,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Decisions And Loops Automation",
-        description: "Use actions as triggers indefinitely in an\nautomation flow.",
+        title: "Automação com decisões e repetições",
+        description: "Use ações como gatilhos sem limite em um fluxo de automação.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -789,8 +795,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Number of automations",
-        description: "Total number of automation flows in your\nworkspace",
+        title: "Número de automações",
+        description: "Número total de fluxos de automação no seu espaço de trabalho",
         cloud: {
           free: false,
           one: false,
@@ -803,11 +809,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "knowledge-management",
-    title: "Knowledge management",
+    title: "Gestão do conhecimento",
     features: [
       {
-        title: "Pages",
-        description: "Build knowledge bases for your teams which are\naccessible & shareable.",
+        title: "Páginas",
+        description: "Crie bases de conhecimento acessíveis e compartilháveis para suas equipes.",
         cloud: {
           free: true,
           one: true,
@@ -817,8 +823,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Real-time Collab",
-        description: "Edit a page together with members in your project,\nteam, or workspace.",
+        title: "Colaboração em tempo real",
+        description: "Edite uma página junto com membros do projeto, equipe ou espaço de trabalho.",
         cloud: {
           free: false,
           one: true,
@@ -828,8 +834,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Work item Embeds",
-        description: "Embed work items from any project you are a member\nof.",
+        title: "Incorporação de itens de trabalho",
+        description: "Incorpore itens de trabalho de qualquer projeto do qual você participa.",
         cloud: {
           free: false,
           one: true,
@@ -839,8 +845,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Link-to-work items",
-        description: "Link pages in work items in a separate section in work item\ndetails.",
+        title: "Vínculo com itens de trabalho",
+        description: "Vincule páginas aos itens de trabalho em uma seção própria dos detalhes do item.",
         cloud: {
           free: false,
           one: true,
@@ -850,9 +856,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Publish",
+        title: "Publicar",
         description:
-          "Put your pages on the web for external users and let\nthem comment without signing into your workspace.",
+          "Publique suas páginas para usuários externos e deixe que comentem sem entrar no seu espaço de trabalho.",
         cloud: {
           free: false,
           one: true,
@@ -863,7 +869,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Wiki",
-        description: "Create company-wide wikis or knowledge bases\nwithout creating a project.",
+        description: "Crie wikis ou bases de conhecimento para toda a empresa sem criar um projeto.",
         cloud: {
           free: false,
           one: true,
@@ -873,8 +879,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Exports",
-        description: "Export page content into PDFs or Word-compatible\ndocs.",
+        title: "Exportações",
+        description: "Exporte o conteúdo da página em PDF ou documentos compatíveis com Word.",
         cloud: {
           free: false,
           one: false,
@@ -884,8 +890,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Templates",
-        description: "Use pages as templates for your project, team, or\nworkspace.",
+        title: "Modelos",
+        description: "Use páginas como modelos para seu projeto, equipe ou espaço de trabalho.",
         cloud: {
           free: false,
           one: false,
@@ -895,8 +901,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Versions",
-        description: "See restorable version of edits to your pages.",
+        title: "Versões",
+        description: "Veja versões restauráveis das edições das suas páginas.",
         cloud: {
           free: false,
           one: false,
@@ -906,9 +912,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Databases + Formulas",
-        description:
-          "Put databases and formulas into a page without\nworrying about losing text, images, or other content\ntypes.",
+        title: "Bancos de dados + fórmulas",
+        description: "Coloque bancos de dados e fórmulas em uma página sem perder textos, imagens ou outros conteúdos.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -919,8 +924,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Nested Pages",
-        description: "Pages inside a page, organize your pages\nas you see fit for the progressive\ndisclosure.",
+        title: "Páginas aninhadas",
+        description: "Páginas dentro de páginas: organize como achar melhor.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -934,11 +939,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "importers",
-    title: "Importers",
+    title: "Importadores",
     features: [
       {
         title: "Jira",
-        description: "Import your work items and members from Jira.",
+        description: "Importe seus itens de trabalho e membros do Jira.",
         cloud: {
           free: "Without custom props",
           one: "Without custom props",
@@ -949,7 +954,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "GitHub",
-        description: "Import your work items and members from GitHub.",
+        description: "Importe seus itens de trabalho e membros do GitHub.",
         cloud: {
           free: "Without custom props",
           one: "Without custom props",
@@ -962,13 +967,13 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "integrations",
-    title: "Integrations",
+    title: "Integrações",
     comingSoon: true,
     features: [
       {
         title: "GitHub",
         description:
-          "Sync Plane work items and states to GitHub work items and\nstates. Update GitHub automatically with activity\nfrom Plane and vice-versa.",
+          "Sincronize itens de trabalho e estados do Plane com o GitHub. Atualize o GitHub automaticamente com a atividade do Plane e vice-versa.",
         cloud: {
           free: false,
           one: false,
@@ -979,7 +984,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Slack",
-        description: "Get Plane activity in Slack and use / commands in\nSlack to make changes in Plane.",
+        description: "Receba a atividade do Plane no Slack e use comandos / no Slack para fazer alterações no Plane.",
         cloud: {
           free: false,
           one: false,
@@ -990,7 +995,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Zapier",
-        description: "Run if-then-else automations using Zapier.",
+        description: "Execute automações condicionais com o Zapier.",
         cloud: {
           free: false,
           one: false,
@@ -1001,7 +1006,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Zendesk",
-        description: "Create Plane work items from Zendesk tickets.",
+        description: "Crie itens de trabalho no Plane a partir de tickets do Zendesk.",
         cloud: {
           free: false,
           one: false,
@@ -1012,7 +1017,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "Freshdesk",
-        description: "Create Plane work items from Freshdesk tickets.",
+        description: "Crie itens de trabalho no Plane a partir de tickets do Freshdesk.",
         cloud: {
           free: false,
           one: false,
@@ -1025,12 +1030,12 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "storage",
-    title: "Storage",
+    title: "Armazenamento",
     cloudOnly: true,
     features: [
       {
-        title: "Space",
-        description: "Total storage allowed per workspace",
+        title: "Espaço",
+        description: "Armazenamento total permitido por espaço de trabalho",
         cloud: {
           free: "5GB",
           one: false,
@@ -1040,8 +1045,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Max file size",
-        description: "Limit for uploads to your workspace",
+        title: "Tamanho máximo do arquivo",
+        description: "Limite de envio para o seu espaço de trabalho",
         cloud: {
           free: "5 MB",
           one: false,
@@ -1054,11 +1059,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "security",
-    title: "Security",
+    title: "Segurança",
     features: [
       {
         title: "SAML",
-        description: "Get the officially supported SAML implementation\nand make Plane secure with any IdP.",
+        description: "Use a implementação oficial de SAML e proteja o Plane com qualquer IdP.",
         cloud: {
           free: false,
           one: true,
@@ -1069,7 +1074,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "OIDC",
-        description: "Get the officially supported OIDC implementation\nand make Plane secure with any IdP.",
+        description: "Use a implementação oficial de OIDC e proteja o Plane com qualquer IdP.",
         selfHostedOnly: true,
         cloud: {
           free: false,
@@ -1080,9 +1085,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Domain Security",
+        title: "Segurança de domínio",
         description:
-          "Choose other domains that can authenticate into\nyour Plane workspace or restrict all but one domain.",
+          "Escolha outros domínios que podem entrar no seu espaço de trabalho do Plane ou restrinja a um único domínio.",
         cloud: {
           free: false,
           one: false,
@@ -1092,8 +1097,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Two-factor authentication and passkeys",
-        description: "Secure your Plane workspace with device-\ndependent two-factor authentication and passkeys. ",
+        title: "Autenticação em dois fatores e chaves de acesso",
+        description: "Proteja seu espaço de trabalho do Plane com autenticação de dois fatores e chaves de acesso.",
         cloud: {
           free: false,
           one: false,
@@ -1103,8 +1108,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Password Policy",
-        description: "Set custom password policies in line with your\ncompliance requirements.",
+        title: "Política de senha",
+        description: "Defina políticas de senha conforme seus requisitos de conformidade.",
         cloud: {
           free: false,
           one: false,
@@ -1115,7 +1120,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "LDAP",
-        description: "Get our official LDAP implementation and secure\nyour Plane workspace with your LDAP server.",
+        description:
+          "Use nossa implementação oficial de LDAP e proteja seu espaço de trabalho do Plane com seu servidor LDAP.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -1129,12 +1135,12 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "self-hosted",
-    title: "Self-hosted",
+    title: "Auto-hospedado",
     selfHostedOnly: true,
     features: [
       {
         title: "God Mode",
-        description: "Manage your self-hosted Plane instance better with\nan instance admin interface.",
+        description: "Gerencie melhor sua instância auto-hospedada do Plane com uma interface de administração.",
         cloud: {
           free: true,
           one: true,
@@ -1144,8 +1150,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "One-click Deployment",
-        description: "Install and deploy your self-hosted Plane to any\nprivate cloud with a single-line command.",
+        title: "Implantação em um clique",
+        description: "Instale e publique seu Plane auto-hospedado em qualquer nuvem privada com um único comando.",
         cloud: {
           free: false,
           one: true,
@@ -1155,8 +1161,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Digital Ocean Marketplace app",
-        description: "Get our Digital Ocean-compatible app on their\nmarketplace.",
+        title: "Aplicativo do Digital Ocean Marketplace",
+        description: "Obtenha nosso aplicativo compatível com Digital Ocean no marketplace deles.",
         cloud: {
           free: false,
           one: true,
@@ -1166,8 +1172,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Heroku Platform app",
-        description: "Get our Heroku Platform-compatible app and deploy\nto Heroku easily.",
+        title: "Aplicativo da plataforma Heroku",
+        description: "Obtenha nosso aplicativo compatível com Heroku e publique nele com facilidade.",
         cloud: {
           free: false,
           one: true,
@@ -1178,7 +1184,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "AWS AMI",
-        description: "Get our AMI-compatible app from the AWS\nmarketplace.",
+        description: "Obtenha nosso aplicativo compatível com AMI no AWS Marketplace.",
         cloud: {
           free: false,
           one: true,
@@ -1188,8 +1194,8 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         },
       },
       {
-        title: "Private deployments",
-        description: "Get our hosted Cloud app on a private Cloud\nmanaged by us.",
+        title: "Implantações privadas",
+        description: "Use nosso aplicativo em uma nuvem privada gerenciada por nós.",
         comingSoon: true,
         cloud: {
           free: false,
@@ -1203,11 +1209,11 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
   },
   {
     id: "support",
-    title: "Support",
+    title: "Suporte",
     features: [
       {
-        title: "Channels",
-        description: "Get access to one or more Support channels\nby your plan.",
+        title: "Canais",
+        description: "Tenha acesso a um ou mais canais de suporte conforme seu plano.",
         cloud: {
           free: (
             <>
@@ -1235,9 +1241,9 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
         title: "SLA",
         description: (
           <>
-            Get business-friendly SLAs with higher plans. SLAs are by priority of work item and tiers{" "}
+            Tenha SLAs empresariais nos planos superiores. Os SLAs variam por prioridade do item de trabalho e por plano{" "}
             <a href="https://plane.so/talk-to-sales" target="_blank" rel="noopener noreferrer" className="underline">
-              can be requested
+              pode ser solicitado
             </a>
             .
           </>

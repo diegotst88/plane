@@ -29,30 +29,30 @@ type TAuthHeader = {
 const Titles = {
   [EAuthModes.SIGN_IN]: {
     [EAuthSteps.EMAIL]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "ui.auth.work_in_all_dimensions",
+      subHeader: "ui.auth.welcome_back",
     },
     [EAuthSteps.PASSWORD]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "ui.auth.work_in_all_dimensions",
+      subHeader: "ui.auth.welcome_back",
     },
     [EAuthSteps.UNIQUE_CODE]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "ui.auth.work_in_all_dimensions",
+      subHeader: "ui.auth.welcome_back",
     },
   },
   [EAuthModes.SIGN_UP]: {
     [EAuthSteps.EMAIL]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "ui.auth.work_in_all_dimensions",
+      subHeader: "ui.auth.create_your_account",
     },
     [EAuthSteps.PASSWORD]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "ui.auth.work_in_all_dimensions",
+      subHeader: "ui.auth.create_your_account",
     },
     [EAuthSteps.UNIQUE_CODE]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "ui.auth.work_in_all_dimensions",
+      subHeader: "ui.auth.create_your_account",
     },
   },
 };
@@ -94,12 +94,13 @@ export const AuthHeader = observer(function AuthHeader(props: TAuthHeader) {
         ),
         subHeader:
           mode == EAuthModes.SIGN_UP
-            ? "Create an account to start managing work with your team."
-            : "Log in to start managing work with your team.",
+            ? t("auth.sign_up.header.label")
+            : t("auth.sign_in.header.label"),
       };
     }
 
-    return Titles[mode][step];
+    const titles = Titles[mode][step];
+    return { header: t(titles.header), subHeader: t(titles.subHeader) };
   };
 
   const { header, subHeader } = getHeaderSubHeader(

@@ -68,16 +68,16 @@ export function WorkspaceCreateForm() {
             .then(async () => {
               setToast({
                 type: "success",
-                title: "Success!",
-                message: "Workspace created successfully.",
+                title: "Sucesso!",
+                message: "Espaço de trabalho criado com sucesso.",
               });
               router.push(`/workspace`);
             })
             .catch(() => {
               setToast({
                 type: "error",
-                title: "Error!",
-                message: "Workspace could not be created. Please try again.",
+                title: "Erro!",
+                message: "Não foi possível criar o espaço de trabalho. Tente novamente.",
               });
             });
         } else setSlugError(true);
@@ -85,8 +85,8 @@ export function WorkspaceCreateForm() {
       .catch(() => {
         setToast({
           type: "error",
-          title: "Error!",
-          message: "Some error occurred while creating workspace. Please try again.",
+          title: "Erro!",
+          message: "Ocorreu um erro ao criar o espaço de trabalho. Tente novamente.",
         });
       });
   };
@@ -125,7 +125,7 @@ export function WorkspaceCreateForm() {
                 });
               }}
               ref={ref}
-              placeholder="Something familiar and recognizable is always best."
+              placeholder="Algo familiar e fácil de reconhecer é sempre melhor."
               error={errors.name?.message}
             />
           )}
@@ -214,7 +214,7 @@ export function WorkspaceCreateForm() {
           onClick={handleSubmit(handleCreateWorkspace)}
           disabled={!isValid}
           loading={isSubmitting}
-          label={isSubmitting ? "Creating workspace" : "Create workspace"}
+          label={isSubmitting ? "Criando espaço de trabalho" : "Criar espaço de trabalho"}
         />
         <Button
           variant="secondary"
@@ -222,7 +222,7 @@ export function WorkspaceCreateForm() {
           stretch="auto"
           nativeButton={false}
           render={<Link href="/workspace" />}
-          label="Go back"
+          label="Voltar"
         />
       </div>
     </div>

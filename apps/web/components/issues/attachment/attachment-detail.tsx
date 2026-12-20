@@ -90,7 +90,7 @@ export const IssueAttachmentsDetail = observer(function IssueAttachmentsDetail(p
           <Tooltip
             label={`${
               getUserDetails(attachment.updated_by)?.display_name ?? ""
-            } uploaded on ${renderFormattedDate(attachment.updated_at)}`}
+            } enviou em ${renderFormattedDate(attachment.updated_at)}`}
             layout="stacked"
             disabled={isMobile}
           >

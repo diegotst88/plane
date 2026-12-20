@@ -140,8 +140,8 @@ export const ProjectLevelWorkItemFiltersHOC = observer(function ProjectLevelWork
       if (!viewDetails) {
         setToast({
           type: "error",
-          title: "We couldn't find the view",
-          message: "The view you're trying to update doesn't exist.",
+          title: "Não encontramos a visualização",
+          message: "A visualização que você está tentando atualizar não existe.",
         });
 
         return;
@@ -154,15 +154,15 @@ export const ProjectLevelWorkItemFiltersHOC = observer(function ProjectLevelWork
         .then(() => {
           setToast({
             type: "success",
-            title: "Success!",
-            message: "Your view has been updated successfully.",
+            title: "Sucesso!",
+            message: "Sua visualização foi atualizada com sucesso.",
           });
         })
         .catch(() => {
           setToast({
             type: "error",
-            title: "Error!",
-            message: "Your view could not be updated. Please try again.",
+            title: "Erro!",
+            message: "Não foi possível atualizar sua visualização. Tente novamente.",
           });
         });
     },

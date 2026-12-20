@@ -61,11 +61,11 @@ export const StateQuickActions = observer(function StateQuickActions(props: TSta
       const errorStatus = error as { status: number; data: { error: string } };
       setToast({
         type: "error",
-        title: "Error!",
+        title: "Erro!",
         message:
           errorStatus.status === 400
-            ? "This state contains some work items within it, please move them to some other state to delete this state."
-            : "State could not be deleted. Please try again.",
+            ? "Este estado contém itens de trabalho. Mova-os para outro estado antes de excluí-lo."
+            : "Não foi possível excluir o estado. Tente novamente.",
       });
     } finally {
       setIsDeleting(false);
@@ -79,11 +79,11 @@ export const StateQuickActions = observer(function StateQuickActions(props: TSta
         handleSubmit={handleDeleteState}
         isSubmitting={isDeleting}
         isOpen={isDeleteModalOpen}
-        title="Delete State"
+        title="Excluir estado"
         content={
           <>
-            Are you sure you want to delete state- <span className="font-medium text-primary">{state?.name}</span>? All
-            of the data related to the state will be permanently removed. This action cannot be undone.
+            Tem certeza de que deseja excluir o estado - <span className="font-medium text-primary">{state?.name}</span>
+            ? Todos os dados relacionados ao estado serão removidos permanentemente. Esta ação não pode ser desfeita.
           </>
         }
       />
@@ -104,7 +104,7 @@ export const StateQuickActions = observer(function StateQuickActions(props: TSta
           {!state.default && (
             <MenuItem
               icon={<Icon icon={DefaultTabOutline} />}
-              label={isMarkingAsDefault ? "Marking as default" : "Mark as default"}
+              label={isMarkingAsDefault ? "Marcando como padrão" : "Marcar como padrão"}
               disabled={isMarkingAsDefault}
               onClick={() => void handleMarkAsDefault()}
             />

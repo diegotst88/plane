@@ -82,16 +82,16 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
         try {
           await removeIssue(workspaceSlug, projectId, _issueId);
           setToast({
-            title: "Success!",
+            title: "Sucesso!",
             type: "success",
-            message: "Work item deleted successfully",
+            message: "Item de trabalho excluído com sucesso",
           });
         } catch (error) {
           console.log("Error in deleting work item:", error);
           setToast({
-            title: "Error!",
+            title: "Erro!",
             type: "error",
-            message: "Work item delete failed",
+            message: "Falha ao excluir o item de trabalho",
           });
         }
       },
@@ -100,9 +100,9 @@ export const InboxIssueMainContent = observer(function InboxIssueMainContent(pro
           await inboxIssue.updateIssue(data);
         } catch (_error) {
           setToast({
-            title: "Work item update failed",
+            title: "Falha ao atualizar o item de trabalho",
             type: "error",
-            message: "Work item update failed",
+            message: "Falha ao atualizar o item de trabalho",
           });
         }
       },

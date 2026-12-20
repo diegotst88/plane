@@ -69,7 +69,7 @@ export const ProductUpdatesChangelog = observer(function ProductUpdatesChangelog
   if (shouldShowFallback) {
     return (
       <ProductUpdatesFallback
-        description="We're having trouble fetching the updates. Please visit our changelog to view the latest updates."
+        description="Não conseguimos carregar as novidades. Visite nosso changelog para ver as atualizações mais recentes."
         variant={config?.is_self_managed ? "self-managed" : "cloud"}
       />
     );

@@ -1,0 +1,43 @@
+{
+  "ui": {
+    "auth": {
+      "work_in_all_dimensions": "Work in all dimensions.",
+      "welcome_back": "Welcome back to Plane.",
+      "create_your_account": "Create your Plane account.",
+      "join_teams": "Join 10,000+ teams building with Plane",
+      "by_creating_account": "By creating an account",
+      "by_signing_in": "By signing in",
+      "agree_prefix": "{prefix}, you understand and agree to \n our ",
+      "terms_of_service": "Terms of Service",
+      "and": "and",
+      "privacy_policy": "Privacy Policy",
+      "sign_up": "Sign up",
+      "sign_in": "Sign in",
+      "no_methods": "No authentication methods available",
+      "reset_password": "Reset password",
+      "regain_access": "Regain access to your account.",
+      "create_account": "Create account",
+      "create_new_password": "Create a new password.",
+      "set_password": "Set password"
+    },
+    "common": {
+      "success": "Success!",
+      "error": "Error!"
+    },
+    "account": {
+      "deactivated": "Account deactivated successfully."
+    },
+    "workspace_wrapper": {
+      "sign_out_failed": "Failed to sign out. Please try again.",
+      "sign_out": "Sign out",
+      "not_found_title": "Workspace not found",
+      "not_found_description": "No workspace found with the URL. It may not exist or you lack authorization to view it.",
+      "go_home": "Go Home",
+      "visit_profile": "Visit Profile",
+      "create_new_workspace": "Create new workspace",
+      "not_authorized": "Not Authorized!",
+      "not_member": "You're not a member of this workspace. Please contact the workspace admin to get an invitation or check your pending invitations.",
+      "check_invites": "Check pending invites"
+    }
+  }
+}

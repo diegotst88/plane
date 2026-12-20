@@ -40,7 +40,7 @@ type TPeekModeOption = {
 };
 
 const PEEK_MODES: TPeekModeOption[] = [
-  { key: "side", icon: SidePeekOutline, label: "Side Peek" },
+  { key: "side", icon: SidePeekOutline, label: "Painel lateral" },
   {
     key: "modal",
     icon: ModalPeekOutline,
@@ -49,7 +49,7 @@ const PEEK_MODES: TPeekModeOption[] = [
   {
     key: "full",
     icon: FullScreenPeekOutline,
-    label: "Full Screen",
+    label: "Tela cheia",
   },
 ];
 
@@ -67,8 +67,8 @@ export const PeekOverviewHeader = observer(function PeekOverviewHeader(props: Pr
     copyTextToClipboard(urlToCopy).then(() => {
       setToast({
         type: "success",
-        title: "Link copied!",
-        message: "Work item link copied to clipboard.",
+        title: "Link copiado!",
+        message: "Link do item de trabalho copiado.",
       });
     });
   };

@@ -25,17 +25,17 @@ const CYCLE_VIEW_LAYOUTS: {
   {
     key: "list",
     icon: ListOutline,
-    title: "List layout",
+    title: "Layout de lista",
   },
   {
     key: "board",
     icon: GridOutline,
-    title: "Gallery layout",
+    title: "Layout de galeria",
   },
   {
     key: "gantt",
     icon: TimelineOutline,
-    title: "Timeline layout",
+    title: "Layout de linha do tempo",
   },
 ];
 

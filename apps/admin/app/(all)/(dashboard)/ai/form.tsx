@@ -41,18 +41,18 @@ export function InstanceAIForm(props: IInstanceAIForm) {
     {
       key: "LLM_MODEL",
       type: "text",
-      label: "LLM Model",
+      label: "Modelo de LLM",
       description: (
         <>
-          Choose an OpenAI engine.{" "}
+          Escolha um modelo da OpenAI.{" "}
           <a
             href="https://platform.openai.com/docs/models/overview"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="OpenAI models documentation"
+            aria-label="documentação de modelos da OpenAI"
           >
-            Learn more
+            Saiba mais
           </a>
         </>
       ),
@@ -63,16 +63,16 @@ export function InstanceAIForm(props: IInstanceAIForm) {
     {
       key: "LLM_API_KEY",
       type: "password",
-      label: "API key",
+      label: "Chave de API",
       description: (
         <>
-          You will find your API key{" "}
+          Sua chave de API está{" "}
           <a
             href="https://platform.openai.com/api-keys"
             target="_blank"
             className="text-accent-primary hover:underline"
             rel="noreferrer"
-            aria-label="OpenAI API keys page"
+            aria-label="página de chaves de API da OpenAI"
           >
             here.
           </a>
@@ -91,8 +91,8 @@ export function InstanceAIForm(props: IInstanceAIForm) {
       .then(() =>
         setToast({
           type: "success",
-          title: "Success",
-          message: "AI Settings updated successfully",
+          title: "Sucesso",
+          message: "Configurações de IA atualizadas com sucesso",
         })
       )
       .catch((err) => console.error(err));
@@ -103,7 +103,7 @@ export function InstanceAIForm(props: IInstanceAIForm) {
       <div className="space-y-3">
         <div>
           <div className="pb-1 text-h6-medium text-primary">OpenAI</div>
-          <div className="text-body-sm-regular text-tertiary">If you use ChatGPT, this is for you.</div>
+          <div className="text-body-sm-regular text-tertiary">Se você usa o ChatGPT, isto é para você.</div>
         </div>
         <div className="grid-col grid w-full grid-cols-1 items-center justify-between gap-x-12 gap-y-8 lg:grid-cols-3">
           {aiFormFields.map((field) => (
@@ -129,15 +129,15 @@ export function InstanceAIForm(props: IInstanceAIForm) {
           stretch="auto"
           onClick={handleSubmit(onSubmit)}
           loading={isSubmitting}
-          label={isSubmitting ? "Saving" : "Save changes"}
+          label={isSubmitting ? "Salvando" : "Salvar alterações"}
         />
 
         <div className="relative inline-flex items-center gap-1.5 rounded-sm border border-accent-subtle bg-accent-subtle px-4 py-2 text-caption-sm-regular text-accent-secondary">
           <ThoughtsOutline className="size-4" />
           <div>
-            If you have a preferred AI models vendor, please get in{" "}
+            Se você prefere outro fornecedor de modelos de IA, entre em{" "}
             <a className="font-medium underline" href="https://plane.so/contact">
-              touch with us.
+              contato conosco.
             </a>
           </div>
         </div>

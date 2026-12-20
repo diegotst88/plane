@@ -89,7 +89,7 @@ export function PowerKModalSearchMenu(props: Props) {
               "animate-pulse": isSearching,
             })}
           >
-            Search results for{" "}
+            Resultados da busca por{" "}
             <span className="font-medium">
               {'"'}
               {searchTerm}

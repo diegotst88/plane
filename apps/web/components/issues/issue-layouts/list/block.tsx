@@ -224,10 +224,10 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
           if (!isDraggingAllowed) {
             setToast({
               type: "warning",
-              title: "Cannot move work item",
+              title: "Não é possível mover o item de trabalho",
               message: !canEditIssueProperties
-                ? "You are not allowed to move this work item"
-                : "Drag and drop is disabled for the current grouping",
+                ? "Você não tem permissão para mover este item de trabalho"
+                : "Arrastar e soltar está desativado para o agrupamento atual",
             });
           }
         }}
@@ -238,7 +238,7 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
               {/* select checkbox */}
               {projectId && canSelectIssues && !isEpic && (
                 <Tooltip
-                  label="Only work items within the current project can be selected."
+                  label="Só é possível selecionar itens de trabalho do projeto atual."
                   layout="stacked"
                   disabled={issue.project_id === projectId}
                 >

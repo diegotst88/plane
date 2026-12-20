@@ -1,0 +1,43 @@
+{
+  "ui": {
+    "auth": {
+      "work_in_all_dimensions": "Trabalhe em todas as dimensões.",
+      "welcome_back": "Boas-vindas de volta ao Plane.",
+      "create_your_account": "Crie sua conta no Plane.",
+      "join_teams": "Junte-se a mais de 10.000 equipes que usam o Plane",
+      "by_creating_account": "Ao criar uma conta",
+      "by_signing_in": "Ao entrar",
+      "agree_prefix": "{prefix}, você declara que entende e concorda com \n nossos ",
+      "terms_of_service": "Termos de Serviço",
+      "and": "e a",
+      "privacy_policy": "Política de Privacidade",
+      "sign_up": "Criar conta",
+      "sign_in": "Entrar",
+      "no_methods": "Nenhum método de autenticação disponível",
+      "reset_password": "Redefinir senha",
+      "regain_access": "Recupere o acesso à sua conta.",
+      "create_account": "Criar conta",
+      "create_new_password": "Crie uma nova senha.",
+      "set_password": "Definir senha"
+    },
+    "common": {
+      "success": "Sucesso!",
+      "error": "Erro!"
+    },
+    "account": {
+      "deactivated": "Conta desativada com sucesso."
+    },
+    "workspace_wrapper": {
+      "sign_out_failed": "Não foi possível sair. Tente novamente.",
+      "sign_out": "Sair",
+      "not_found_title": "Espaço de trabalho não encontrado",
+      "not_found_description": "Nenhum espaço de trabalho encontrado neste endereço. Ele pode não existir ou você não tem permissão para vê-lo.",
+      "go_home": "Ir para o início",
+      "visit_profile": "Ver perfil",
+      "create_new_workspace": "Criar novo espaço de trabalho",
+      "not_authorized": "Sem autorização!",
+      "not_member": "Você não é membro deste espaço de trabalho. Peça um convite ao administrador ou confira seus convites pendentes.",
+      "check_invites": "Ver convites pendentes"
+    }
+  }
+}

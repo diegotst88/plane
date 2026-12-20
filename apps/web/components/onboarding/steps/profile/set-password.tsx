@@ -90,7 +90,7 @@ export function SetPasswordRoot({ onPasswordChange, onConfirmPasswordChange, dis
       >
         <div className="flex items-center gap-1 text-tertiary">
           <LockOutline className="size-3" />
-          <span className="font-medium">Set a password</span>
+          <span className="font-medium">Defina uma senha</span>
           <span>{`(Optional)`}</span>
         </div>
         <div className="flex items-center gap-2 text-placeholder">
@@ -103,10 +103,10 @@ export function SetPasswordRoot({ onPasswordChange, onConfirmPasswordChange, dis
         <div className="flex transform flex-col gap-2 pt-1 transition-all duration-300 ease-in-out">
           <PasswordInput
             id="password"
-            label="Password"
+            label="Senha"
             value={passwordState.password}
             onChange={(value) => handlePasswordChange("password", value)}
-            placeholder="Set a password"
+            placeholder="Defina uma senha"
             className="transition-all duration-200"
           />
           {passwordState.password.length > 0 && <PasswordStrengthIndicator password={passwordState.password} />}
@@ -117,16 +117,18 @@ export function SetPasswordRoot({ onPasswordChange, onConfirmPasswordChange, dis
           <div className="transform transition-all delay-100 duration-300 ease-in-out">
             <PasswordInput
               id="confirm-password"
-              label="Confirm password"
+              label="Confirmar senha"
               value={passwordState.confirmPassword}
               onChange={(value) => handlePasswordChange("confirmPassword", value)}
-              placeholder="Confirm password"
+              placeholder="Confirmar senha"
               className="transition-all duration-200"
             />
             {hasPasswordMismatch && (
-              <p className="mt-1 text-caption-sm-regular text-danger-primary">Passwords do not match</p>
+              <p className="mt-1 text-caption-sm-regular text-danger-primary">As senhas não coincidem</p>
             )}
-            {isPasswordValid && <p className="mt-1 text-caption-sm-regular text-success-primary">✓ Passwords match</p>}
+            {isPasswordValid && (
+              <p className="mt-1 text-caption-sm-regular text-success-primary">✓ As senhas coincidem</p>
+            )}
           </div>
         </div>
       </div>

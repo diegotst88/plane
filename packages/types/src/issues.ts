@@ -137,6 +137,8 @@ export interface IGroupByColumn {
   id: string;
   name: string;
   icon?: React.ReactElement | undefined;
+  /** Hex color of the group (e.g. the state color), used to tint the board column header. */
+  color?: string;
   payload: Partial<TIssue>;
   isDropDisabled?: boolean;
   dropErrorMessage?: string;

@@ -20,7 +20,7 @@ export const FilterCreatedDate = observer(function FilterCreatedDate(props: Prop
 
   return (
     <DateFilterSubmenu
-      label="Created date"
+      label="Data de criação"
       options={DATE_BEFORE_FILTER_OPTIONS}
       appliedFilters={appliedFilters}
       onToggleOption={handleUpdate}
