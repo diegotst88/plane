@@ -298,12 +298,22 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
                     className="flex items-center gap-2 rounded-xs p-2"
                     style={{ background: cat.papel, color: cat.texto }}
                   >
-                    <div className="min-w-0 flex-1">
+                    <button
+                      type="button"
+                      title="Abrir a tarefa"
+                      onClick={() => {
+                        // fecha a janela para mostrar a tarefa; volta a cobrar em 5 minutos se ainda estiver atrasada
+                        sessionStorage.setItem("agenda-cobranca-ate", String(Date.now() + 5 * 60000));
+                        setCobranca(false);
+                        abrir(t);
+                      }}
+                      className="min-w-0 flex-1 cursor-pointer text-left hover:underline"
+                    >
                       <div className="agenda-mao truncate">{t.name}</div>
                       <div className="text-[11px] font-bold" style={{ color: "#b71c1c" }}>
                         {textoAtraso(dias)}
                       </div>
-                    </div>
+                    </button>
                     <button
                       type="button"
                       onClick={() => concluir(t)}
