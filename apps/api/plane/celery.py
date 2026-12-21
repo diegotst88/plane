@@ -44,6 +44,19 @@ app = Celery("plane")
 app.config_from_object("django.conf:settings", namespace="CELERY")
 
 app.conf.beat_schedule = {
+    # Super Seg: lembretes, recorrências e prazos vencidos
+    "superseg-lembretes": {
+        "task": "plane.superseg.tasks.enviar_lembretes",
+        "schedule": crontab(minute="*"),
+    },
+    "superseg-recorrencias": {
+        "task": "plane.superseg.tasks.recorrencias_agendadas",
+        "schedule": crontab(minute="*/15"),
+    },
+    "superseg-prazos-vencidos": {
+        "task": "plane.superseg.tasks.prazos_vencidos",
+        "schedule": crontab(minute=5),
+    },
     # Intra day recurring jobs
     "check-every-five-minutes-to-send-email-notifications": {
         "task": "plane.bgtasks.email_notification_task.stack_email_notification",

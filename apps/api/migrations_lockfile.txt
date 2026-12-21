@@ -7,3 +7,5 @@
 db: 0128_profile_language_default_pt_br
 
 license: 0006_instance_is_current_version_deprecated
+
+superseg: 0001_inicial
