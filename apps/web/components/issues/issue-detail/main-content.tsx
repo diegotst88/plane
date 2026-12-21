@@ -29,7 +29,6 @@ import { WorkItemVersionService } from "@/services/issue";
 // local imports
 import { IssueDetailWidgets } from "../issue-detail-widgets";
 import { NameDescriptionUpdateStatus } from "../issue-update-status";
-import { FichaMissao } from "../peek-overview/ficha-missao";
 import { PeekOverviewProperties } from "../peek-overview/properties";
 import { IssueTitleInput } from "../title-input";
 import { DescriptionOverflow } from "./description-overflow";
@@ -102,14 +101,6 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
 
   return (
     <>
-      {/* Super Seg: ficha no estilo "missão" */}
-      <div className="missao-papel shadow-md mb-6 rounded-xs border border-[#e2d8bf] px-8 py-6">
-        <FichaMissao
-          issue={issue}
-          disabled={!isEditable || isArchived}
-          atualizar={(dados) => void issueOperations.update(workspaceSlug, projectId, issueId, dados)}
-        />
-      </div>
       <div className="flex flex-col gap-4 pb-6">
         <div className="flex flex-col gap-5">
           <div className="flex h-6 items-center justify-between gap-4">
