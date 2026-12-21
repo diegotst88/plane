@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import type { TInboxItem } from "../types";
 import { BellIcon } from "./icons";
 import { InboxItem } from "./item";
 import { useInbox } from "./use-inbox";
@@ -28,9 +29,9 @@ export const SupersegBell = observer(function SupersegBell() {
     return () => document.removeEventListener("mousedown", fora);
   }, [aberto]);
   const total = (data?.contagem.responder ?? 0) + (data?.contagem.respostas ?? 0);
-  const itens = [...(data?.responder ?? []), ...(data?.respostas ?? [])]
-    .toSorted((a, b) => b.created_at.localeCompare(a.created_at))
-    .slice(0, 8);
+  const todos: TInboxItem[] = [...(data?.responder ?? []), ...(data?.respostas ?? [])];
+  todos.sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const itens = todos.slice(0, 8);
   return (
     <div className="relative" ref={ref}>
       <button

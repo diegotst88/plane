@@ -10,7 +10,7 @@ import Link from "next/link";
 import { useParams, usePathname, useSearchParams } from "next/navigation";
 import { ListItem, ListItemLabel } from "@makeplane/propel/components/list";
 import { ListItemLink } from "@makeplane/propel/elements/list";
-import { InboxIcon, ReplyIcon } from "./icons";
+import { ChartIcon, InboxIcon, ReplyIcon } from "./icons";
 import { useInbox } from "./use-inbox";
 
 function Contador({ n }: { n?: number }) {
@@ -31,6 +31,7 @@ export const SupersegSidebarInboxLinks = observer(function SupersegSidebarInboxL
   const { data } = useInbox(ws);
   const naCaixa = pathname?.includes("/caixa-de-entrada");
   const itens: [string, string, ReactElement, number | undefined, boolean][] = [
+    [`/${ws}/painel/`, "Painel", <ChartIcon key="p" />, undefined, Boolean(pathname?.includes("/painel"))],
     [
       `/${ws}/caixa-de-entrada/`,
       "Caixa de entrada",

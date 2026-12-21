@@ -5,6 +5,7 @@
 from django.urls import path
 
 from . import views as v
+from .dashboard import DashboardView
 from .inbox import InboxView
 
 P = "workspaces/<str:slug>/projects/<uuid:project_id>/superseg/"
@@ -41,6 +42,7 @@ urlpatterns = [
     path(P + "forms/<uuid:pk>/", v.FormView.as_view()),
     path(IS + "ai/", v.AIView.as_view()),
     path("workspaces/<str:slug>/superseg/inbox/", InboxView.as_view()),
+    path("workspaces/<str:slug>/superseg/dashboard/", DashboardView.as_view()),
     path("workspaces/<str:slug>/superseg/my-timer/", v.MyTimerView.as_view()),
     path("workspaces/<str:slug>/superseg/my-comment-assignments/", v.MyAssignedCommentsView.as_view()),
 ]

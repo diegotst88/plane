@@ -100,6 +100,11 @@ export const coreRoutes: RouteConfigEntry[] = [
           ),
         ]),
 
+        // Super Seg: Painel
+        layout("./(all)/[workspaceSlug]/(projects)/painel/layout.tsx", [
+          route(":workspaceSlug/painel", "./(all)/[workspaceSlug]/(projects)/painel/page.tsx"),
+        ]),
+
         // Super Seg: Caixa de entrada e Respostas
         layout("./(all)/[workspaceSlug]/(projects)/caixa-de-entrada/layout.tsx", [
           route(":workspaceSlug/caixa-de-entrada", "./(all)/[workspaceSlug]/(projects)/caixa-de-entrada/page.tsx"),
