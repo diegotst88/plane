@@ -26,6 +26,7 @@ import {
   usePersonalNavigationPreferences,
   useWorkspaceNavigationPreferences,
 } from "@/hooks/use-navigation-preferences";
+import { ChatUnreadBadge } from "@/components/chat/unread-badge";
 import { SidebarItemBase } from "./sidebar-item";
 
 export const SidebarMenuItems = observer(function SidebarMenuItems() {
@@ -98,7 +99,11 @@ export const SidebarMenuItems = observer(function SidebarMenuItems() {
       <div className="flex w-full flex-col gap-px">
         {filteredStaticNavigationItems.map((item, _index) => (
           // oxlint-disable-next-line react/no-array-index-key
-          <SidebarItemBase key={`static_${_index}`} item={item} />
+          <SidebarItemBase
+            key={`static_${_index}`}
+            item={item}
+            additionalRender={(key) => (key === "chat" ? <ChatUnreadBadge /> : null)}
+          />
         ))}
       </div>
       <Collapsible
