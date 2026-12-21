@@ -12,7 +12,6 @@ from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import status
-from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
 from plane.app.permissions import ProjectEntityPermission
@@ -43,15 +42,17 @@ ADMIN = 20
 
 def _papel(request, slug, project_id):
     return (
-        ProjectMember.objects.filter(
-            workspace__slug=slug, project_id=project_id, member=request.user, is_active=True
-        ).values_list("role", flat=True).first()
+        ProjectMember.objects.filter(workspace__slug=slug, project_id=project_id, member=request.user, is_active=True)
+        .values_list("role", flat=True)
+        .first()
     )
 
 
 def _so_admin(request, slug, project_id):
     if (_papel(request, slug, project_id) or 0) < ADMIN:
-        return Response({"error": "Só administradores do projeto podem alterar isso."}, status=status.HTTP_403_FORBIDDEN)
+        return Response(
+            {"error": "Só administradores do projeto podem alterar isso."}, status=status.HTTP_403_FORBIDDEN
+        )
     return None
 
 
@@ -120,7 +121,9 @@ class FieldValuesView(Base):
 
     def get(self, request, slug, project_id):
         issue_id = request.GET.get("issue")
-        qs = CustomFieldValue.objects.filter(project_id=project_id, workspace__slug=slug, issue__deleted_at__isnull=True)
+        qs = CustomFieldValue.objects.filter(
+            project_id=project_id, workspace__slug=slug, issue__deleted_at__isnull=True
+        )
         if issue_id:
             return Response(S.CustomFieldValueSerializer(qs.filter(issue_id=issue_id), many=True).data)
         qs = qs.filter(field__show_on_card=True, field__deleted_at__isnull=True)
@@ -157,7 +160,9 @@ class ChecklistView(Base):
     def post(self, request, slug, project_id, issue_id):
         issue = _issue(slug, project_id, issue_id)
         ordem = Checklist.objects.filter(issue=issue).count()
-        c = Checklist(issue=issue, project_id=project_id, name=request.data.get("name") or "Checklist", sort_order=ordem)
+        c = Checklist(
+            issue=issue, project_id=project_id, name=request.data.get("name") or "Checklist", sort_order=ordem
+        )
         c.save()
         for i, nome in enumerate(request.data.get("items") or []):
             ChecklistItem(checklist=c, project_id=project_id, name=nome, sort_order=i).save()
@@ -188,7 +193,9 @@ def _checklist_concluido(issue_id, actor_id):
 class ChecklistItemView(Base):
     def post(self, request, slug, project_id):
         c = get_object_or_404(Checklist, pk=request.data.get("checklist"), project_id=project_id)
-        s = S.ChecklistItemSerializer(data={**request.data, "sort_order": request.data.get("sort_order", c.items.count())})
+        s = S.ChecklistItemSerializer(
+            data={**request.data, "sort_order": request.data.get("sort_order", c.items.count())}
+        )
         s.is_valid(raise_exception=True)
         s.save(project_id=project_id)
         return Response(s.data, status=status.HTTP_201_CREATED)
@@ -221,7 +228,7 @@ class ChecklistProgressView(Base):
             .values("checklist__issue_id")
             .annotate(total=Count("id"), feitos=Count("id", filter=Q(is_done=True)))
         )
-        return Response({str(l["checklist__issue_id"]): [l["feitos"], l["total"]] for l in linhas})
+        return Response({str(linha["checklist__issue_id"]): [linha["feitos"], linha["total"]] for linha in linhas})
 
 
 # ------------------------------------------------------------------ hora, estimativa, lembretes
@@ -230,7 +237,9 @@ class ChecklistProgressView(Base):
 class ScheduleView(Base):
     def get(self, request, slug, project_id, issue_id):
         s = IssueSchedule.objects.filter(issue_id=issue_id, project_id=project_id).first()
-        return Response(S.IssueScheduleSerializer(s).data if s else {"start_time": None, "due_time": None, "estimate_minutes": None})
+        return Response(
+            S.IssueScheduleSerializer(s).data if s else {"start_time": None, "due_time": None, "estimate_minutes": None}
+        )
 
     def put(self, request, slug, project_id, issue_id):
         issue = _issue(slug, project_id, issue_id)
@@ -243,10 +252,16 @@ class ScheduleView(Base):
 
 class ScheduleBoardView(Base):
     def get(self, request, slug, project_id):
-        return Response({
-            str(s.issue_id): {"start_time": s.start_time, "due_time": s.due_time, "estimate_minutes": s.estimate_minutes}
-            for s in IssueSchedule.objects.filter(project_id=project_id)
-        })
+        return Response(
+            {
+                str(s.issue_id): {
+                    "start_time": s.start_time,
+                    "due_time": s.due_time,
+                    "estimate_minutes": s.estimate_minutes,
+                }
+                for s in IssueSchedule.objects.filter(project_id=project_id)
+            }
+        )
 
 
 class ReminderView(Base):
@@ -296,8 +311,15 @@ class TimeEntryView(Base):
         fim = timezone.now()
         if request.data.get("date"):
             fim = timezone.make_aware(datetime.fromisoformat(request.data["date"] + "T18:00:00"))
-        e = TimeEntry(issue=issue, project_id=project_id, user=request.user, started_at=fim - timezone.timedelta(minutes=minutos),
-                      ended_at=fim, duration_seconds=minutos * 60, note=request.data.get("note") or "")
+        e = TimeEntry(
+            issue=issue,
+            project_id=project_id,
+            user=request.user,
+            started_at=fim - timezone.timedelta(minutes=minutos),
+            ended_at=fim,
+            duration_seconds=minutos * 60,
+            note=request.data.get("note") or "",
+        )
         e.save()
         return Response(S.TimeEntrySerializer(e).data, status=status.HTTP_201_CREATED)
 
@@ -334,7 +356,9 @@ class TimerView(Base):
 class TimeBoardView(Base):
     def get(self, request, slug, project_id):
         tot = {}
-        for e in TimeEntry.objects.filter(project_id=project_id).values("issue_id", "duration_seconds", "ended_at", "started_at"):
+        for e in TimeEntry.objects.filter(project_id=project_id).values(
+            "issue_id", "duration_seconds", "ended_at", "started_at"
+        ):
             seg = e["duration_seconds"] if e["ended_at"] else int((timezone.now() - e["started_at"]).total_seconds())
             tot[str(e["issue_id"])] = tot.get(str(e["issue_id"]), 0) + seg
         return Response(tot)
@@ -342,12 +366,21 @@ class TimeBoardView(Base):
 
 class MyTimerView(BaseAPIView):
     def get(self, request, slug):
-        e = TimeEntry.objects.filter(user=request.user, ended_at__isnull=True, workspace__slug=slug).select_related("issue__project").first()
+        e = (
+            TimeEntry.objects.filter(user=request.user, ended_at__isnull=True, workspace__slug=slug)
+            .select_related("issue__project")
+            .first()
+        )
         if not e:
             return Response(None)
-        return Response({**S.TimeEntrySerializer(e).data, "issue_name": e.issue.name,
-                         "issue_identifier": f"{e.issue.project.identifier}-{e.issue.sequence_id}",
-                         "project_id": str(e.project_id)})
+        return Response(
+            {
+                **S.TimeEntrySerializer(e).data,
+                "issue_name": e.issue.name,
+                "issue_identifier": f"{e.issue.project.identifier}-{e.issue.sequence_id}",
+                "project_id": str(e.project_id),
+            }
+        )
 
 
 # ------------------------------------------------------------------ tempo em cada etapa
@@ -377,7 +410,13 @@ class CommentAssignmentView(Base):
         obj.resolved_at = None
         obj.resolved_by = None
         obj.save()
-        services.notificar(issue, obj.assignee_id, f"Comentário atribuído a você em {issue.name}", request.user.id, "comentario_atribuido")
+        services.notificar(
+            issue,
+            obj.assignee_id,
+            f"Comentário atribuído a você em {issue.name}",
+            request.user.id,
+            "comentario_atribuido",
+        )
         return Response(S.CommentAssignmentSerializer(obj).data, status=status.HTTP_201_CREATED)
 
 
@@ -398,14 +437,21 @@ class CommentAssignmentDetailView(Base):
 
 class MyAssignedCommentsView(BaseAPIView):
     def get(self, request, slug):
-        qs = CommentAssignment.objects.filter(assignee=request.user, resolved_at__isnull=True, workspace__slug=slug,
-                                              issue__deleted_at__isnull=True).select_related("issue__project", "comment")
-        return Response([
-            {**S.CommentAssignmentSerializer(c).data, "issue_name": c.issue.name,
-             "issue_identifier": f"{c.issue.project.identifier}-{c.issue.sequence_id}",
-             "project_id": str(c.project_id), "comment_stripped": (c.comment.comment_stripped or "")[:300]}
-            for c in qs
-        ])
+        qs = CommentAssignment.objects.filter(
+            assignee=request.user, resolved_at__isnull=True, workspace__slug=slug, issue__deleted_at__isnull=True
+        ).select_related("issue__project", "comment")
+        return Response(
+            [
+                {
+                    **S.CommentAssignmentSerializer(c).data,
+                    "issue_name": c.issue.name,
+                    "issue_identifier": f"{c.issue.project.identifier}-{c.issue.sequence_id}",
+                    "project_id": str(c.project_id),
+                    "comment_stripped": (c.comment.comment_stripped or "")[:300],
+                }
+                for c in qs
+            ]
+        )
 
 
 # ------------------------------------------------------------------ recorrência
@@ -447,8 +493,11 @@ class TemplateView(ProjetoCrud):
         dados = dict(request.data)
         if dados.get("from_issue"):
             issue = _issue(slug, project_id, dados["from_issue"])
-            dados = {"name": dados.get("name") or issue.name, "description": dados.get("description", ""),
-                     "data": services.snapshot(issue)}
+            dados = {
+                "name": dados.get("name") or issue.name,
+                "description": dados.get("description", ""),
+                "data": services.snapshot(issue),
+            }
         s = self.serializer(data=dados)
         s.is_valid(raise_exception=True)
         s.save(project_id=project_id)
@@ -462,8 +511,9 @@ class TemplateApplyView(Base):
         if request.data.get("state_id"):
             dados["state_id"] = request.data["state_id"]
         issue = services.criar_card(_proj(slug, project_id), request.user.id, dados, nome=request.data.get("name"))
-        return Response({"id": str(issue.id), "sequence_id": issue.sequence_id, "name": issue.name},
-                        status=status.HTTP_201_CREATED)
+        return Response(
+            {"id": str(issue.id), "sequence_id": issue.sequence_id, "name": issue.name}, status=status.HTTP_201_CREATED
+        )
 
 
 # ------------------------------------------------------------------ automações
@@ -492,9 +542,9 @@ class FormView(ProjetoCrud):
 
 PROMPTS = {
     "resumir": "Resuma este card em até 5 linhas, em português do Brasil, destacando o que já foi feito e o que falta.",
-    "proximos_passos": "Liste os próximos passos práticos para concluir este card, em português do Brasil, em até 6 itens.",
-    "checklist": "Sugira um checklist de 3 a 10 itens curtos para executar este card, um item por linha, sem numeração.",
-    "responder": "Escreva uma resposta curta e educada ao cliente sobre o andamento deste card, em português do Brasil.",
+    "proximos_passos": "Liste os próximos passos práticos para concluir este card, em português do Brasil, em até 6 itens.",  # noqa: E501
+    "checklist": "Sugira um checklist de 3 a 10 itens curtos para executar este card, um item por linha, sem numeração.",  # noqa: E501
+    "responder": "Escreva uma resposta curta e educada ao cliente sobre o andamento deste card, em português do Brasil.",  # noqa: E501
 }
 
 
@@ -502,8 +552,10 @@ class AIView(Base):
     def post(self, request, slug, project_id, issue_id):
         chave = os.environ.get("ANTHROPIC_API_KEY")
         if not chave:
-            return Response({"error": "A IA ainda não foi configurada no servidor (falta ANTHROPIC_API_KEY)."},
-                            status=status.HTTP_400_BAD_REQUEST)
+            return Response(
+                {"error": "A IA ainda não foi configurada no servidor (falta ANTHROPIC_API_KEY)."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
         issue = _issue(slug, project_id, issue_id)
         acao = request.data.get("action") or "resumir"
         pedido = PROMPTS.get(acao) or (request.data.get("prompt") or PROMPTS["resumir"])
@@ -527,9 +579,9 @@ class AIView(Base):
                 "https://api.anthropic.com/v1/messages",
                 headers={"x-api-key": chave, "anthropic-version": "2023-06-01", "content-type": "application/json"},
                 json={
-                    "model": os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
+                    "model": os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-6"),
                     "max_tokens": 1024,
-                    "system": "Você é o assistente da Super Seg, empresa de segurança e medicina do trabalho. Seja direto.",
+                    "system": "Você é o assistente da Super Seg, empresa de segurança e medicina do trabalho. Seja direto.",  # noqa: E501
                     "messages": [{"role": "user", "content": f"{pedido}\n\n{contexto}"}],
                 },
                 timeout=60,

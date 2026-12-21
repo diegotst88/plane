@@ -133,12 +133,16 @@ URL_RE = re.compile(r"(https?://[^\s<]+)")
 
 
 def linkificar(texto_escapado):
-    return URL_RE.sub(lambda m: f'<a href="{m.group(1)}" target="_blank" rel="noopener noreferrer">{m.group(1)}</a>', texto_escapado)
+    return URL_RE.sub(
+        lambda m: f'<a href="{m.group(1)}" target="_blank" rel="noopener noreferrer">{m.group(1)}</a>', texto_escapado
+    )
 
 
 def inline_md(t):
     t = esc(t)
-    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', t)
+    t = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', t
+    )
     if "<a " not in t:
         t = linkificar(t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
@@ -275,7 +279,10 @@ def opcao_dropdown(campo, valor):
 
 def opcoes_labels(campo, valor):
     nomes = []
-    opts = {o.get("id"): (o.get("label") or o.get("name") or "").strip() for o in (campo.get("type_config") or {}).get("options") or []}
+    opts = {
+        o.get("id"): (o.get("label") or o.get("name") or "").strip()
+        for o in (campo.get("type_config") or {}).get("options") or []
+    }
     for v in valor or []:
         if isinstance(v, dict):
             nomes.append((v.get("label") or v.get("name") or "").strip())
@@ -322,6 +329,9 @@ def dados_os(task):
         "cnpj": txt(F_CNPJ),
         "orcamento": txt(F_ORCAMENTO),
         "status_campo": ", ".join(opcoes_labels(*c[F_STATUS])) if F_STATUS in c else "",
+        "status_lista": opcoes_labels(*c[F_STATUS]) if F_STATUS in c else [],
+        "valor_num": numero(c[F_VALOR11][1]) if F_VALOR11 in c else numero(txt(F_VALOR07)),
+        "budget_num": numero(c[F_BUDGET12][1]) if F_BUDGET12 in c else numero(txt(F_BUDGET08)),
         "departamentos": opcoes_labels(*c[F_DEPTO]) if F_DEPTO in c else [],
         "servicos": opcoes_labels(*c[F_SERVICOS]) if F_SERVICOS in c else [],
         "tipo_cliente": opcao_dropdown(*c[F_TIPOCLI]) if F_TIPOCLI in c else "",
@@ -352,9 +362,53 @@ def etiquetas_do_card(task, d):
     return out
 
 
-def html_descricao(task, d, membros):
+def numero(v):
+    """Valor do ClickUp (número ou texto tipo 'R$ 1.500,00') -> float, ou None."""
+    if v in (None, ""):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    t = re.sub(r"[^0-9,.-]", "", str(v))
+    if "," in t:
+        t = t.replace(".", "").replace(",", ".")
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def opcao_id(nome):
+    import hashlib
+
+    return hashlib.sha1(nome.strip().lower().encode()).hexdigest()[:10]
+
+
+# Campos personalizados do Plane da Super Seg criados a partir dos campos do ClickUp:
+# (chave em dados_os, nome, tipo, mostrar no cartão)
+CAMPOS_PLANE = [
+    ("empresa", "Nome da Empresa", "text", False),
+    ("responsavel", "Responsável (cliente)", "text", False),
+    ("telefone", "Telefone", "phone", False),
+    ("email", "E-mail", "email", False),
+    ("endereco", "Endereço", "long_text", False),
+    ("cnpj", "CNPJ", "cnpj", False),
+    ("valor_num", "Valor comercial", "money", True),
+    ("budget_num", "Budget", "money", False),
+    ("orcamento", "Nº do orçamento", "text", True),
+    ("departamentos", "Departamento", "multi_select", False),
+    ("servicos", "Serviços", "multi_select", False),
+    ("tipo_cliente", "Tipo de cliente", "select", False),
+    ("vendedoras", "Vendedora", "multi_select", True),
+    ("status_lista", "Status (campo)", "multi_select", False),
+]
+CORES_OPCOES = ["#3f76ff", "#16a34a", "#f59e0b", "#dc2626", "#9333ea", "#0891b2", "#db2777", "#65a30d", "#64748b"]
+
+
+def html_descricao(task, d, membros, com_campos=False):
     partes = []
-    corpo = markdown_para_html(task.get("markdown_description") or task.get("text_content") or task.get("description") or "")
+    corpo = markdown_para_html(
+        task.get("markdown_description") or task.get("text_content") or task.get("description") or ""
+    )
     if corpo:
         partes.append(corpo)
 
@@ -364,6 +418,36 @@ def html_descricao(task, d, membros):
         if valor:
             itens.append(f"<li><p><strong>{esc(rotulo)}:</strong> {linkificar(esc(valor))}</p></li>")
 
+    if not com_campos:
+        _itens_dados(item, d)
+    criador = (task.get("creator") or {}).get("username") or ""
+    criado = ms_para_dt(task.get("date_created"))
+    if criador or criado:
+        item(
+            "Criado no ClickUp por",
+            f"{criador} em {criado.astimezone().strftime('%d/%m/%Y') if criado else ''}".strip(),
+        )
+    url = task.get("url") or f"https://app.clickup.com/t/{task['id']}"
+    itens.append(
+        f'<li><p><strong>Card original:</strong> <a href="{esc(url)}" target="_blank" rel="noopener noreferrer">ClickUp {esc(task["id"])}</a></p></li>'
+    )
+    partes.append(("<h3>Origem</h3>" if com_campos else "<h3>Dados da OS</h3>") + "<ul>" + "".join(itens) + "</ul>")
+    if com_campos:
+        return "".join(partes)
+
+    for cl in task.get("checklists") or []:
+        its = cl.get("items") or []
+        if not its:
+            continue
+        lis = "".join(
+            f'<li data-type="taskItem" data-checked="{"true" if it.get("resolved") else "false"}"><p>{esc(it.get("name"))}</p></li>'
+            for it in sorted(its, key=lambda x: x.get("orderindex") or 0)
+        )
+        partes.append(f'<h3>{esc(cl.get("name") or "Checklist")}</h3><ul data-type="taskList">{lis}</ul>')
+    return "".join(partes)
+
+
+def _itens_dados(item, d):
     item("Nome da Empresa", d["empresa"])
     item("Nome do Responsável (Cliente)", d["responsavel"])
     item("Telefone", d["telefone"])
@@ -378,26 +462,6 @@ def html_descricao(task, d, membros):
     item("Serviços", ", ".join(d["servicos"]))
     item("Tipo de Cliente", d["tipo_cliente"])
     item("Vendedora", ", ".join(d["vendedoras"]))
-    criador = (task.get("creator") or {}).get("username") or ""
-    criado = ms_para_dt(task.get("date_created"))
-    if criador or criado:
-        item("Criado no ClickUp por", f"{criador} em {criado.astimezone().strftime('%d/%m/%Y') if criado else ''}".strip())
-    url = task.get("url") or f"https://app.clickup.com/t/{task['id']}"
-    itens.append(
-        f'<li><p><strong>Card original:</strong> <a href="{esc(url)}" target="_blank" rel="noopener noreferrer">ClickUp {esc(task["id"])}</a></p></li>'
-    )
-    partes.append("<h3>Dados da OS</h3><ul>" + "".join(itens) + "</ul>")
-
-    for cl in task.get("checklists") or []:
-        its = cl.get("items") or []
-        if not its:
-            continue
-        lis = "".join(
-            f'<li data-type="taskItem" data-checked="{"true" if it.get("resolved") else "false"}"><p>{esc(it.get("name"))}</p></li>'
-            for it in sorted(its, key=lambda x: x.get("orderindex") or 0)
-        )
-        partes.append(f"<h3>{esc(cl.get('name') or 'Checklist')}</h3><ul data-type=\"taskList\">{lis}</ul>")
-    return "".join(partes)
 
 
 # ----------------------------------------------------------------------------------------------
@@ -546,7 +610,9 @@ class Command(BaseCommand):
         if self.o["limite"]:
             ids = ids[: self.o["limite"]]
 
-        self.log(f"3/4 Detalhes, anexos e comentários de {len(ids)} cards (pode levar horas; dá para parar e continuar)")
+        self.log(
+            f"3/4 Detalhes, anexos e comentários de {len(ids)} cards (pode levar horas; dá para parar e continuar)"
+        )
         inicio = time.time()
         for n, tid in enumerate(ids, 1):
             det_f = self.dados / "detalhes" / f"{tid}.json"
@@ -622,7 +688,9 @@ class Command(BaseCommand):
             Workspace,
             WorkspaceMember,
         )
+        from plane.db.models import Module, ModuleIssue
         from plane.settings.storage import S3Storage
+        from plane.superseg.models import Checklist, ChecklistItem, CustomField, CustomFieldValue, IssueSchedule
 
         tarefas = ler_json(self.dados / "tarefas.json")
         if not tarefas:
@@ -735,6 +803,49 @@ class Command(BaseCommand):
                 )
             return etiquetas[k]
 
+        # ---- campos personalizados (CNPJ, valor, vendedora...) com as opções vistas nos cards
+        opcoes = {k: {} for k, _, tipo, _ in CAMPOS_PLANE if tipo in ("select", "multi_select")}
+        for tid0, t0 in tarefas.items():
+            t0 = ler_json(self.dados / "detalhes" / f"{tid0}.json") or t0
+            d0 = dados_os(t0)
+            for k in opcoes:
+                vals = d0.get(k) or []
+                for nome in [vals] if isinstance(vals, str) else vals:
+                    if nome:
+                        opcoes[k].setdefault(opcao_id(nome), nome)
+        campos_plane = {}
+        for ordem, (k, nome, tipo, no_cartao) in enumerate(CAMPOS_PLANE, 1):
+            cf = CustomField.all_objects.filter(project=projeto, external_id=f"clickup:{k}").first()
+            if not cf:
+                cf = CustomField.objects.filter(project=projeto, name=nome).first()
+            ops = None
+            if k in opcoes:
+                atuais = {o["id"]: o for o in (cf.options if cf else []) or []}
+                for i, (oid, onome) in enumerate(sorted(opcoes[k].items(), key=lambda x: x[1].lower())):
+                    atuais.setdefault(oid, {"id": oid, "name": onome, "color": CORES_OPCOES[i % len(CORES_OPCOES)]})
+                ops = list(atuais.values())
+            if not cf:
+                cf = CustomField(
+                    project=projeto,
+                    workspace=ws,
+                    name=nome,
+                    field_type=tipo,
+                    sort_order=ordem,
+                    show_on_card=no_cartao,
+                    options=ops or [],
+                    external_id=f"clickup:{k}",
+                )
+                cf.save(created_by_id=admin.id)
+            else:
+                cf.deleted_at = None
+                cf.external_id = f"clickup:{k}"
+                if ops is not None:
+                    cf.options = ops
+                cf.save()
+            campos_plane[k] = cf
+        self.log(f"   {len(campos_plane)} campos personalizados prontos")
+        modulos = {m.name: m for m in Module.objects.filter(project=projeto)}
+
         # cards da amostra antiga (sem external_id) passam a ser atualizados em vez de duplicados
         for iss in Issue.all_objects.filter(project=projeto, external_id__isnull=True):
             m = re.search(r"app\.clickup\.com/t/([0-9a-z]+)", iss.description_html or "")
@@ -742,7 +853,8 @@ class Command(BaseCommand):
                 Issue.all_objects.filter(pk=iss.pk).update(external_source=FONTE, external_id=m.group(1))
 
         existentes = {
-            i.external_id: i for i in Issue.all_objects.filter(project=projeto, external_source=FONTE).only("id", "external_id")
+            i.external_id: i
+            for i in Issue.all_objects.filter(project=projeto, external_source=FONTE).only("id", "external_id")
         }
 
         # ---- cards
@@ -762,7 +874,7 @@ class Command(BaseCommand):
             estado = estados.get(((t.get("status") or {}).get("status") or "").lower())
             criador = usuario(t.get("creator")) or admin
             prioridade = PRIORIDADE.get(((t.get("priority") or {}) or {}).get("priority") or "", "none")
-            desc = html_descricao(t, d, membros)
+            desc = html_descricao(t, d, membros, com_campos=True)
             campos_issue = dict(
                 name=(t.get("name") or "(sem nome)")[:255],
                 state=estado,
@@ -793,9 +905,7 @@ class Command(BaseCommand):
                     updated_at=ms_para_dt(t.get("date_updated")) or iss.updated_at,
                     created_by_id=criador.id,
                     completed_at=fechado if estado and estado.group == "completed" else None,
-                    archived_at=(fechado or ms_para_dt(t.get("date_updated"))).date()
-                    if t.get("_arquivado")
-                    else None,
+                    archived_at=(fechado or ms_para_dt(t.get("date_updated"))).date() if t.get("_arquivado") else None,
                 )
 
                 # responsáveis
@@ -820,6 +930,84 @@ class Command(BaseCommand):
                 for lid in quer_l - tem_l:
                     IssueLabel.objects.create(issue=iss, label_id=lid, project=projeto, workspace=ws)
 
+                # campos personalizados
+                for k, cf in campos_plane.items():
+                    v = d.get(k)
+                    if cf.field_type == "multi_select":
+                        v = [opcao_id(x) for x in v or [] if x] or None
+                    elif cf.field_type == "select":
+                        v = opcao_id(v) if v else None
+                    elif cf.field_type == "cnpj" and v:
+                        dig = re.sub(r"\D", "", str(v))
+                        if len(dig) == 14:
+                            v = f"{dig[:2]}.{dig[2:5]}.{dig[5:8]}/{dig[8:12]}-{dig[12:]}"
+                    elif cf.field_type == "phone" and v:
+                        dig = re.sub(r"\D", "", str(v))
+                        if dig.startswith("55") and len(dig) > 11:
+                            dig = dig[2:]
+                        if len(dig) == 11:
+                            v = f"({dig[:2]}) {dig[2:7]}-{dig[7:]}"
+                        elif len(dig) == 10:
+                            v = f"({dig[:2]}) {dig[2:6]}-{dig[6:]}"
+                    if v in (None, "", []):
+                        CustomFieldValue.objects.filter(issue=iss, field=cf).delete()
+                        continue
+                    cv = CustomFieldValue.objects.filter(issue=iss, field=cf).first() or CustomFieldValue(
+                        issue=iss, field=cf, project=projeto, workspace=ws
+                    )
+                    cv.value = v
+                    cv.save()
+
+                # checklists (refeitos a cada importação)
+                Checklist.objects.filter(
+                    issue=iss, name__in=[c.get("name") or "Checklist" for c in t.get("checklists") or []]
+                ).delete()
+                for oc, cl in enumerate(t.get("checklists") or []):
+                    lista = Checklist(
+                        issue=iss,
+                        project=projeto,
+                        workspace=ws,
+                        name=(cl.get("name") or "Checklist")[:255],
+                        sort_order=oc,
+                    )
+                    lista.save(created_by_id=criador.id)
+                    for oi, it in enumerate(sorted(cl.get("items") or [], key=lambda x: x.get("orderindex") or 0)):
+                        ChecklistItem(
+                            checklist=lista,
+                            project=projeto,
+                            workspace=ws,
+                            name=(it.get("name") or "")[:500],
+                            is_done=bool(it.get("resolved")),
+                            assignee=usuario(it.get("assignee")) if it.get("assignee") else None,
+                            sort_order=oi,
+                        ).save(created_by_id=criador.id)
+
+                # hora do prazo/início e estimativa
+                def hora(ms, tem_hora):
+                    dt = ms_para_dt(ms)
+                    return (
+                        (dt - timedelta(hours=3)).time().replace(second=0, microsecond=0) if dt and tem_hora else None
+                    )
+
+                h_ini = hora(t.get("start_date"), t.get("start_date_time"))
+                h_fim = hora(t.get("due_date"), t.get("due_date_time"))
+                est = int(t["time_estimate"]) // 60000 if t.get("time_estimate") else None
+                if h_ini or h_fim or est:
+                    sc = IssueSchedule.objects.filter(issue=iss).first() or IssueSchedule(
+                        issue=iss, project=projeto, workspace=ws
+                    )
+                    sc.start_time, sc.due_time, sc.estimate_minutes = h_ini, h_fim, est
+                    sc.save()
+
+                # card que também está em outras listas do ClickUp -> módulo com o nome da lista
+                for loc in t.get("locations") or []:
+                    nome_mod = f"ClickUp: {loc.get('name') or loc.get('id')}"[:255]
+                    if nome_mod not in modulos:
+                        modulos[nome_mod] = Module.objects.create(project=projeto, workspace=ws, name=nome_mod)
+                    ModuleIssue.objects.get_or_create(
+                        module=modulos[nome_mod], issue=iss, defaults={"project": projeto, "workspace": ws}
+                    )
+
             if n % 200 == 0 or n == len(ids):
                 self.log(f"   {n}/{len(ids)} (novos {novos}, atualizados {atualizados})")
 
@@ -837,7 +1025,9 @@ class Command(BaseCommand):
         self.log("5/5 Comentários e anexos")
         storage = None if self.o["sem_anexos"] else S3Storage()
         com_ja = set(
-            IssueComment.all_objects.filter(project=projeto, external_source=FONTE).values_list("external_id", flat=True)
+            IssueComment.all_objects.filter(project=projeto, external_source=FONTE).values_list(
+                "external_id", flat=True
+            )
         )
         anx_ja = set(
             FileAsset.all_objects.filter(project=projeto, external_source=FONTE).values_list("external_id", flat=True)
@@ -874,7 +1064,9 @@ class Command(BaseCommand):
             iss = existentes.get(tid)
             if not iss:
                 continue
-            for c in sorted(ler_json(self.dados / "comentarios" / f"{tid}.json", []) or [], key=lambda x: int(x.get("date") or 0)):
+            for c in sorted(
+                ler_json(self.dados / "comentarios" / f"{tid}.json", []) or [], key=lambda x: int(x.get("date") or 0)
+            ):
                 with transaction.atomic():
                     pai = criar_comentario(iss, c)
                     for r in sorted(c.get("_respostas") or [], key=lambda x: int(x.get("date") or 0)):

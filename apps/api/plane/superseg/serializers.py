@@ -32,8 +32,16 @@ class CustomFieldSerializer(Base):
     class Meta(Base.Meta):
         model = CustomField
         fields = [
-            "id", "project", "name", "field_type", "description", "options", "sort_order",
-            "show_on_card", "is_required", "created_at",
+            "id",
+            "project",
+            "name",
+            "field_type",
+            "description",
+            "options",
+            "sort_order",
+            "show_on_card",
+            "is_required",
+            "created_at",
         ]
 
 
@@ -47,7 +55,15 @@ class ChecklistItemSerializer(Base):
     class Meta(Base.Meta):
         model = ChecklistItem
         fields = [
-            "id", "checklist", "name", "is_done", "done_at", "done_by", "assignee", "due_date", "sort_order",
+            "id",
+            "checklist",
+            "name",
+            "is_done",
+            "done_at",
+            "done_by",
+            "assignee",
+            "due_date",
+            "sort_order",
         ]
         read_only_fields = SOMENTE_LEITURA + ["done_at", "done_by"]
 
@@ -93,8 +109,16 @@ class RecurrenceSerializer(Base):
     class Meta(Base.Meta):
         model = Recurrence
         fields = [
-            "id", "issue", "frequency", "interval", "weekdays", "trigger", "next_run", "is_active",
-            "last_run_at", "ends_at",
+            "id",
+            "issue",
+            "frequency",
+            "interval",
+            "weekdays",
+            "trigger",
+            "next_run",
+            "is_active",
+            "last_run_at",
+            "ends_at",
         ]
         read_only_fields = SOMENTE_LEITURA + ["issue", "last_run_at"]
 
@@ -109,7 +133,15 @@ class AutomationSerializer(Base):
     class Meta(Base.Meta):
         model = Automation
         fields = [
-            "id", "project", "name", "is_active", "trigger", "conditions", "actions", "run_count", "last_run_at",
+            "id",
+            "project",
+            "name",
+            "is_active",
+            "trigger",
+            "conditions",
+            "actions",
+            "run_count",
+            "last_run_at",
         ]
         read_only_fields = SOMENTE_LEITURA + ["run_count", "last_run_at"]
 

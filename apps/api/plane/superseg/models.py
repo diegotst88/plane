@@ -128,9 +128,7 @@ class TimeEntry(ProjectBaseModel):
 
 
 class CommentAssignment(ProjectBaseModel):
-    comment = models.OneToOneField(
-        "db.IssueComment", on_delete=models.CASCADE, related_name="superseg_assignment"
-    )
+    comment = models.OneToOneField("db.IssueComment", on_delete=models.CASCADE, related_name="superseg_assignment")
     issue = models.ForeignKey("db.Issue", on_delete=models.CASCADE, related_name="superseg_comment_assignments")
     assignee = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     resolved_at = models.DateTimeField(null=True, blank=True)

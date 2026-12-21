@@ -345,6 +345,11 @@ export const coreRoutes: RouteConfigEntry[] = [
                 "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/automations/page.tsx"
               ),
             ]),
+            // Super Seg: campos, modelos e formulários
+            route(
+              ":workspaceSlug/settings/projects/:projectId/superseg",
+              "./(all)/[workspaceSlug]/(settings)/settings/projects/[projectId]/superseg/page.tsx"
+            ),
           ]),
         ]),
       ]),

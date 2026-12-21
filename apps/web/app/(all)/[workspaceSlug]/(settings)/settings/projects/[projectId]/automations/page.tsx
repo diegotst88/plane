@@ -12,6 +12,7 @@ import { setToast } from "@plane/blocks/toast";
 import type { IProject } from "@plane/types";
 import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view";
 import { AutoArchiveAutomation, AutoCloseAutomation } from "@/components/automation";
+import { AutomationsSettings } from "@/components/superseg/settings/automations-settings";
 import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsHeading } from "@/components/settings/heading";
@@ -66,6 +67,15 @@ function AutomationSettingsPage({ params }: Route.ComponentProps) {
         <div className="mt-6 flex flex-col gap-4">
           <AutoArchiveAutomation handleChange={handleChange} />
           <AutoCloseAutomation handleChange={handleChange} />
+        </div>
+        <div className="mt-10">
+          <SettingsHeading
+            title="Regras personalizadas"
+            description="Quando algo acontecer num card, o Plane faz o resto sozinho: muda etapa, atribui, comenta, avisa, chama o n8n."
+          />
+          <div className="mt-4">
+            <AutomationsSettings workspaceSlug={workspaceSlug} projectId={projectId} />
+          </div>
         </div>
       </section>
     </SettingsContentWrapper>

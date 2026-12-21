@@ -71,8 +71,13 @@ def snapshot(issue):
             str(v.field_id): v.value for v in CustomFieldValue.objects.filter(issue=issue) if v.value is not None
         },
         "checklists": [
-            {"name": c.name, "items": [{"name": i.name, "assignee_id": str(i.assignee_id) if i.assignee_id else None}
-                                       for i in c.items.all()]}
+            {
+                "name": c.name,
+                "items": [
+                    {"name": i.name, "assignee_id": str(i.assignee_id) if i.assignee_id else None}
+                    for i in c.items.all()
+                ],
+            }
             for c in Checklist.objects.filter(issue=issue).prefetch_related("items")
         ],
         "subtasks": [{"name": s.name} for s in Issue.issue_objects.filter(parent=issue)],
@@ -163,8 +168,13 @@ def criar_card(project, actor_id, dados, nome=None, deslocar_dias=None, parent=N
 
 
 def comentar(issue, actor_id, texto_html):
-    c = IssueComment(issue=issue, project_id=issue.project_id, workspace_id=issue.workspace_id,
-                     actor_id=actor_id, comment_html=texto_html)
+    c = IssueComment(
+        issue=issue,
+        project_id=issue.project_id,
+        workspace_id=issue.workspace_id,
+        actor_id=actor_id,
+        comment_html=texto_html,
+    )
     c.save(created_by_id=actor_id)
     IssueComment.objects.filter(pk=c.pk).update(created_by_id=actor_id)
     return c
@@ -203,6 +213,11 @@ def notificar(issue, receiver_id, titulo, actor_id=None, campo="superseg"):
             },
         },
     )
+    from django.db import transaction
+
+    from .tasks import enviar_email_aviso
+
+    transaction.on_commit(lambda: enviar_email_aviso.delay(str(receiver_id), str(issue.id), titulo))
 
 
 # ---------------------------------------------------------------- recorrência
@@ -245,13 +260,16 @@ def repetir(issue, actor_id):
     dados = snapshot(issue)
     # volta para a primeira etapa não concluída
     primeira = (
-        State.objects.filter(project_id=issue.project_id, group__in=["backlog", "unstarted"]).order_by("sequence").first()
+        State.objects.filter(project_id=issue.project_id, group__in=["backlog", "unstarted"])
+        .order_by("sequence")
+        .first()
     )
     dados["state_id"] = str(primeira.id) if primeira else None
     desloc = relativedelta(days=(nova - base).days)
     novo = criar_card(issue.project, actor_id, dados, deslocar_dias=desloc)
-    Recurrence.objects.filter(pk=rec.pk).update(issue=novo, last_run_at=timezone.now(),
-                                                next_run=timezone.make_aware(datetime.combine(nova, time(7, 0))))
+    Recurrence.objects.filter(pk=rec.pk).update(
+        issue=novo, last_run_at=timezone.now(), next_run=timezone.make_aware(datetime.combine(nova, time(7, 0)))
+    )
     return novo
 
 
@@ -260,7 +278,8 @@ def repetir(issue, actor_id):
 
 def tempo_em_etapas(issue):
     eventos = list(
-        IssueActivity.objects.filter(issue=issue, field="state").order_by("created_at")
+        IssueActivity.objects.filter(issue=issue, field="state")
+        .order_by("created_at")
         .values("created_at", "old_value", "new_value", "old_identifier", "new_identifier")
     )
     nomes = {str(s.id): (s.name, s.color, s.group) for s in State.all_state_objects.filter(project_id=issue.project_id)}

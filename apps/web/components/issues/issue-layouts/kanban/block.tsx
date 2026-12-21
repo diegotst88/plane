@@ -34,6 +34,7 @@ import useIssuePeekOverviewRedirection from "@/hooks/use-issue-peek-overview-red
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // local components
 import type { TRenderQuickActions } from "../list/list-view-types";
+import { SupersegCardBadges } from "@/components/superseg/board-badges";
 import { IssueProperties } from "../properties/all-properties";
 
 interface IssueBlockProps {
@@ -71,6 +72,8 @@ const KanbanIssueDetailsBlock = observer(function KanbanIssueDetailsBlock(props:
   const [isMenuActive, setIsMenuActive] = useState(false);
   // hooks
   const { isMobile } = usePlatformOS();
+  const { workspaceSlug: wsParam } = useParams();
+  const workspaceSlug = wsParam?.toString();
 
   const customActionButton = (
     // The quick-action menu grafts its trigger behaviour (and accessible name) onto this element via
@@ -129,6 +132,10 @@ const KanbanIssueDetailsBlock = observer(function KanbanIssueDetailsBlock(props:
           <span>{issue.name}</span>
         </div>
       </Tooltip>
+
+      {issue.project_id && workspaceSlug && (
+        <SupersegCardBadges workspaceSlug={workspaceSlug} projectId={issue.project_id} issueId={issue.id} />
+      )}
 
       <IssueProperties
         className="flex flex-wrap items-center gap-2 whitespace-nowrap text-tertiary"

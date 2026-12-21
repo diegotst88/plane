@@ -88,6 +88,9 @@ SIGNED_URL_EXPIRATION=3600
 USE_MINIO=1
 MINIO_ENDPOINT_SSL=0
 WEB_URL=$URL
+# IA no card (opcional): cole aqui uma chave da API da Anthropic e rode atualizar.sh
+ANTHROPIC_API_KEY=
+ANTHROPIC_MODEL=claude-sonnet-5-6
 APP_BASE_URL=$URL
 APP_BASE_PATH=
 ADMIN_BASE_URL=$URL

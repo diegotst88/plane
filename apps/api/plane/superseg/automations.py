@@ -33,7 +33,7 @@ from html import escape
 import requests
 from django.utils import timezone
 
-from plane.db.models import Issue, IssueAssignee, IssueLabel, Project, State
+from plane.db.models import IssueAssignee, IssueLabel, Project, State
 
 from .models import Automation, AutomationRun, CustomFieldValue, IssueTemplate
 from . import services
@@ -59,7 +59,11 @@ def _confere(issue, cond):
             return not qs.exists()
         return qs.filter(assignee_id=valor).exists()
     if campo == "custom_field":
-        v = CustomFieldValue.objects.filter(issue=issue, field_id=cond.get("field_id")).values_list("value", flat=True).first()
+        v = (
+            CustomFieldValue.objects.filter(issue=issue, field_id=cond.get("field_id"))
+            .values_list("value", flat=True)
+            .first()
+        )
         vazio = v in (None, "", [], False)
         return {
             "eq": v == valor or (isinstance(v, list) and valor in v),
@@ -113,7 +117,7 @@ def _acao(issue, a, actor_id):
         IssueLabel.objects.filter(issue=issue, label_id__in=a.get("label_ids") or []).delete()
         return "etiquetas removidas"
     if tipo == "add_comment":
-        texto = "".join(f"<p>{escape(l)}</p>" for l in (a.get("text") or "").split("\n"))
+        texto = "".join(f"<p>{escape(linha)}</p>" for linha in (a.get("text") or "").split("\n"))
         services.comentar(issue, actor_id, texto or "<p></p>")
         return "comentário adicionado"
     if tipo == "set_due_in_days":
@@ -150,8 +154,11 @@ def _acao(issue, a, actor_id):
         corpo = {
             "evento": "automacao",
             "card": {
-                "id": str(issue.id), "nome": issue.name, "numero": f"{issue.project.identifier}-{issue.sequence_id}",
-                "etapa": issue.state.name if issue.state else None, "projeto": str(issue.project_id),
+                "id": str(issue.id),
+                "nome": issue.name,
+                "numero": f"{issue.project.identifier}-{issue.sequence_id}",
+                "etapa": issue.state.name if issue.state else None,
+                "projeto": str(issue.project_id),
                 "campos": {str(v.field_id): v.value for v in CustomFieldValue.objects.filter(issue=issue)},
             },
         }
@@ -164,8 +171,11 @@ def disparar(evento, issue, actor_id=None, dados=None):
     """Roda as automações ativas do projeto que batem com o evento."""
     if em_execucao():
         return
-    autos = [a for a in Automation.objects.filter(project_id=issue.project_id, is_active=True)
-             if _bate_gatilho(a, evento, dados or {})]
+    autos = [
+        a
+        for a in Automation.objects.filter(project_id=issue.project_id, is_active=True)
+        if _bate_gatilho(a, evento, dados or {})
+    ]
     if not autos:
         return
     _local.ativo = True
@@ -182,8 +192,9 @@ def disparar(evento, issue, actor_id=None, dados=None):
                     status = "erro"
                     msgs.append(f"{a.get('type')}: {e}")
                     log.exception("automação %s falhou", auto.id)
-            AutomationRun.objects.create(automation=auto, issue=issue, project_id=issue.project_id,
-                                         status=status, message="; ".join(msgs))
+            AutomationRun.objects.create(
+                automation=auto, issue=issue, project_id=issue.project_id, status=status, message="; ".join(msgs)
+            )
             Automation.objects.filter(pk=auto.pk).update(run_count=auto.run_count + 1, last_run_at=timezone.now())
     finally:
         _local.ativo = False
@@ -192,4 +203,6 @@ def disparar(evento, issue, actor_id=None, dados=None):
 def disparar_async(evento, issue_id, actor_id=None, dados=None):
     from .tasks import rodar_automacoes
 
-    rodar_automacoes.delay(evento, str(issue_id), str(actor_id) if actor_id else None, json.loads(json.dumps(dados or {}, default=str)))
+    rodar_automacoes.delay(
+        evento, str(issue_id), str(actor_id) if actor_id else None, json.loads(json.dumps(dados or {}, default=str))
+    )

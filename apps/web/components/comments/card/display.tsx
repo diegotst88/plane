@@ -7,6 +7,7 @@
 import type { ReactNode } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { observer } from "mobx-react";
+import { AssignCommentButton } from "@/components/superseg/comment-assignments";
 import { usePathname } from "next/navigation";
 // plane imports
 import { Avatar } from "@makeplane/propel/components/avatar";
@@ -187,6 +188,15 @@ export const CommentCardDisplay = observer(function CommentCardDisplay(props: TC
               fontSize: "small-font",
             }}
             parentClassName="border-none"
+          />
+        )}
+        {!isEditing && projectId && (
+          <AssignCommentButton
+            workspaceSlug={workspaceSlug}
+            projectId={projectId.toString()}
+            issueId={props.entityId}
+            commentId={comment.id}
+            disabled={disabled}
           />
         )}
       </div>

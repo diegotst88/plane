@@ -31,6 +31,7 @@ import { IssuePeekOverviewHeader } from "./header";
 import { PeekOverviewIssueDetails } from "./issue-detail";
 import { IssuePeekOverviewLoader } from "./loader";
 import { PeekOverviewProperties } from "./properties";
+import { SupersegCardPanel } from "@/components/superseg/card-panel";
 
 interface IIssueView {
   workspaceSlug: string;
@@ -227,6 +228,15 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                       />
                     </div>
 
+                    <div className="pb-6">
+                      <SupersegCardPanel
+                        workspaceSlug={workspaceSlug}
+                        projectId={projectId}
+                        issueId={issueId}
+                        disabled={disabled || is_archived}
+                      />
+                    </div>
+
                     <IssueDetailWidgets
                       workspaceSlug={workspaceSlug}
                       projectId={projectId}
@@ -264,6 +274,13 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                           isArchived={is_archived}
                           isSubmitting={isSubmitting}
                           setIsSubmitting={(value) => setIsSubmitting(value)}
+                        />
+
+                        <SupersegCardPanel
+                          workspaceSlug={workspaceSlug}
+                          projectId={projectId}
+                          issueId={issueId}
+                          disabled={disabled || is_archived}
                         />
 
                         <div className="py-2">
