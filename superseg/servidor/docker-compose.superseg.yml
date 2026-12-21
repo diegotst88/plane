@@ -1,0 +1,18 @@
+# Super Seg: ajustes de produção sobre o docker-compose.yml do Plane.
+# Uso: docker compose -f docker-compose.yml -f superseg/servidor/docker-compose.superseg.yml up -d
+services:
+  live:
+    env_file:
+      - ./apps/live/.env
+  api:
+    volumes:
+      # dados baixados do ClickUp para o importador (fora do Git)
+      - ./apps/api/clickup-dados:/code/clickup-dados
+  plane-db:
+    logging: &log
+      driver: json-file
+      options: { max-size: "20m", max-file: "3" }
+  web: { logging: *log }
+  worker: { logging: *log }
+  beat-worker: { logging: *log }
+  proxy: { logging: *log }
