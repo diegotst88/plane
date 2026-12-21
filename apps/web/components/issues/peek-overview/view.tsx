@@ -26,6 +26,7 @@ import type { TIssueOperations } from "../issue-detail";
 import { IssueActivity } from "../issue-detail/issue-activity";
 import { IssueDetailWidgets } from "../issue-detail-widgets";
 import { IssuePeekOverviewError } from "./error";
+import { FichaMissao, SecaoMissao } from "./ficha-missao";
 import type { TPeekModes } from "./header";
 import { IssuePeekOverviewHeader } from "./header";
 import { PeekOverviewIssueDetails } from "./issue-detail";
@@ -212,43 +213,68 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                 )}
               >
                 {["side-peek", "modal"].includes(peekMode) ? (
-                  <div className="relative flex flex-col px-8 py-5">
-                    <div className="pb-6">
-                      <PeekOverviewIssueDetails
-                        editorRef={editorRef}
+                  <div className="missao-papel shadow-md relative m-4 flex flex-col rounded-xs border border-[#e2d8bf] px-8 py-6">
+                    {/* Super Seg: ficha no estilo "missão" */}
+                    <FichaMissao
+                      issue={issue}
+                      disabled={disabled || is_archived}
+                      atualizar={(dados) => void issueOperations.update(workspaceSlug, projectId, issueId, dados)}
+                    />
+
+                    <SecaoMissao n="04" titulo="ORDEM COMPLETA" sub="(título e descrição)" cor="#2e7d4f">
+                      <div className="pt-2 pb-2">
+                        <PeekOverviewIssueDetails
+                          editorRef={editorRef}
+                          workspaceSlug={workspaceSlug}
+                          projectId={projectId}
+                          issueId={issueId}
+                          issueOperations={issueOperations}
+                          disabled={disabled}
+                          isArchived={is_archived}
+                          isSubmitting={isSubmitting}
+                          setIsSubmitting={(value) => setIsSubmitting(value)}
+                        />
+                      </div>
+                    </SecaoMissao>
+
+                    <SecaoMissao n="05" titulo="CHECKLIST DA MISSÃO" sub="(sub-itens, links e anexos)" cor="#2e7d4f">
+                      <IssueDetailWidgets
+                        workspaceSlug={workspaceSlug}
+                        projectId={projectId}
+                        issueId={issueId}
+                        disabled={disabled || is_archived}
+                        issueServiceType={EIssueServiceType.ISSUES}
+                      />
+                    </SecaoMissao>
+
+                    <SecaoMissao n="06" titulo="PROPRIEDADES" sub="(clique para editar)" cor="#c0692b">
+                      <PeekOverviewProperties
                         workspaceSlug={workspaceSlug}
                         projectId={projectId}
                         issueId={issueId}
                         issueOperations={issueOperations}
-                        disabled={disabled}
-                        isArchived={is_archived}
-                        isSubmitting={isSubmitting}
-                        setIsSubmitting={(value) => setIsSubmitting(value)}
+                        disabled={disabled || is_archived}
                       />
+                    </SecaoMissao>
+
+                    <SecaoMissao n="07" titulo="DIÁRIO DE CAMPO" sub="(comentários e histórico)" cor="#9b2c2c">
+                      <IssueActivity
+                        workspaceSlug={workspaceSlug}
+                        projectId={projectId}
+                        issueId={issueId}
+                        disabled={is_archived}
+                      />
+                    </SecaoMissao>
+
+                    <div
+                      className="mt-6 flex justify-between border-t-2 pt-2 text-[10px] tracking-[1.5px] text-[#6b7280]"
+                      style={{ borderColor: "#1f3a5f" }}
+                    >
+                      {/* i18n-ignore: rodapé da ficha da Super Seg */}
+                      <span>SUPER SEG · ORDEM DE SERVIÇO</span>
+                      {/* i18n-ignore: rodapé da ficha da Super Seg */}
+                      <span>GERADO PELO PLANE · USO INTERNO</span>
                     </div>
-
-                    <IssueDetailWidgets
-                      workspaceSlug={workspaceSlug}
-                      projectId={projectId}
-                      issueId={issueId}
-                      disabled={disabled || is_archived}
-                      issueServiceType={EIssueServiceType.ISSUES}
-                    />
-
-                    <PeekOverviewProperties
-                      workspaceSlug={workspaceSlug}
-                      projectId={projectId}
-                      issueId={issueId}
-                      issueOperations={issueOperations}
-                      disabled={disabled || is_archived}
-                    />
-
-                    <IssueActivity
-                      workspaceSlug={workspaceSlug}
-                      projectId={projectId}
-                      issueId={issueId}
-                      disabled={is_archived}
-                    />
                   </div>
                 ) : (
                   <div className="vertical-scrollbar scrollbar-sm flex h-full w-full overflow-auto">
