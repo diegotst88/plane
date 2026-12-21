@@ -15,6 +15,7 @@ import type {
   TCustomField,
   TFieldValue,
   TForm,
+  TInbox,
   TRecurrence,
   TReminder,
   TSchedule,
@@ -154,6 +155,17 @@ class SupersegService extends APIService {
   updateForm = (ws: string, pid: string, id: string, body: Partial<TForm>) =>
     this.d<TForm>(this.patch(this.p(ws, pid) + `forms/${id}/`, body));
   deleteForm = (ws: string, pid: string, id: string) => this.delete(this.p(ws, pid) + `forms/${id}/`);
+
+  // caixa de entrada
+  inbox = (ws: string) => this.d<TInbox>(this.get(`/api/workspaces/${ws}/superseg/inbox/`));
+  inboxCount = (ws: string) =>
+    this.d<{ responder: number; respostas: number }>(
+      this.get(`/api/workspaces/${ws}/superseg/inbox/`, { params: { aba: "contagem" } })
+    );
+  inboxDone = (ws: string, comment_ids: string[], feito = true) =>
+    this.post(`/api/workspaces/${ws}/superseg/inbox/`, { comment_ids, feito });
+  reply = (ws: string, pid: string, iid: string, html: string) =>
+    this.post(`/api/workspaces/${ws}/projects/${pid}/issues/${iid}/comments/`, { comment_html: html });
 
   // IA
   ai = (ws: string, pid: string, iid: string, action: string) =>

@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { cn } from "@plane/utils";
 import useSWR, { mutate as mutateGlobal } from "swr";
@@ -40,6 +40,9 @@ const Item = observer(function Item(props: Props & { item: TChecklistItem; reloa
   } = useMember();
   const [nome, setNome] = useState(item.name);
   const [aberto, setAberto] = useState(false);
+  // marca na hora, sem esperar o servidor responder
+  const [feito, setFeito] = useState(item.is_done);
+  useEffect(() => setFeito(item.is_done), [item.is_done]);
   const upd = async (body: Partial<TChecklistItem>) => {
     try {
       await api.updateItem(workspaceSlug, projectId, item.id, body);
@@ -55,12 +58,15 @@ const Item = observer(function Item(props: Props & { item: TChecklistItem; reloa
         <input
           type="checkbox"
           className="size-4 shrink-0"
-          checked={item.is_done}
+          checked={feito}
           disabled={disabled}
-          onChange={(e) => void upd({ is_done: e.target.checked })}
+          onChange={(e) => {
+            setFeito(e.target.checked);
+            void upd({ is_done: e.target.checked });
+          }}
         />
         <input
-          className={`flex-1 bg-transparent text-body-xs-regular outline-none ${item.is_done ? "text-tertiary line-through" : "text-primary"}`}
+          className={`flex-1 bg-transparent text-body-xs-regular outline-none ${feito ? "text-tertiary line-through" : "text-primary"}`}
           value={nome}
           disabled={disabled}
           onChange={(e) => setNome(e.target.value)}

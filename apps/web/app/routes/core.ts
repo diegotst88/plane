@@ -100,6 +100,11 @@ export const coreRoutes: RouteConfigEntry[] = [
           ),
         ]),
 
+        // Super Seg: Caixa de entrada e Respostas
+        layout("./(all)/[workspaceSlug]/(projects)/caixa-de-entrada/layout.tsx", [
+          route(":workspaceSlug/caixa-de-entrada", "./(all)/[workspaceSlug]/(projects)/caixa-de-entrada/page.tsx"),
+        ]),
+
         // Stickies
         layout("./(all)/[workspaceSlug]/(projects)/stickies/layout.tsx", [
           route(":workspaceSlug/stickies", "./(all)/[workspaceSlug]/(projects)/stickies/page.tsx"),

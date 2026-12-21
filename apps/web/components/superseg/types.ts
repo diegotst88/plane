@@ -108,3 +108,26 @@ export type TForm = {
   config: Record<string, unknown>;
   submissions: number;
 };
+
+export type TInboxItem = {
+  comment_id: string;
+  motivo: "mencao" | "atribuido" | "resposta";
+  created_at: string;
+  texto: string;
+  autor_id: string | null;
+  autor: string;
+  autor_avatar: string;
+  issue_id: string;
+  issue_nome: string;
+  issue_ident: string;
+  project_id: string;
+  etapa: string;
+  etapa_cor: string;
+};
+
+export type TInbox = {
+  responder: TInboxItem[];
+  respostas: TInboxItem[];
+  feitos: TInboxItem[];
+  contagem: { responder: number; respostas: number };
+};

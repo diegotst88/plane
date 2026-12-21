@@ -219,3 +219,20 @@ class IssueForm(ProjectBaseModel):
     class Meta:
         db_table = "superseg_issue_forms"
         ordering = ("created_at",)
+
+
+class InboxDone(ProjectBaseModel):
+    """Item da Caixa de entrada / Respostas que a pessoa já marcou como resolvido."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    comment = models.ForeignKey("db.IssueComment", on_delete=models.CASCADE, related_name="+")
+
+    class Meta:
+        db_table = "superseg_inbox_done"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "comment"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="superseg_inbox_done_unico",
+            )
+        ]

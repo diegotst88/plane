@@ -26,6 +26,7 @@ import {
   usePersonalNavigationPreferences,
   useWorkspaceNavigationPreferences,
 } from "@/hooks/use-navigation-preferences";
+import { SupersegSidebarInboxLinks } from "@/components/superseg/inbox/sidebar-links";
 import { SidebarItemBase } from "./sidebar-item";
 
 export const SidebarMenuItems = observer(function SidebarMenuItems() {
@@ -96,7 +97,11 @@ export const SidebarMenuItems = observer(function SidebarMenuItems() {
   return (
     <>
       <div className="flex w-full flex-col gap-px">
-        {filteredStaticNavigationItems.map((item, _index) => (
+        {filteredStaticNavigationItems.slice(0, 1).map((item) => (
+          <SidebarItemBase key={`static_${item.key}`} item={item} />
+        ))}
+        <SupersegSidebarInboxLinks />
+        {filteredStaticNavigationItems.slice(1).map((item, _index) => (
           // oxlint-disable-next-line react/no-array-index-key
           <SidebarItemBase key={`static_${_index}`} item={item} />
         ))}
