@@ -1,0 +1,114 @@
+# Copyright (c) 2023-present Plane Software, Inc. and contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+
+"""Departamentos: primeiro nível do menu, com os quadros (projetos) dentro."""
+
+from rest_framework import status
+from rest_framework.response import Response
+
+from plane.app.permissions import ROLE, allow_permission
+from plane.app.views.base import BaseAPIView
+from plane.db.models import Project, Workspace
+
+from .models import Departamento, ProjetoDepartamento
+
+PADRAO = [
+    ("SGI", "#3f76ff"),
+    ("Financeiro", "#16a34a"),
+    ("Comercial", "#f59e0b"),
+    ("Medicina", "#ec4899"),
+    ("Jurídico", "#6b7280"),
+    ("Recursos Humanos", "#8b5cf6"),
+    ("Técnico", "#0ea5e9"),
+    ("Facilities", "#84cc16"),
+]
+
+
+def criar_padrao(workspace):
+    """Cria os departamentos que faltam, na ordem padrão. Não mexe nos que existem."""
+    existentes = set(Departamento.objects.filter(workspace=workspace).values_list("name", flat=True))
+    for i, (nome, cor) in enumerate(PADRAO):
+        if nome not in existentes:
+            Departamento.objects.create(workspace=workspace, name=nome, color=cor, sort_order=(i + 1) * 1000)
+
+
+def _dados(ws):
+    deps = list(Departamento.objects.filter(workspace=ws))
+    ligacoes = ProjetoDepartamento.objects.filter(departamento__workspace=ws).values_list(
+        "departamento_id", "project_id"
+    )
+    por_dep = {}
+    for d, p in ligacoes:
+        por_dep.setdefault(d, []).append(str(p))
+    return [
+        {
+            "id": str(d.id),
+            "name": d.name,
+            "color": d.color,
+            "sort_order": d.sort_order,
+            "project_ids": por_dep.get(d.id, []),
+        }
+        for d in deps
+    ]
+
+
+class DepartamentosView(BaseAPIView):
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
+    def get(self, request, slug):
+        ws = Workspace.objects.get(slug=slug)
+        return Response(_dados(ws))
+
+    @allow_permission([ROLE.ADMIN], level="WORKSPACE")
+    def post(self, request, slug):
+        ws = Workspace.objects.get(slug=slug)
+        if request.data.get("padrao"):
+            criar_padrao(ws)
+            return Response(_dados(ws), status=status.HTTP_201_CREATED)
+        nome = (request.data.get("name") or "").strip()
+        if not nome:
+            return Response({"error": "Dê um nome ao departamento."}, status=status.HTTP_400_BAD_REQUEST)
+        if Departamento.objects.filter(workspace=ws, name__iexact=nome).exists():
+            return Response({"error": "Já existe um departamento com esse nome."}, status=status.HTTP_400_BAD_REQUEST)
+        ultimo = Departamento.objects.filter(workspace=ws).order_by("-sort_order").first()
+        Departamento.objects.create(
+            workspace=ws,
+            name=nome,
+            color=request.data.get("color") or "#3f76ff",
+            sort_order=(ultimo.sort_order + 1000) if ultimo else 1000,
+        )
+        return Response(_dados(ws), status=status.HTTP_201_CREATED)
+
+
+class DepartamentoDetalheView(BaseAPIView):
+    @allow_permission([ROLE.ADMIN], level="WORKSPACE")
+    def patch(self, request, slug, pk):
+        d = Departamento.objects.get(workspace__slug=slug, pk=pk)
+        for campo in ("name", "color", "sort_order"):
+            if campo in request.data:
+                setattr(d, campo, request.data[campo])
+        d.save()
+        return Response(_dados(d.workspace))
+
+    @allow_permission([ROLE.ADMIN], level="WORKSPACE")
+    def delete(self, request, slug, pk):
+        d = Departamento.objects.get(workspace__slug=slug, pk=pk)
+        ws = d.workspace
+        # os quadros não são apagados: só saem do departamento
+        ProjetoDepartamento.all_objects.filter(departamento=d).delete()
+        d.delete(soft=False)
+        return Response(_dados(ws))
+
+
+class ProjetoDepartamentoView(BaseAPIView):
+    """Põe um quadro num departamento (ou tira, com departamento_id vazio)."""
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER], level="WORKSPACE")
+    def put(self, request, slug, project_id):
+        projeto = Project.objects.get(workspace__slug=slug, pk=project_id)
+        dep_id = request.data.get("departamento_id")
+        ProjetoDepartamento.all_objects.filter(project=projeto).delete()
+        if dep_id:
+            dep = Departamento.objects.get(workspace__slug=slug, pk=dep_id)
+            ProjetoDepartamento.objects.create(project=projeto, departamento=dep)
+        return Response(_dados(projeto.workspace))
