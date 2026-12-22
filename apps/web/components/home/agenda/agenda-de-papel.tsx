@@ -8,7 +8,7 @@
 // coloridos pela urgência, e o que não foi feito passa sozinho para o dia seguinte com aviso de atraso.
 // Textos em pt-BR de propósito: a tela foi feita só para a Super Seg.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
 import { setToast } from "@plane/blocks/toast";
@@ -80,7 +80,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
   const [dia, setDia] = useState(hoje);
   const [carimbo, setCarimbo] = useState<string | null>(null);
   const [soltarEm, setSoltarEm] = useState<string | null>(null);
-  const [cobranca, setCobranca] = useState(false);
+  const folhaRef = useRef<HTMLDivElement>(null);
   const [permissaoAviso, setPermissaoAviso] = useState<string>(
     typeof Notification !== "undefined" ? Notification.permission : "unsupported"
   );
@@ -114,7 +114,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
   const feita = (t: TTarefa) => grupo(t) === "completed";
   const especial = (t: TTarefa) => !!lerRotina(t.name) || !!lerAniversario(t.name) || !!lerConfig(t.name);
   const { configDe, salvarConfig } = useConfigsAvisos(workspaceSlug);
-  const MINUTOS_ENTRE_COBRANCAS = configDe(user.id).cobrancaMin;
+  const MINUTOS_ENTRE_AVISOS = configDe(user.id).cobrancaMin;
 
   const comuns = tarefas.filter((t) => !especial(t));
   const pendentes = comuns.filter(aberta);
@@ -137,14 +137,14 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
   );
   const indice = calcularIndice(tarefas, grupo, hoje);
 
-  // ---------- cobrança das atrasadas ----------
-  // Ao abrir a tela aparece uma janela com as atrasadas; "lembrar depois" volta a cobrar em 30 minutos.
+  // ---------- aviso das atrasadas ----------
+  // Só no computador, para quem ativou os avisos. Na tela ficam a faixa e os post-its da folha de hoje.
   useEffect(() => {
     if (!atrasadas.length) return;
     const verificar = () => {
       const ate = Number(sessionStorage.getItem("agenda-cobranca-ate") ?? 0);
       if (Date.now() >= ate) {
-        setCobranca(true);
+        sessionStorage.setItem("agenda-cobranca-ate", String(Date.now() + MINUTOS_ENTRE_AVISOS * 60000));
         avisarNoComputador(
           `Você tem ${atrasadas.length} ${atrasadas.length === 1 ? "tarefa atrasada" : "tarefas atrasadas"}`,
           `A mais antiga: "${atrasadas[0].name}"`
@@ -155,12 +155,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
     const id = setInterval(verificar, 60000);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [atrasadas.length]);
-
-  const adiarCobranca = () => {
-    sessionStorage.setItem("agenda-cobranca-ate", String(Date.now() + MINUTOS_ENTRE_COBRANCAS * 60000));
-    setCobranca(false);
-  };
+  }, [atrasadas.length, MINUTOS_ENTRE_AVISOS]);
 
   // título da aba pisca enquanto houver atrasadas e a aba estiver em segundo plano
   useEffect(() => {
@@ -268,99 +263,22 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
     if (t && diaDaTarefa(t) !== d) void mudarDia(t, d);
   };
 
+  const verAtrasadas = () => {
+    setDia(hoje);
+    requestAnimationFrame(() => folhaRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+
   const botaoPostit = "rounded-xs px-1.5 py-0.5 text-[11px] font-semibold";
 
   return (
     <div className="mx-auto w-full max-w-[1180px] pb-10">
       <style>{ESTILOS}</style>
 
-      {/* janela de cobrança das atrasadas */}
-      {cobranca && atrasadas.length > 0 && (
-        <div className="fixed inset-0 z-30 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/40 p-4">
-          <div
-            className="agenda-folha shadow-xl w-full max-w-[560px] rounded-md p-6"
-            style={{ background: "#fffdf5", color: "#263238", borderTop: "10px solid #c62828" }}
-          >
-            <div className="agenda-mao text-2xl mb-1" style={{ color: "#c62828" }}>
-              ⏰ Ei, {user.first_name}! Tem tarefa esperando por você
-            </div>
-            <p className="text-sm mb-4">
-              {atrasadas.length === 1 ? "1 tarefa está atrasada" : `${atrasadas.length} tarefas estão atrasadas`}
-              {maisAntiga > 1 ? `, a mais antiga há ${maisAntiga} dias` : ""}. Resolva agora ou escolha um novo dia.
-            </p>
-            <div className="flex max-h-[320px] flex-col gap-2 overflow-y-auto">
-              {atrasadas.map((t) => {
-                const cat = categoriaDe(t.priority);
-                const dias = diasEntre(diaDaTarefa(t) as string, hoje);
-                return (
-                  <div
-                    key={t.id}
-                    className="flex flex-wrap items-center gap-2 rounded-xs p-2"
-                    style={{ background: cat.papel, color: cat.texto }}
-                  >
-                    <button
-                      type="button"
-                      title="Abrir a tarefa"
-                      onClick={() => {
-                        // fecha a janela para mostrar a tarefa; volta a cobrar em 5 minutos se ainda estiver atrasada
-                        sessionStorage.setItem("agenda-cobranca-ate", String(Date.now() + 5 * 60000));
-                        setCobranca(false);
-                        abrir(t);
-                      }}
-                      className="min-w-0 flex-1 basis-48 cursor-pointer text-left hover:underline"
-                    >
-                      <div className="agenda-mao truncate">{t.name}</div>
-                      <div className="text-[11px] font-bold" style={{ color: "#b71c1c" }}>
-                        {textoAtraso(dias)}
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => concluir(t)}
-                      className={`${botaoPostit} bg-white/80 hover:bg-white`}
-                    >
-                      ✓ Feito
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void mudarDia(t, hoje)}
-                      className={`${botaoPostit} bg-white/60 hover:bg-white`}
-                    >
-                      Faço hoje
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void mudarDia(t, somarDias(hoje, 1))}
-                      className={`${botaoPostit} bg-white/40 hover:bg-white`}
-                    >
-                      Amanhã
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="mt-5 flex items-center justify-between gap-2">
-              <span className="text-xs opacity-70">
-                Se não resolver, eu volto a lembrar em {MINUTOS_ENTRE_COBRANCAS} minutos.
-              </span>
-              <button
-                type="button"
-                onClick={adiarCobranca}
-                className="text-sm rounded-sm px-3 py-2 font-semibold text-white"
-                style={{ background: "#c62828" }}
-              >
-                Já vi, vou resolver
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* faixa de atraso */}
       {atrasadas.length > 0 && (
         <button
           type="button"
-          onClick={() => setCobranca(true)}
+          onClick={verAtrasadas}
           className="agenda-alerta mb-4 flex w-full items-center gap-3 rounded-md border-2 border-dashed px-4 py-3 text-left"
           style={{ background: "#fff3e0", borderColor: "#e53935", color: "#7f1d1d" }}
         >
@@ -372,7 +290,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
             </strong>{" "}
             {maisAntiga > 1 ? `A mais antiga está esperando há ${maisAntiga} dias.` : "Ela é de ontem."}
           </span>
-          <span className="text-sm rounded-sm bg-white px-2 py-1 font-semibold">Resolver agora</span>
+          <span className="text-sm rounded-sm bg-white px-2 py-1 font-semibold">Ver na folha</span>
         </button>
       )}
 
@@ -453,6 +371,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
         {/* a folha */}
         <div
           key={dia}
+          ref={folhaRef}
           className="agenda-folha shadow-xl relative flex-1 rounded-md pt-10 pr-6 pb-8 pl-16"
           style={{
             background: "repeating-linear-gradient(#fffdf5 0px, #fffdf5 31px, #dbe7f3 32px), #fffdf5",
