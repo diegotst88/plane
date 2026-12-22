@@ -222,7 +222,8 @@ const Overview = observer(function Overview(props: OverviewProps) {
             value={person.teams.join(", ")}
             placeholder="Equipes, separadas por vírgula"
             fallback="Sem equipe"
-            canEdit={person.can_manage}
+            // um nome com vírgula seria partido em dois ao salvar; esse se muda na tela de equipes
+            canEdit={person.can_manage_teams && !person.teams.some((t) => t.includes(","))}
             onSave={(text) => onSave({ teams: text.split(",") })}
           />
         </div>
