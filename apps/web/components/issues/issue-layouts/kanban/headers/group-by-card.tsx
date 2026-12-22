@@ -29,7 +29,6 @@ interface IHeaderGroupByCard {
   column_id: string;
   icon?: React.ReactNode;
   title: string;
-  color?: string;
   count: number;
   collapsedGroups: TIssueKanbanFilters;
   handleCollapsedGroups: (toggle: "group_by" | "sub_group_by", value: string) => void;
@@ -45,7 +44,6 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
     column_id,
     icon,
     title,
-    color,
     count,
     collapsedGroups,
     handleCollapsedGroups,
@@ -137,19 +135,9 @@ export const HeaderGroupByCard = observer(function HeaderGroupByCard(props: IHea
         </div>
 
         <div className="relative flex w-full flex-row items-baseline gap-1 overflow-hidden">
-          {color ? (
-            // ClickUp-style status pill: the group's own color behind its name
-            <div
-              className="line-clamp-1 inline-block truncate overflow-hidden rounded-sm px-2 py-0.5 text-caption-md-semibold text-white uppercase"
-              style={{ backgroundColor: color }}
-            >
-              {title}
-            </div>
-          ) : (
-            <div className="line-clamp-1 inline-block truncate overflow-hidden text-body-sm-medium text-primary">
-              {title}
-            </div>
-          )}
+          <div className="line-clamp-1 inline-block truncate overflow-hidden text-body-sm-semibold text-primary">
+            {title}
+          </div>
           <div className="flex-shrink-0 pl-2 text-body-xs-medium text-tertiary">{count || 0}</div>
         </div>
 

@@ -39,6 +39,7 @@ import {
   KANBAN_SWIMLANE_COLLAPSED_COLUMN_WIDTH,
   KanbanCollapsedColumnTrigger,
 } from "./collapsed-column-trigger";
+import { getGroupTint } from "./group-color";
 import { HeaderGroupByCard } from "./headers/group-by-card";
 import { KanbanGroup } from "./kanban-group";
 
@@ -168,6 +169,8 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
           const issueLength = issueIds?.length;
           const groupHeight = issueLength * approximateCardHeight;
 
+          const tint = getGroupTint(subList.color);
+
           const groupHeaderCard = (
             <HeaderGroupByCard
               sub_group_by={sub_group_by}
@@ -175,7 +178,6 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
               column_id={subList.id}
               icon={subList.icon}
               title={subList.name}
-              color={subList.color}
               count={getGroupIssueCount(subList.id, undefined, false) ?? 0}
               issuePayload={subList.payload}
               disableIssueCreation={
@@ -196,8 +198,11 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
             return (
               <div
                 key={subList.id}
-                className={cn("relative flex flex-shrink-0 flex-col bg-layer-1", {
-                  [`${KANBAN_COLLAPSED_COLUMN_WIDTH} rounded-lg`]: !sub_group_by,
+                style={tint.style}
+                className={cn("relative flex flex-shrink-0 flex-col bg-layer-1", tint.className, {
+                  [`${KANBAN_COLLAPSED_COLUMN_WIDTH} rounded-lg border border-t-4`]: !sub_group_by,
+                  "border-subtle": !sub_group_by && !subList.color,
+                  "border-(--group-color)": !sub_group_by && !!subList.color,
                   [`${KANBAN_SWIMLANE_COLLAPSED_COLUMN_WIDTH} min-h-30`]: !!sub_group_by,
                   "rounded-b-lg": !!sub_group_by && isLastSubGroup,
                 })}
@@ -218,15 +223,25 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
           return (
             <div
               key={subList.id}
-              className={cn("group relative flex flex-shrink-0 flex-col", {
+              style={tint.style}
+              className={cn("group relative flex flex-shrink-0 flex-col", tint.className, {
                 "w-[336px]": groupByVisibilityToggle.showIssues,
-                "rounded-lg bg-layer-1 p-2": sub_group_by === null,
                 "bg-layer-1 px-2 pt-1 pb-2": !!sub_group_by,
                 "rounded-b-lg": !!sub_group_by && isLastSubGroup,
               })}
             >
               {sub_group_by === null && (
-                <div className="sticky top-0 z-[2] w-full flex-shrink-0 bg-layer-1 px-1 py-1.5">{groupHeaderCard}</div>
+                // The page colour behind the header hides the cards that scroll under it.
+                <div className="sticky top-0 z-[2] w-full flex-shrink-0 bg-surface-1 pb-1.5">
+                  <div
+                    className={cn("rounded-lg border border-t-4 bg-surface-1 px-3 py-2", {
+                      "border-subtle": !subList.color,
+                      "border-(--group-color)": !!subList.color,
+                    })}
+                  >
+                    {groupHeaderCard}
+                  </div>
+                </div>
               )}
 
               {groupByVisibilityToggle.showIssues && (
@@ -234,7 +249,7 @@ export const KanBan = observer(function KanBan(props: IKanBan) {
                   verticalOffset={100}
                   horizontalOffset={100}
                   root={scrollableContainerRef}
-                  classNames="h-full min-h-[120px]"
+                  classNames={cn("h-full min-h-[120px]", { "rounded-lg bg-layer-1 px-2 pb-2": sub_group_by === null })}
                   defaultHeight={`${groupHeight}px`}
                   placeholderChildren={
                     <KanbanColumnLoader

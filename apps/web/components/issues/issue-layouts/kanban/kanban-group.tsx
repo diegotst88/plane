@@ -179,15 +179,15 @@ export const KanbanGroup = observer(function KanbanGroup(props: IKanbanGroup) {
           );
         },
       }),
-      autoScrollForElements({
-        element,
-      })
+      // In swimlanes the whole board scrolls (base-kanban-root), not the column.
+      sub_group_by ? () => {} : autoScrollForElements({ element })
     );
     // oxlint-disable-next-line eslint-plugin-react-hooks/exhaustive-deps
   }, [
     columnRef,
     groupId,
     sub_group_id,
+    sub_group_by,
     setIsDraggingOverColumn,
     orderBy,
     isDropDisabled,

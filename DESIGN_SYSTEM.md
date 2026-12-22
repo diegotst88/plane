@@ -114,6 +114,8 @@ Use o que já existe antes de criar outro.
 
 Classes mais usadas: `bg-canvas`, `bg-surface-1`, `bg-layer-1`, `bg-sidebar`, `bg-nav-selected`, `text-primary`, `text-secondary`, `text-nav-selected`, `border-subtle`, `bg-accent-primary`, `text-success-primary`. Um menu lateral novo recebe a classe `superseg-nav`, que pinta de azul o item com `aria-current="page"`.
 
+No quadro, cada lista usa a cor escolhida para a etapa: borda no cabeçalho e fundo claro da mesma cor, com os cards na cor da superfície. A classe é `superseg-group-tint`, que lê `--group-color`.
+
 A agenda de papel da página inicial tem visual próprio de propósito e fica fora deste padrão.
 
 ## Como usar em outro software

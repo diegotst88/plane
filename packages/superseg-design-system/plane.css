@@ -284,6 +284,15 @@
     color: inherit;
   }
 
+  /*
+   * Board column painted with the colour the user chose for the group (--group-color, set inline).
+   * Everything inside that uses the column background picks up the tint; cards stay on the surface colour.
+   */
+  .superseg-group-tint {
+    --bg-layer-1: color-mix(in srgb, var(--group-color) 16%, var(--bg-surface-1));
+    --bg-layer-1-hover: color-mix(in srgb, var(--group-color) 24%, var(--bg-surface-1));
+  }
+
   /* Tab underline follows the navigation colour. */
   [role="tablist"] > .bg-inverse {
     background-color: var(--bg-accent-primary);
