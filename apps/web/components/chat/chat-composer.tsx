@@ -68,7 +68,7 @@ export const ChatComposer = observer(function ChatComposer(props: Props) {
       if (preview) previews.current.push(preview);
       return { key: crypto.randomUUID(), file, preview };
     });
-    setPending([...pending, ...added]);
+    setPending((list) => [...list, ...added]);
   };
 
   const upload = async (files: { file: File; duration?: number }[]) => {
@@ -95,7 +95,8 @@ export const ChatComposer = observer(function ChatComposer(props: Props) {
 
   const submit = async (text: string) => {
     await onSend(text, pending.length ? await upload(pending) : []);
-    setPending([]);
+    // mantém o que foi anexado durante o envio
+    setPending((list) => list.filter((p) => !pending.includes(p)));
   };
 
   // Se o envio falhar, o áudio fica como anexo para a pessoa tentar de novo sem regravar
