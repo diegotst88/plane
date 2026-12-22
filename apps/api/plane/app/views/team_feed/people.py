@@ -16,6 +16,7 @@ from rest_framework import status
 from rest_framework.response import Response
 
 # Module imports
+from plane.acesso import servicos as acesso
 from plane.app.permissions import ROLE, allow_permission, visible_issue_q
 from plane.app.views.chat.base import INTERNAL_ISSUE_PREFIX, bad_request, forbidden, serialize_issues
 from plane.app.views.team_feed.base import TEAM_ROLES, TeamFeedBaseEndpoint
@@ -38,7 +39,7 @@ DONE_WINDOW = timedelta(days=7)
 MAX_TASKS = 100
 MAX_RECENT = 20
 MAX_PRIORITIES = 10
-MAX_TEAMS = 10
+MAX_TEAMS = 50
 CLOSED_GROUPS = ("completed", "cancelled")
 OPEN = ~Q(state__group__in=CLOSED_GROUPS)
 DOING = Q(state__group="started")
@@ -82,6 +83,10 @@ class TeamPeopleBaseEndpoint(TeamFeedBaseEndpoint):
         me = self.request.user.id
         return member_id == me or (profile is not None and profile.manager_id == me) or self.is_admin(slug)
 
+    def can_manage_teams(self, slug):
+        """As equipes dão acesso a quadros e departamentos, então vale a permissão da função da pessoa."""
+        return acesso.contexto(self.request.user, slug).pode("gerenciar_equipes")
+
     def running_timers(self, issues, user_ids):
         """Cronômetro ligado de cada pessoa: {pessoa: (tarefa, início)}."""
         rows = TimeEntry.objects.filter(user_id__in=user_ids, ended_at__isnull=True, issue__in=issues).order_by(
@@ -92,14 +97,14 @@ class TeamPeopleBaseEndpoint(TeamFeedBaseEndpoint):
             for user_id, issue_id, started_at in rows.values_list("user_id", "issue_id", "started_at")
         }
 
-    def base_fields(self, member, profile, off, now):
+    def base_fields(self, member, profile, teams, off, now):
         online_at = profile.online_at if profile else None
         return {
             "user_id": str(member.member_id),
             "role": member.role,
             "title": profile.title if profile else "",
             "manager_id": str(profile.manager_id) if profile and profile.manager_id else None,
-            "teams": profile.teams if profile else [],
+            "teams": teams,
             "online": online_at is not None and now - online_at <= ONLINE_FOR,
             "online_at": online_at,
             "time_off": off,
@@ -122,6 +127,7 @@ class TeamPeopleEndpoint(TeamPeopleBaseEndpoint):
         )
         user_ids = [m.member_id for m in members]
         profiles = {p.member_id: p for p in TeamProfile.objects.filter(workspace__slug=slug, member_id__in=user_ids)}
+        teams = acesso.nomes_das_equipes(members[0].workspace_id, user_ids)
         off = {}
         for row in TeamTimeOff.objects.filter(
             workspace__slug=slug, member_id__in=user_ids, start_date__lte=today, end_date__gte=today
@@ -168,7 +174,9 @@ class TeamPeopleEndpoint(TeamPeopleBaseEndpoint):
             card = cards.get(str(doing_now["issue_id"])) if doing_now else None
             people.append(
                 {
-                    **self.base_fields(m, profiles.get(m.member_id), off.get(m.member_id), now),
+                    **self.base_fields(
+                        m, profiles.get(m.member_id), teams.get(m.member_id, []), off.get(m.member_id), now
+                    ),
                     "open_count": count.get("open", 0),
                     "doing_count": count.get("doing", 0),
                     "overdue_count": count.get("overdue", 0),
@@ -234,11 +242,13 @@ class TeamPersonEndpoint(TeamPeopleBaseEndpoint):
         ).select_related("comment", "issue__project")
         written = IssueComment.objects.filter(actor_id=user_id, issue__in=issues).select_related("issue__project")
 
+        teams = acesso.nomes_das_equipes(member.workspace_id, [user_id]).get(user_id, [])
         return {
-            **self.base_fields(member, profile, current_off, now),
+            **self.base_fields(member, profile, teams, current_off, now),
             "email": member.member.email,
             "can_edit": self.can_edit(slug, user_id, profile),
             "can_manage": self.is_admin(slug),
+            "can_manage_teams": self.can_manage_teams(slug),
             "upcoming_time_off": time_off,
             "now": {"issue": cards[str(timer[0])], "since": timer[1], "timer": True} if timer else None,
             "tasks": tasks,
@@ -281,14 +291,19 @@ class TeamPersonEndpoint(TeamPeopleBaseEndpoint):
 
     @allow_permission(TEAM_ROLES, level="WORKSPACE")
     def patch(self, request, slug, user_id):
-        """Cargo e prioridades: a pessoa, o gerente ou administradores. Gerente e equipes: só administradores."""
+        """Cargo e prioridades: a pessoa, o gerente ou administradores. Gerente: só administradores.
+
+        Equipes: quem tem a permissão de gerenciar equipes.
+        """
         member = self.person(slug, user_id)
         if member is None:
             return person_not_found()
         profile = self.profile(member)
-        if not self.can_edit(slug, member.member_id, profile):
+        if set(request.data) != {"teams"} and not self.can_edit(slug, member.member_id, profile):
             return forbidden()
-        if ({"manager_id", "teams"} & set(request.data)) and not self.is_admin(slug):
+        if "teams" in request.data and not self.can_manage_teams(slug):
+            return forbidden()
+        if "manager_id" in request.data and not self.is_admin(slug):
             return forbidden()
 
         if "title" in request.data:
@@ -305,14 +320,14 @@ class TeamPersonEndpoint(TeamPeopleBaseEndpoint):
                 profile.manager_id = ids.pop()
             else:
                 profile.manager_id = None
+        teams = None
         if "teams" in request.data:
             raw = request.data["teams"]
             if not isinstance(raw, list) or not all(isinstance(t, str) for t in raw):
                 return bad_request("Equipes inválidas.")
             teams = list({t.strip().casefold(): t.strip() for t in raw if t.strip()}.values())
-            if len(teams) > MAX_TEAMS or any(len(t) > 40 for t in teams):
-                return bad_request(f"São até {MAX_TEAMS} equipes, com nomes de até 40 letras.")
-            profile.teams = teams
+            if len(teams) > MAX_TEAMS or any(len(t) > 80 for t in teams):
+                return bad_request(f"São até {MAX_TEAMS} equipes, com nomes de até 80 letras.")
 
         priority_ids = None
         if "priority_ids" in request.data:
@@ -328,6 +343,8 @@ class TeamPersonEndpoint(TeamPeopleBaseEndpoint):
 
         with transaction.atomic():
             profile.save()
+            if teams is not None:
+                acesso.definir_equipes_da_pessoa(member.workspace, member.member_id, teams, request.user)
             if priority_ids is not None:
                 # Só troca o que quem edita consegue ver; o resto continua na lista da pessoa
                 TeamPriority.objects.filter(
