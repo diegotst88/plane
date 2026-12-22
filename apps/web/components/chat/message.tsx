@@ -12,10 +12,11 @@ import { cn } from "@plane/utils";
 import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
 import type { TChatIssue, TChatMessage } from "@/services/chat.service";
 // local
+import { Attachments } from "./attachments";
 import { Composer } from "./composer";
 import { EMOJIS, ReactionChips, RichText } from "./rich-text";
 import { TaskCard } from "./task-card";
-import { timeOf, useChatNames, usePlainText } from "./util";
+import { timeOf, useChatNames, useSummary } from "./util";
 
 type Props = {
   workspaceSlug: string;
@@ -35,7 +36,7 @@ export const Message = observer(function Message(props: Props) {
   const { workspaceSlug, conversationId, participantIds, message, compact } = props;
   const { onOpenIssue, onReply, onEdit, onDelete, onReact } = props;
   const { me, personName } = useChatNames();
-  const plainText = usePlainText();
+  const summary = useSummary();
   const [mode, setMode] = useState<"view" | "edit" | "delete" | "react">("view");
   const mine = message.sender_id === me?.id;
 
@@ -71,7 +72,9 @@ export const Message = observer(function Message(props: Props) {
             className="my-0.5 block max-w-full truncate border-l-2 border-strong pl-2 text-left text-12 text-tertiary hover:text-secondary"
           >
             <b>{personName(message.reply_to.sender_id)}</b>:{" "}
-            {message.reply_to.text === null ? "mensagem apagada" : plainText(message.reply_to.text)}
+            {message.reply_to.text === null
+              ? "mensagem apagada"
+              : summary(message.reply_to.text, message.reply_to.attachment)}
           </button>
         )}
 
@@ -82,6 +85,7 @@ export const Message = observer(function Message(props: Props) {
             participantIds={participantIds}
             placeholder="Editar mensagem"
             editing={message}
+            allowEmpty={message.attachments.length > 0}
             onCancelEdit={() => setMode("view")}
             onSubmit={async (text) => {
               await onEdit(text);
@@ -89,11 +93,15 @@ export const Message = observer(function Message(props: Props) {
             }}
           />
         ) : (
-          <div className="text-14 leading-5 break-words whitespace-pre-wrap text-primary">
-            <RichText text={message.text} issues={message.issues} onOpenIssue={onOpenIssue} />
-            {message.edited_at && <span className="ml-1 text-11 text-tertiary">(editada)</span>}
-          </div>
+          (message.text || message.edited_at) && (
+            <div className="text-14 leading-5 break-words whitespace-pre-wrap text-primary">
+              <RichText text={message.text} issues={message.issues} onOpenIssue={onOpenIssue} />
+              {message.edited_at && <span className="ml-1 text-11 text-tertiary">(editada)</span>}
+            </div>
+          )
         )}
+
+        <Attachments attachments={message.attachments} />
 
         {message.issues.map((issue) => (
           <TaskCard key={issue.id} issue={issue} onOpen={() => onOpenIssue(issue)} />

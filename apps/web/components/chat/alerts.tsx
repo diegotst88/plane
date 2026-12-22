@@ -11,12 +11,12 @@ import { observer } from "mobx-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { setToast } from "@plane/blocks/toast";
 // local
-import { useChatConversations, useChatNames, usePlainText } from "./util";
+import { useChatConversations, useChatNames, useSummary } from "./util";
 
 export const ChatAlerts = observer(function ChatAlerts({ workspaceSlug }: { workspaceSlug: string }) {
   const { data } = useChatConversations(workspaceSlug);
   const { me, personName } = useChatNames();
-  const plainText = usePlainText();
+  const summary = useSummary();
   const pathname = usePathname();
   const openId = useSearchParams().get("c");
   const router = useRouter();
@@ -44,7 +44,7 @@ export const ChatAlerts = observer(function ChatAlerts({ workspaceSlug }: { work
       const title = `${personName(message.sender_id)}${mentioned ? " marcou você" : ""}${
         c.type === "channel" ? ` em #${c.name}` : ""
       }`;
-      const body = plainText(message.text).slice(0, 140);
+      const body = summary(message.text, message.attachment).slice(0, 140);
       if (typeof Notification !== "undefined" && Notification.permission === "granted" && document.hidden) {
         const notification = new Notification(title, { body, tag: message.id });
         notification.addEventListener("click", () => {

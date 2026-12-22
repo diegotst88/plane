@@ -17,7 +17,7 @@ import { useUserPermissions } from "@/hooks/store/user";
 import type { TChatConversation, TChatMessage } from "@/services/chat.service";
 import { chatService } from "@/services/chat.service";
 // local
-import { Composer } from "./composer";
+import { ChatComposer } from "./chat-composer";
 import { Message } from "./message";
 import { dayLabel, errorMessage, useChatNames } from "./util";
 
@@ -131,8 +131,12 @@ export const Conversation = observer(function Conversation(props: Props) {
       setToast({ type: "error", title: "Não deu certo", message: errorMessage(e) });
     }
   };
-  const send = async (text: string) => {
-    const message = await chatService.sendMessage(workspaceSlug, id, text, replyTo?.id);
+  const send = async (text: string, fileIds: string[]) => {
+    const message = await chatService.sendMessage(workspaceSlug, id, {
+      text,
+      reply_to: replyTo?.id,
+      file_ids: fileIds,
+    });
     atBottom.current = true;
     setReplyTo(null);
     await mutate(
@@ -267,14 +271,14 @@ export const Conversation = observer(function Conversation(props: Props) {
       </div>
 
       <div className="flex-shrink-0 px-4 pb-4">
-        <Composer
+        <ChatComposer
           workspaceSlug={workspaceSlug}
           conversationId={id}
           participantIds={participantIds}
           placeholder={`Mensagem para ${title}`}
           replyTo={replyTo}
           onCancelReply={() => setReplyTo(null)}
-          onSubmit={send}
+          onSend={send}
         />
       </div>
     </section>
