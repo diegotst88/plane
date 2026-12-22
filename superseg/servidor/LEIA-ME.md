@@ -14,6 +14,12 @@ O instalador atualiza o sistema, liga o firewall (só SSH, 80 e 443 ficam aberta
 o Docker. Por isso não rode no mesmo servidor do 360. Para usar um servidor que já tem proxy, siga
 "Atrás de outro proxy".
 
+## O que já foi testado
+
+Em 22/12/2026, em ambiente de teste: montagem de todas as imagens, subida completa com o `.env` do instalador,
+envio de anexo por HTTPS, backup e restauração. **Não** foi testado numa VPS real: instalação do Docker, firewall
+e emissão do certificado.
+
 ## Instalar
 
 ```bash
@@ -32,6 +38,7 @@ docker compose -f docker-compose.yml -f superseg/servidor/docker-compose.superse
 curl -I https://plane.SEU-DOMINIO.com
 ```
 
+Na primeira subida o banco leva alguns minutos para ser criado; até lá o site abre, mas a API responde 502.
 O `plane-migrator` deve terminar com código 0. Os demais ficam em execução.
 
 ## Dados: começar vazio ou trazer os que já existem
