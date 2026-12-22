@@ -10,7 +10,7 @@ import useSWR from "swr";
 import { useMember } from "@/hooks/store/use-member";
 import { useUser } from "@/hooks/store/user";
 // services
-import type { TChatConversation } from "@/services/chat.service";
+import type { TAttachmentKind, TChatConversation } from "@/services/chat.service";
 import { chatService } from "@/services/chat.service";
 
 const CONVERSATIONS_INTERVAL = 6000;
@@ -92,7 +92,20 @@ export const usePlainText = () => {
       .join("");
 };
 
+const ATTACHMENT_LABEL: Record<TAttachmentKind, string> = { image: "📷 Foto", audio: "🎤 Áudio", file: "📎 Arquivo" };
+
+/** Uma linha que resume a mensagem: o texto ou, se não houver, o tipo do anexo. */
+export const useSummary = () => {
+  const plainText = usePlainText();
+  return (text: string, attachment?: TAttachmentKind | null) =>
+    plainText(text) || (attachment ? ATTACHMENT_LABEL[attachment] : "");
+};
+
 // ---------- datas ----------
+/** Segundos como 1:05 */
+export const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+
 export const timeOf = (iso: string) =>
   new Date(iso).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 

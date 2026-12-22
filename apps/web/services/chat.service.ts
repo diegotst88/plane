@@ -5,9 +5,11 @@
  */
 
 import { API_BASE_URL } from "@plane/constants";
-import type { TIssuePriorities, TStateGroups } from "@plane/types";
+import { generateFileUploadPayload, getFileMetaDataForUpload } from "@plane/services";
+import type { TFileSignedURLResponse, TIssuePriorities, TStateGroups } from "@plane/types";
 // services
 import { APIService } from "@/services/api.service";
+import { FileUploadService } from "@/services/file-upload.service";
 
 export type TChatIssue = {
   id: string;
@@ -24,13 +26,27 @@ export type TChatIssue = {
 
 export type TReaction = { emoji: string; user_ids: string[] };
 
+export type TAttachmentKind = "image" | "audio" | "file";
+
+export type TChatAttachment = {
+  id: string;
+  name: string;
+  type: string;
+  kind: TAttachmentKind;
+  size: number;
+  /** Em segundos, só nos áudios gravados no chat. */
+  duration: number | null;
+  url: string;
+};
+
 export type TChatMessage = {
   id: string;
   sender_id: string;
   text: string;
   created_at: string;
   edited_at: string | null;
-  reply_to: { id: string; sender_id: string; text: string | null } | null;
+  reply_to: { id: string; sender_id: string; text: string | null; attachment: TAttachmentKind | null } | null;
+  attachments: TChatAttachment[];
   issues: TChatIssue[];
   reactions: TReaction[];
 };
@@ -45,7 +61,13 @@ export type TChatConversation = {
   member_ids: string[];
   unread_count: number;
   mention_count: number;
-  last_message: { id: string; sender_id: string; text: string; created_at: string } | null;
+  last_message: {
+    id: string;
+    sender_id: string;
+    text: string;
+    attachment: TAttachmentKind | null;
+    created_at: string;
+  } | null;
   last_activity_at: string;
 };
 
@@ -87,8 +109,31 @@ class ChatService extends APIService {
       this.get(this.url(slug, `conversations/${id}/messages/`), { params: before ? { before } : {} })
     );
 
-  sendMessage = (slug: string, id: string, text: string, reply_to?: string) =>
-    this.send<TChatMessage>(this.post(this.url(slug, `conversations/${id}/messages/`), { text, reply_to }));
+  sendMessage = (slug: string, id: string, data: { text: string; reply_to?: string; file_ids: string[] }) =>
+    this.send<TChatMessage>(this.post(this.url(slug, `conversations/${id}/messages/`), data));
+
+  /** Sobe um arquivo para a conversa e devolve o id que vai na mensagem. */
+  uploadFile = async (
+    slug: string,
+    id: string,
+    file: File,
+    duration: number | undefined,
+    onProgress: (bytes: number) => void
+  ) => {
+    const meta = await getFileMetaDataForUpload(file);
+    // webm e mp4 servem para vídeo e áudio: quem gravou só a voz já sabe qual é
+    const type = file.type.startsWith("audio/") ? file.type : meta.type;
+    const prepared = await this.send<{ id: string; upload_data: TFileSignedURLResponse["upload_data"] }>(
+      this.post(this.url(slug, `conversations/${id}/files/`), { ...meta, type, duration })
+    );
+    // um por arquivo, porque cada serviço só acompanha um envio
+    await new FileUploadService().uploadFile(
+      prepared.upload_data.url,
+      generateFileUploadPayload({ ...prepared, asset_id: prepared.id, asset_url: "" }, file),
+      (event) => onProgress(event.loaded)
+    );
+    return prepared.id;
+  };
 
   editMessage = (slug: string, id: string, messageId: string, text: string) =>
     this.send<TChatMessage>(this.patch(this.url(slug, `conversations/${id}/messages/${messageId}/`), { text }));

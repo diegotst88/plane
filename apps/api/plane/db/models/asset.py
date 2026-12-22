@@ -47,6 +47,7 @@ class FileAsset(BaseModel):
         DRAFT_ISSUE_ATTACHMENT = "DRAFT_ISSUE_ATTACHMENT"
         DRAFT_ISSUE_DESCRIPTION = "DRAFT_ISSUE_DESCRIPTION"
         TEAM_POST = "TEAM_POST"
+        CHAT_ATTACHMENT = "CHAT_ATTACHMENT"
 
     attributes = models.JSONField(default=dict)
     asset = models.FileField(upload_to=get_upload_path, max_length=800)
@@ -127,6 +128,10 @@ class FileAsset(BaseModel):
         Assets bound to nothing project-owned (workspace logos, user avatars and covers,
         workspace-level pages) are workspace-level, so this returns True for them.
         """
+        # Chat files belong to a conversation: only the chat endpoints, which check who takes part, serve them.
+        if self.entity_type == self.EntityTypeContext.CHAT_ATTACHMENT:
+            return False
+
         if self.draft_issue_id or self.entity_type in (
             self.EntityTypeContext.DRAFT_ISSUE_ATTACHMENT,
             self.EntityTypeContext.DRAFT_ISSUE_DESCRIPTION,
