@@ -204,13 +204,16 @@ export const Composer = observer(function Composer(props: Props) {
     const encoded = encodeText(text, labels);
     if ((!encoded && !allowEmpty) || sending) return;
     setSending(true);
+    // esvazia já no envio: um anexo grande demora, e a pessoa pode começar a próxima mensagem enquanto isso
+    if (!editing) {
+      setText("");
+      setLabels({});
+    }
     try {
       await onSubmit(encoded);
-      if (!editing) {
-        setText("");
-        setLabels({});
-      }
     } catch (error) {
+      setText((current) => current || text);
+      setLabels((current) => ({ ...labels, ...current }));
       setToast({ type: "error", title: "Não foi enviado", message: errorMessage(error) });
     } finally {
       setSending(false);

@@ -41,3 +41,14 @@ class TestStorageEndpointHost:
         request = RequestFactory().get("/", HTTP_HOST="plane.example.com")
         storage = S3Storage(request=request)
         assert storage.s3_client.meta.endpoint_url == "http://plane.example.com"
+
+    def test_internal_endpoint_is_only_for_server_calls(self, minio_env, monkeypatch):
+        """Local Docker: the browser uses localhost and the API container uses the storage's own address."""
+        monkeypatch.setenv("USE_MINIO", "0")
+        monkeypatch.setenv("AWS_S3_ENDPOINT_URL", "http://localhost:9000")
+        monkeypatch.setenv("AWS_S3_INTERNAL_ENDPOINT_URL", "http://plane-minio:9000")
+        storage = S3Storage(request=RequestFactory().get("/"))
+        assert storage.s3_client.meta.endpoint_url == "http://plane-minio:9000"
+        assert storage.generate_presigned_url("some/key").startswith("http://localhost:9000/uploads/some/key")
+        upload = storage.generate_presigned_post("some/key", "image/png", 10)
+        assert upload["url"].startswith("http://localhost:9000/")
