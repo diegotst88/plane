@@ -65,8 +65,14 @@ class S3Storage(S3Boto3Storage):
         # Calls the server makes itself (head, copy, upload, delete) use the configured endpoint, never a
         # host taken from the request, so a forged Host header cannot redirect them or the signed credentials.
         # ponytail: with no configured endpoint, server calls still fall back to the request host.
-        self.s3_client = make_client(self.aws_s3_endpoint_url or request_endpoint)
-        self.presign_client = make_client(request_endpoint) if request_endpoint else self.s3_client
+        # In local Docker the browser reaches the storage on localhost, which inside the API container is the
+        # container itself, so AWS_S3_INTERNAL_ENDPOINT_URL gives the server its own address.
+        internal_endpoint = os.environ.get("AWS_S3_INTERNAL_ENDPOINT_URL")
+        self.s3_client = make_client(internal_endpoint or self.aws_s3_endpoint_url or request_endpoint)
+        if request_endpoint or internal_endpoint:
+            self.presign_client = make_client(request_endpoint or self.aws_s3_endpoint_url)
+        else:
+            self.presign_client = self.s3_client
 
     def generate_presigned_post(self, object_name, file_type, file_size, expiration=None):
         """Generate a presigned URL to upload an S3 object"""

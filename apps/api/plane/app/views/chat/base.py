@@ -8,9 +8,11 @@ import re
 import uuid
 
 # Django imports
+from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.db.models import Count, F, OuterRef, Q, Subquery
 from django.db.models.functions import Coalesce
+from django.http import HttpResponseRedirect
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
@@ -26,18 +28,25 @@ from plane.db.models import (
     ChatMember,
     ChatMessage,
     ChatReaction,
+    FileAsset,
     Issue,
     IssueAssignee,
     Workspace,
     WorkspaceMember,
 )
+from plane.settings.storage import S3Storage
 from plane.utils.issue_search import search_issues
+from plane.utils.path_validator import sanitize_filename
 
 ALL_ROLES = [ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST]
 DEFAULT_CHANNEL_KEY = "geral"
 DEFAULT_CHANNEL_NAME = "Equipe"
 PAGE_SIZE = 50
 MAX_TEXT = 5000
+MAX_FILES = 10
+MAX_AUDIO_SECONDS = 24 * 60 * 60
+# O gravador do navegador produz webm (Chrome, Edge, Firefox) ou mp4 (Safari)
+FILE_TYPES = frozenset([*settings.ATTACHMENT_MIME_TYPES, "audio/webm", "audio/mp4"])
 UUID_RE = r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 MENTION_RE = re.compile(rf"<@({UUID_RE})>")
 ISSUE_RE = re.compile(rf"<#({UUID_RE})>")
@@ -55,6 +64,12 @@ def not_found():
 
 def forbidden():
     return Response({"error": "Você não tem permissão para isso."}, status=status.HTTP_403_FORBIDDEN)
+
+
+def file_kind(file_type):
+    if file_type in settings.INLINE_SAFE_MIME_TYPES:
+        return "image"
+    return "audio" if file_type.startswith("audio/") else "file"
 
 
 def serialize_issues(issues):
@@ -155,8 +170,41 @@ class ChatBaseEndpoint(BaseAPIView):
     def issues_in(self, text, issues):
         return [issues[i] for i in dict.fromkeys(ISSUE_RE.findall(text)) if i in issues]
 
+    def attachments_of(self, messages):
+        """Anexos por id de mensagem, na ordem em que foram enviados."""
+        senders = {str(m.id): m for m in messages}
+        found = {}
+        for asset in FileAsset.objects.filter(
+            entity_type=FileAsset.EntityTypeContext.CHAT_ATTACHMENT,
+            entity_identifier__in=list(senders),
+            is_uploaded=True,
+        ):
+            message = senders[asset.entity_identifier]
+            if asset.created_by_id == message.sender_id and asset.attributes.get("conversation_id") == str(
+                message.conversation_id
+            ):
+                found.setdefault(message.id, []).append(asset)
+        return {
+            message_id: [
+                {
+                    "id": str(a.id),
+                    "name": a.attributes["name"],
+                    "type": a.attributes["type"],
+                    "kind": file_kind(a.attributes["type"]),
+                    "size": int(a.size),
+                    "duration": a.attributes.get("duration"),
+                    "url": f"/api/workspaces/{self.kwargs['slug']}/chat/conversations/"
+                    f"{a.attributes['conversation_id']}/files/{a.id}/",
+                }
+                for a in sorted(assets, key=lambda a: a.attributes.get("order", 0))
+            ]
+            for message_id, assets in found.items()
+        }
+
     def serialize_messages(self, messages):
         issues = self.visible_issues([m.text for m in messages])
+        quoted = [m.reply_to for m in messages if m.reply_to_id and m.reply_to.deleted_at is None]
+        attachments = self.attachments_of([*messages, *quoted])
 
         reactions = {}
         for r in ChatReaction.objects.filter(message__in=messages):
@@ -174,19 +222,21 @@ class ChatBaseEndpoint(BaseAPIView):
                         "id": str(m.reply_to_id),
                         "sender_id": str(m.reply_to.sender_id),
                         "text": m.reply_to.text[:300] if m.reply_to.deleted_at is None else None,
+                        "attachment": next((a["kind"] for a in attachments.get(m.reply_to_id, [])), None),
                     }
                     if m.reply_to_id
                     else None
                 ),
+                "attachments": attachments.get(m.id, []),
                 "issues": self.issues_in(m.text, issues),
                 "reactions": [{"emoji": e, "user_ids": u} for e, u in reactions.get(m.id, {}).items()],
             }
             for m in messages
         ]
 
-    def clean_text(self, raw):
+    def clean_text(self, raw, allow_empty=False):
         text = raw.strip() if isinstance(raw, str) else ""
-        return text if 0 < len(text) <= MAX_TEXT else None
+        return text if (text or allow_empty) and len(text) <= MAX_TEXT else None
 
     def mentions_in(self, text, conversation):
         participants = self.participants(conversation)
@@ -253,6 +303,7 @@ class ChatConversationsEndpoint(ChatBaseEndpoint):
             rows = rows.filter(conversation_id=only)
         rows = list(rows.select_related("conversation"))
         last_messages = ChatMessage.objects.in_bulk([r.last_message_id for r in rows if r.last_message_id])
+        attachments = self.attachments_of(last_messages.values())
         members = {}
         for conversation_id, member_id in ChatMember.objects.filter(
             conversation_id__in=[r.conversation_id for r in rows]
@@ -279,6 +330,7 @@ class ChatConversationsEndpoint(ChatBaseEndpoint):
                             "id": str(last.id),
                             "sender_id": str(last.sender_id),
                             "text": last.text[:300],
+                            "attachment": next((a["kind"] for a in attachments.get(last.id, [])), None),
                             "created_at": last.created_at,
                         }
                         if last
@@ -393,6 +445,32 @@ class ChatReadEndpoint(ChatBaseEndpoint):
 
 
 class ChatMessagesEndpoint(ChatBaseEndpoint):
+    def uploaded_files(self, conversation, raw_ids):
+        """Anexos que a própria pessoa subiu nesta conversa e ainda não enviou, ou None se algum não servir."""
+        if not isinstance(raw_ids, list) or len(raw_ids) > MAX_FILES:
+            return None
+        try:
+            ids = list(dict.fromkeys(uuid.UUID(str(i)) for i in raw_ids))
+        except ValueError:
+            return None
+        if not ids:
+            return []
+        assets = FileAsset.objects.filter(
+            entity_type=FileAsset.EntityTypeContext.CHAT_ATTACHMENT,
+            entity_identifier__isnull=True,
+            attributes__conversation_id=str(conversation.id),
+            created_by=self.request.user,
+        ).in_bulk(ids)
+        if len(assets) != len(ids):
+            return None
+        storage = S3Storage()
+        for asset in assets.values():
+            stored = storage.get_object_metadata(asset.asset.name)
+            if stored is None:
+                return None
+            asset.size = stored["ContentLength"]
+        return [assets[i] for i in ids]
+
     @allow_permission(ALL_ROLES, level="WORKSPACE")
     def get(self, request, slug, conversation_id):
         conversation = self.conversation(slug, conversation_id)
@@ -419,7 +497,10 @@ class ChatMessagesEndpoint(ChatBaseEndpoint):
         conversation = self.conversation(slug, conversation_id)
         if conversation is None:
             return not_found()
-        text = self.clean_text(request.data.get("text"))
+        files = self.uploaded_files(conversation, request.data.get("file_ids", []))
+        if files is None:
+            return bad_request("Algum dos anexos não chegou inteiro. Tente enviar de novo.")
+        text = self.clean_text(request.data.get("text"), allow_empty=bool(files))
         if text is None:
             return bad_request(f"A mensagem precisa ter de 1 a {MAX_TEXT} letras.")
         reply_to = None
@@ -427,13 +508,19 @@ class ChatMessagesEndpoint(ChatBaseEndpoint):
             reply_to = ChatMessage.objects.filter(conversation=conversation, pk=request.data["reply_to"]).first()
             if reply_to is None:
                 return not_found()
-        message = ChatMessage.objects.create(
-            conversation=conversation,
-            sender=request.user,
-            text=text,
-            mentions=self.mentions_in(text, conversation),
-            reply_to=reply_to,
-        )
+        with transaction.atomic():
+            message = ChatMessage.objects.create(
+                conversation=conversation,
+                sender=request.user,
+                text=text,
+                mentions=self.mentions_in(text, conversation),
+                reply_to=reply_to,
+            )
+            for order, file in enumerate(files):
+                file.entity_identifier = str(message.id)
+                file.is_uploaded = True
+                file.attributes["order"] = order
+                file.save()
         return Response(self.serialize_messages([message])[0], status=status.HTTP_201_CREATED)
 
 
@@ -453,7 +540,7 @@ class ChatMessageDetailEndpoint(ChatBaseEndpoint):
         message = self.own_message(slug, conversation_id, message_id)
         if message is None:
             return not_found()
-        text = self.clean_text(request.data.get("text"))
+        text = self.clean_text(request.data.get("text"), allow_empty=bool(self.attachments_of([message])))
         if text is None:
             return bad_request(f"A mensagem precisa ter de 1 a {MAX_TEXT} letras.")
         message.text = text
@@ -467,6 +554,9 @@ class ChatMessageDetailEndpoint(ChatBaseEndpoint):
         message = self.own_message(slug, conversation_id, message_id)
         if message is None:
             return not_found()
+        FileAsset.objects.filter(
+            entity_type=FileAsset.EntityTypeContext.CHAT_ATTACHMENT, entity_identifier=str(message.id)
+        ).update(is_deleted=True, deleted_at=timezone.now())
         message.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -494,6 +584,78 @@ class ChatReactionEndpoint(ChatBaseEndpoint):
                 [ChatReaction(message=message, actor=request.user, emoji=emoji)], ignore_conflicts=True
             )
         return Response(self.serialize_messages([message])[0], status=status.HTTP_200_OK)
+
+
+class ChatFilesEndpoint(ChatBaseEndpoint):
+    @allow_permission(ALL_ROLES, level="WORKSPACE")
+    def post(self, request, slug, conversation_id):
+        """Prepara o envio de um arquivo. Ele só aparece na conversa quando a mensagem é enviada."""
+        conversation = self.conversation(slug, conversation_id)
+        if conversation is None:
+            return not_found()
+        name = sanitize_filename(request.data.get("name"))
+        size = request.data.get("size")
+        file_type = str(request.data.get("type") or "application/octet-stream").split(";")[0].strip().lower()
+        duration = request.data.get("duration")
+        if not name or not isinstance(size, int) or size <= 0:
+            return bad_request("O arquivo está vazio ou sem nome.")
+        if size > settings.FILE_SIZE_LIMIT:
+            return bad_request(f"O arquivo passa do limite de {settings.FILE_SIZE_LIMIT // (1024 * 1024)} MB.")
+        if file_type not in FILE_TYPES:
+            return bad_request("Esse tipo de arquivo não é aceito no chat.")
+        if not isinstance(duration, (int, float)) or not 0 < duration <= MAX_AUDIO_SECONDS:
+            duration = None
+
+        # O nome fica no fim da chave e o banco aceita até 800 letras
+        key = f"{conversation.workspace_id}/{uuid.uuid4().hex}-{name[-150:]}"
+        asset = FileAsset.objects.create(
+            attributes={
+                "name": name[-255:],
+                "type": file_type,
+                "size": size,
+                "duration": duration,
+                "conversation_id": str(conversation.id),
+            },
+            asset=key,
+            size=size,
+            workspace_id=conversation.workspace_id,
+            created_by=request.user,
+            entity_type=FileAsset.EntityTypeContext.CHAT_ATTACHMENT,
+        )
+        upload = S3Storage(request=request).generate_presigned_post(
+            object_name=key, file_type=file_type, file_size=size
+        )
+        return Response({"id": str(asset.id), "upload_data": upload}, status=status.HTTP_201_CREATED)
+
+
+class ChatFileEndpoint(ChatBaseEndpoint):
+    @allow_permission(ALL_ROLES, level="WORKSPACE")
+    def get(self, request, slug, conversation_id, file_id):
+        """Abre o arquivo para quem participa da conversa, por um endereço que vence."""
+        conversation = self.conversation(slug, conversation_id)
+        asset = (
+            FileAsset.objects.filter(
+                pk=file_id,
+                entity_type=FileAsset.EntityTypeContext.CHAT_ATTACHMENT,
+                attributes__conversation_id=str(conversation.id),
+                is_uploaded=True,
+            ).first()
+            if conversation
+            else None
+        )
+        if (
+            asset is None
+            or not ChatMessage.objects.filter(conversation=conversation, pk=asset.entity_identifier).exists()
+        ):
+            return not_found()
+        download = request.query_params.get("download") == "1"
+        url = S3Storage(request=request).generate_presigned_url(
+            object_name=asset.asset.name,
+            disposition="attachment" if download else "inline",
+            filename=asset.attributes["name"],
+            content_type=asset.attributes["type"],
+        )
+        return HttpResponseRedirect(url)
 
 
 class ChatIssueSearchEndpoint(ChatBaseEndpoint):

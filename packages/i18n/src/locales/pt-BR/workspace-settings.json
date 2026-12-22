@@ -41,7 +41,7 @@
         }
       },
       "members": {
-        "title": "Membros",
+        "title": "Pessoas",
         "add_member": "Adicionar membro",
         "pending_invites": "Convites pendentes",
         "invitations_sent_successfully": "Convites enviados com sucesso",
@@ -100,6 +100,21 @@
             }
           }
         }
+      },
+      "equipes": {
+        "title": "Equipes"
+      },
+      "permissoes": {
+        "title": "Funções e permissões"
+      },
+      "acesso": {
+        "title": "Acesso a departamentos"
+      },
+      "seguranca": {
+        "title": "Segurança"
+      },
+      "conexoes": {
+        "title": "Conexões"
       },
       "webhooks": {
         "heading": "Webhooks",

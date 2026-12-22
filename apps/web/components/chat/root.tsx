@@ -21,7 +21,7 @@ import { Conversation } from "./conversation";
 import type { TPeopleDialogMode } from "./people-dialog";
 import { PeopleDialog } from "./people-dialog";
 import { CountBadge } from "./unread-badge";
-import { shortWhen, useChatConversations, useChatNames, usePlainText } from "./util";
+import { shortWhen, useChatConversations, useChatNames, useSummary } from "./util";
 
 export const ChatRoot = observer(function ChatRoot() {
   const workspaceSlug = useParams().workspaceSlug?.toString() ?? "";
@@ -29,7 +29,7 @@ export const ChatRoot = observer(function ChatRoot() {
   const selectedId = useSearchParams().get("c");
   const { data: conversations, error, mutate } = useChatConversations(workspaceSlug);
   const { me, personName, conversationName } = useChatNames();
-  const plainText = usePlainText();
+  const summary = useSummary();
   const { allowPermissions } = useUserPermissions();
   const [dialog, setDialog] = useState<TPeopleDialogMode | null>(null);
   const [permission, setPermission] = useState(
@@ -97,9 +97,9 @@ export const ChatRoot = observer(function ChatRoot() {
 
   const previewOf = (c: TChatConversation) => {
     if (!c.last_message) return "Nenhuma mensagem ainda";
-    const { sender_id, text } = c.last_message;
+    const { sender_id, text, attachment } = c.last_message;
     const who = sender_id === me?.id ? "Você: " : c.member_ids.length > 2 ? `${personName(sender_id)}: ` : "";
-    return who + plainText(text);
+    return who + summary(text, attachment);
   };
 
   return (

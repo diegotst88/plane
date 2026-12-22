@@ -48,6 +48,13 @@ class TimezoneMixin:
         else:
             timezone.deactivate()
 
+    def check_permissions(self, request):
+        # Super Seg: matriz de permissões, segurança e nível de acesso (plane.acesso)
+        from plane.acesso.politica import aplicar
+
+        if not aplicar(self, request):
+            super().check_permissions(request)
+
 
 class BaseAPIView(TimezoneMixin, GenericAPIView, ReadReplicaControlMixin, BasePaginator):
     authentication_classes = [APIKeyAuthentication]

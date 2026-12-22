@@ -15,6 +15,9 @@ import pytest
 from rest_framework import status
 from rest_framework.test import APIClient
 
+from plane.acesso import catalogo as C
+from plane.acesso.models import PermissaoFuncao
+from plane.acesso.servicos import garantir_funcoes
 from plane.db.models import State
 from plane.tests.factories import ProjectFactory, ProjectMemberFactory, UserFactory, WorkspaceMemberFactory
 
@@ -56,6 +59,8 @@ def state(project):
 class TestStateWriteAdminScope:
     @pytest.mark.parametrize("role", [GUEST, MEMBER])
     def test_non_admin_cannot_patch_state(self, workspace, project, state, role):
+        # Super Seg: a matriz deixa o Membro editar etapas; aqui a permissão está desligada
+        PermissaoFuncao.objects.create(funcao=garantir_funcoes(workspace)[C.MEMBRO], chave="editar_status", valor="nao")
         client = _client_for(workspace, project, workspace_role=role, project_role=role)
         response = client.patch(
             _state_url(workspace.slug, project.id, state.id), {"name": "Renamed", "default": True}, format="json"

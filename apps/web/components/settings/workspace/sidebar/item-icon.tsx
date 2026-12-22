@@ -8,8 +8,13 @@ import type { IconGlyph } from "@makeplane/propel/components/icon";
 import {
   BillingsOutline,
   BuildingOutline,
+  ConnectionsOutline,
   ExportOutline,
+  KeyOutline,
+  LockOutline,
   MembersOutline,
+  ShieldOutline,
+  TeamspacesOutline,
   WebhooksOutline,
 } from "@makeplane/propel/icons";
 // plane imports
@@ -19,6 +24,11 @@ import type { TWorkspaceSettingsTabs } from "@plane/types";
 export const WORKSPACE_SETTINGS_ICONS: Record<TWorkspaceSettingsTabs, IconGlyph | React.FC<ISvgIcons>> = {
   general: BuildingOutline,
   members: MembersOutline,
+  equipes: TeamspacesOutline,
+  permissoes: KeyOutline,
+  acesso: LockOutline,
+  seguranca: ShieldOutline,
+  conexoes: ConnectionsOutline,
   export: ExportOutline,
   "billing-and-plans": BillingsOutline,
   webhooks: WebhooksOutline,

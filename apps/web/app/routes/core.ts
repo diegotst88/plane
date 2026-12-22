@@ -287,6 +287,26 @@ export const coreRoutes: RouteConfigEntry[] = [
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/members/page.tsx"
           ),
           route(
+            ":workspaceSlug/settings/equipes",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/equipes/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/permissoes",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/permissoes/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/acesso",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/acesso/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/seguranca",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/seguranca/page.tsx"
+          ),
+          route(
+            ":workspaceSlug/settings/conexoes",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/conexoes/page.tsx"
+          ),
+          route(
             ":workspaceSlug/settings/billing",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/billing/page.tsx"
           ),

@@ -57,6 +57,11 @@ class DeployBoardAnchorMixin:
             .exists()
         ):
             raise NotFound()
+        # Super Seg: itens públicos só para quem entrou e faz parte do espaço de trabalho
+        if anchor:
+            from plane.acesso.politica import checar_publico
+
+            checar_publico(request, DeployBoard.objects.filter(anchor=anchor).first())
 
 
 class BaseViewSet(DeployBoardAnchorMixin, TimezoneMixin, ModelViewSet, BasePaginator):

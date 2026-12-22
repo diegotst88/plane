@@ -7,6 +7,8 @@ from django.urls import path
 from plane.app.views.chat.base import (
     ChatConversationDetailEndpoint,
     ChatConversationsEndpoint,
+    ChatFileEndpoint,
+    ChatFilesEndpoint,
     ChatIssueSearchEndpoint,
     ChatMessageDetailEndpoint,
     ChatMessagesEndpoint,
@@ -22,6 +24,8 @@ urlpatterns = [
     path(f"{BASE}/conversations/", ChatConversationsEndpoint.as_view(), name="chat-conversations"),
     path(f"{CONVERSATION}/", ChatConversationDetailEndpoint.as_view(), name="chat-conversation"),
     path(f"{CONVERSATION}/read/", ChatReadEndpoint.as_view(), name="chat-read"),
+    path(f"{CONVERSATION}/files/", ChatFilesEndpoint.as_view(), name="chat-files"),
+    path(f"{CONVERSATION}/files/<uuid:file_id>/", ChatFileEndpoint.as_view(), name="chat-file"),
     path(f"{CONVERSATION}/messages/", ChatMessagesEndpoint.as_view(), name="chat-messages"),
     path(
         f"{CONVERSATION}/messages/<uuid:message_id>/",

@@ -18,7 +18,7 @@ import type { TChatMessage } from "@/services/chat.service";
 import { chatService } from "@/services/chat.service";
 // local
 import type { TLabels } from "./util";
-import { encodeText, errorMessage, splitText, useChatNames, usePlainText } from "./util";
+import { encodeText, errorMessage, splitText, useChatNames, useSummary } from "./util";
 
 type Props = {
   workspaceSlug: string;
@@ -38,6 +38,8 @@ type Props = {
   submitLabel?: string;
   /** Botões a mais, ao lado de Pessoa e Tarefa. */
   tools?: React.ReactNode;
+  /** Botões colados ao de enviar. */
+  sendTools?: React.ReactNode;
   /** Conteúdo entre o texto e os botões, como fotos e enquete. */
   children?: React.ReactNode;
   /** Permite enviar sem texto, por exemplo quando há fotos. */
@@ -72,11 +74,12 @@ export const Composer = observer(function Composer(props: Props) {
     focusOnOpen = true,
     submitLabel,
     tools,
+    sendTools,
     children,
     allowEmpty,
   } = props;
   const { me, personName } = useChatNames();
-  const plainText = usePlainText();
+  const summary = useSummary();
   const box = useRef<HTMLTextAreaElement>(null);
 
   // Ao editar, os tokens gravados voltam a ser @Nome e @@OS-12
@@ -201,13 +204,16 @@ export const Composer = observer(function Composer(props: Props) {
     const encoded = encodeText(text, labels);
     if ((!encoded && !allowEmpty) || sending) return;
     setSending(true);
+    // esvazia já no envio: um anexo grande demora, e a pessoa pode começar a próxima mensagem enquanto isso
+    if (!editing) {
+      setText("");
+      setLabels({});
+    }
     try {
       await onSubmit(encoded);
-      if (!editing) {
-        setText("");
-        setLabels({});
-      }
     } catch (error) {
+      setText((current) => current || text);
+      setLabels((current) => ({ ...labels, ...current }));
       setToast({ type: "error", title: "Não foi enviado", message: errorMessage(error) });
     } finally {
       setSending(false);
@@ -290,7 +296,8 @@ export const Composer = observer(function Composer(props: Props) {
         {replyTo && (
           <div className="flex items-center gap-2 border-b border-subtle px-3 py-1.5 text-12 text-tertiary">
             <span className="min-w-0 flex-1 truncate">
-              Respondendo a <b className="text-secondary">{personName(replyTo.sender_id)}</b>: {plainText(replyTo.text)}
+              Respondendo a <b className="text-secondary">{personName(replyTo.sender_id)}</b>:{" "}
+              {summary(replyTo.text, replyTo.attachments[0]?.kind)}
             </span>
             <button type="button" aria-label="Cancelar resposta" onClick={onCancelReply}>
               <CloseOutline className="size-3.5" />
@@ -328,6 +335,7 @@ export const Composer = observer(function Composer(props: Props) {
               Cancelar
             </button>
           )}
+          {sendTools}
           <button
             type="button"
             aria-label={editing ? "Salvar" : (submitLabel ?? "Enviar")}
