@@ -51,6 +51,7 @@ import { EIssuesStoreType } from "@plane/types";
 
 import { renderFormattedDate, getFileURL } from "@plane/utils";
 // store
+import { formatStateName } from "@/helpers/state-name.helper";
 import { store } from "@/lib/store-context";
 import { ISSUE_FILTER_DEFAULT_DATA } from "@/store/issue/helpers/base-issues.store";
 import { DEFAULT_DISPLAY_PROPERTIES } from "@/store/issue/issue-details/sub_issues_filter.store";
@@ -245,11 +246,11 @@ const getStateColumns = ({ projectId }: TGetColumns): IGroupByColumn[] | undefin
   if (!_states) return;
   // map project states to group by columns, in the project's own state order (sequence), like a
   // ClickUp board, instead of bucketing them by state group first
-  return [..._states]
-    .sort((a, b) => a.sequence - b.sequence)
+  return _states
+    .toSorted((a, b) => a.sequence - b.sequence)
     .map((state) => ({
       id: state.id,
-      name: state.name,
+      name: formatStateName(state.name),
       color: state.color,
       icon: (
         <div className="size-4 rounded-full">

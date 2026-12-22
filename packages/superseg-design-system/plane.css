@@ -289,8 +289,8 @@
    * Everything inside that uses the column background picks up the tint; cards stay on the surface colour.
    */
   .superseg-group-tint {
-    --bg-layer-1: color-mix(in srgb, var(--group-color) 16%, var(--bg-surface-1));
-    --bg-layer-1-hover: color-mix(in srgb, var(--group-color) 24%, var(--bg-surface-1));
+    --bg-layer-1: color-mix(in srgb, var(--group-color) 4%, var(--bg-surface-1));
+    --bg-layer-1-hover: color-mix(in srgb, var(--group-color) 10%, var(--bg-surface-1));
   }
 
   /* Tab underline follows the navigation colour. */
