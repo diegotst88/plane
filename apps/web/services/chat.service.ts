@@ -22,6 +22,8 @@ export type TChatIssue = {
   assignee_ids: string[];
 };
 
+export type TReaction = { emoji: string; user_ids: string[] };
+
 export type TChatMessage = {
   id: string;
   sender_id: string;
@@ -30,7 +32,7 @@ export type TChatMessage = {
   edited_at: string | null;
   reply_to: { id: string; sender_id: string; text: string | null } | null;
   issues: TChatIssue[];
-  reactions: { emoji: string; user_ids: string[] }[];
+  reactions: TReaction[];
 };
 
 export type TChatConversation = {

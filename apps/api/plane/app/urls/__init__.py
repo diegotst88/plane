@@ -17,6 +17,7 @@ from .page import urlpatterns as page_urls
 from .project import urlpatterns as project_urls
 from .search import urlpatterns as search_urls
 from .state import urlpatterns as state_urls
+from .team_feed import urlpatterns as team_feed_urls
 from .user import urlpatterns as user_urls
 from .views import urlpatterns as view_urls
 from .webhook import urlpatterns as webhook_urls
@@ -28,6 +29,7 @@ urlpatterns = [
     *analytic_urls,
     *asset_urls,
     *chat_urls,
+    *team_feed_urls,
     *cycle_urls,
     *estimate_urls,
     *external_urls,

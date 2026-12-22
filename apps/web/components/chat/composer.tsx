@@ -29,9 +29,19 @@ type Props = {
   replyTo?: TChatMessage | null;
   onCancelReply?: () => void;
   /** Quando presente, a caixa edita esta mensagem em vez de enviar uma nova. */
-  editing?: TChatMessage;
+  editing?: Pick<TChatMessage, "text" | "issues">;
   onCancelEdit?: () => void;
   onSubmit: (text: string) => Promise<void>;
+  /** Texto longo: Enter quebra a linha e só o botão envia. */
+  multiline?: boolean;
+  focusOnOpen?: boolean;
+  submitLabel?: string;
+  /** Botões a mais, ao lado de Pessoa e Tarefa. */
+  tools?: React.ReactNode;
+  /** Conteúdo entre o texto e os botões, como fotos e enquete. */
+  children?: React.ReactNode;
+  /** Permite enviar sem texto, por exemplo quando há fotos. */
+  allowEmpty?: boolean;
 };
 
 type TTrigger = { kind: "person" | "issue"; query: string; start: number };
@@ -54,7 +64,17 @@ const findTrigger = (text: string, caret: number, labels: TLabels): TTrigger | n
 
 export const Composer = observer(function Composer(props: Props) {
   const { workspaceSlug, conversationId, placeholder, participantIds, replyTo, onCancelReply } = props;
-  const { editing, onCancelEdit, onSubmit } = props;
+  const {
+    editing,
+    onCancelEdit,
+    onSubmit,
+    multiline,
+    focusOnOpen = true,
+    submitLabel,
+    tools,
+    children,
+    allowEmpty,
+  } = props;
   const { me, personName } = useChatNames();
   const plainText = usePlainText();
   const box = useRef<HTMLTextAreaElement>(null);
@@ -90,10 +110,11 @@ export const Composer = observer(function Composer(props: Props) {
   }, [text]);
 
   useEffect(() => {
+    if (!focusOnOpen) return;
     const el = box.current;
     el?.focus();
     el?.setSelectionRange(el.value.length, el.value.length);
-  }, [conversationId, replyTo?.id]);
+  }, [focusOnOpen, conversationId, replyTo?.id]);
 
   // ---------- sugestões ----------
   const issueQuery = useDebounce(trigger?.kind === "issue" ? trigger.query.trim() : null, 200);
@@ -178,7 +199,7 @@ export const Composer = observer(function Composer(props: Props) {
 
   const submit = async () => {
     const encoded = encodeText(text, labels);
-    if (!encoded || sending) return;
+    if ((!encoded && !allowEmpty) || sending) return;
     setSending(true);
     try {
       await onSubmit(encoded);
@@ -187,7 +208,7 @@ export const Composer = observer(function Composer(props: Props) {
         setLabels({});
       }
     } catch (error) {
-      setToast({ type: "error", title: "A mensagem não foi enviada", message: errorMessage(error) });
+      setToast({ type: "error", title: "Não foi enviado", message: errorMessage(error) });
     } finally {
       setSending(false);
       requestAnimationFrame(() => box.current?.focus());
@@ -214,7 +235,7 @@ export const Composer = observer(function Composer(props: Props) {
         return;
       }
     }
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !multiline) {
       e.preventDefault();
       void submit();
     }
@@ -278,7 +299,7 @@ export const Composer = observer(function Composer(props: Props) {
         )}
         <textarea
           ref={box}
-          rows={1}
+          rows={multiline ? 3 : 1}
           value={text}
           maxLength={4000}
           placeholder={placeholder}
@@ -292,13 +313,15 @@ export const Composer = observer(function Composer(props: Props) {
           onKeyDown={onKeyDown}
           className="block max-h-[180px] w-full resize-none bg-transparent px-3 py-2.5 text-14 leading-5 text-primary outline-none placeholder:text-placeholder"
         />
-        <div className="flex items-center gap-1 px-1.5 pb-1.5">
+        {children}
+        <div className="flex flex-wrap items-center gap-1 px-1.5 pb-1.5">
           <button type="button" className={tool} title="Marcar pessoa (@)" onClick={() => insertMark("@")}>
             <AtOutline className="size-4" /> Pessoa
           </button>
           <button type="button" className={tool} title="Marcar tarefa (@@)" onClick={() => insertMark("@@")}>
             <WorkItemsOutline className="size-4" /> Tarefa
           </button>
+          {tools}
           <span className="flex-1" />
           {editing && (
             <button type="button" className={tool} onClick={onCancelEdit}>
@@ -307,12 +330,12 @@ export const Composer = observer(function Composer(props: Props) {
           )}
           <button
             type="button"
-            aria-label={editing ? "Salvar" : "Enviar"}
-            disabled={!text.trim() || sending}
+            aria-label={editing ? "Salvar" : (submitLabel ?? "Enviar")}
+            disabled={(!text.trim() && !allowEmpty) || sending}
             onClick={() => void submit()}
             className="flex h-7 items-center gap-1.5 rounded-md bg-accent-primary px-2.5 text-12 font-medium text-on-color disabled:opacity-40"
           >
-            {editing ? "Salvar" : <SendOutline className="size-4" />}
+            {editing ? "Salvar" : (submitLabel ?? <SendOutline className="size-4" />)}
           </button>
         </div>
       </div>

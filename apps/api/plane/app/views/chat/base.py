@@ -138,19 +138,25 @@ class ChatBaseEndpoint(BaseAPIView):
         ).count()
         return ids if found == len(ids) else None
 
+    def visible_issues(self, texts):
+        """Cards das tarefas citadas nos textos, por id. Cada pessoa só recebe as que ela mesma pode abrir."""
+        issue_ids = {i for text in texts for i in ISSUE_RE.findall(text)}
+        if not issue_ids:
+            return {}
+        visible = Issue.objects.filter(
+            visible_issue_q(self.request.user),
+            pk__in=issue_ids,
+            workspace__slug=self.kwargs["slug"],
+            is_draft=False,
+            project__deleted_at__isnull=True,
+        ).values("id")
+        return {i["id"]: i for i in serialize_issues(Issue.objects.filter(pk__in=visible))}
+
+    def issues_in(self, text, issues):
+        return [issues[i] for i in dict.fromkeys(ISSUE_RE.findall(text)) if i in issues]
+
     def serialize_messages(self, messages):
-        issue_ids = {i for m in messages for i in ISSUE_RE.findall(m.text)}
-        # Cada pessoa só recebe o card das tarefas que ela mesma pode abrir
-        issues = {}
-        if issue_ids:
-            visible = Issue.objects.filter(
-                visible_issue_q(self.request.user),
-                pk__in=issue_ids,
-                workspace__slug=self.kwargs["slug"],
-                is_draft=False,
-                project__deleted_at__isnull=True,
-            ).values("id")
-            issues = {i["id"]: i for i in serialize_issues(Issue.objects.filter(pk__in=visible))}
+        issues = self.visible_issues([m.text for m in messages])
 
         reactions = {}
         for r in ChatReaction.objects.filter(message__in=messages):
@@ -172,7 +178,7 @@ class ChatBaseEndpoint(BaseAPIView):
                     if m.reply_to_id
                     else None
                 ),
-                "issues": [issues[i] for i in dict.fromkeys(ISSUE_RE.findall(m.text)) if i in issues],
+                "issues": self.issues_in(m.text, issues),
                 "reactions": [{"emoji": e, "user_ids": u} for e, u in reactions.get(m.id, {}).items()],
             }
             for m in messages

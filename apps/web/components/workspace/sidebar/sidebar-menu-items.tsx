@@ -28,6 +28,7 @@ import {
 } from "@/hooks/use-navigation-preferences";
 import { ChatUnreadBadge } from "@/components/chat/unread-badge";
 import { SupersegSidebarInboxLinks } from "@/components/superseg/inbox/sidebar-links";
+import { TeamNewsBadge } from "@/components/team/alerts";
 import { SidebarItemBase } from "./sidebar-item";
 
 export const SidebarMenuItems = observer(function SidebarMenuItems() {
@@ -106,7 +107,9 @@ export const SidebarMenuItems = observer(function SidebarMenuItems() {
           <SidebarItemBase
             key={`static_${item.key}`}
             item={item}
-            additionalRender={(key) => (key === "chat" ? <ChatUnreadBadge /> : null)}
+            additionalRender={(key) =>
+              key === "chat" ? <ChatUnreadBadge /> : key === "team" ? <TeamNewsBadge /> : null
+            }
           />
         ))}
       </div>

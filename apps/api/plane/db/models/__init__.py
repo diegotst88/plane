@@ -92,3 +92,13 @@ from .sticky import Sticky
 from .description import Description, DescriptionVersion
 
 from .chat import ChatConversation, ChatMember, ChatMessage, ChatReaction
+from .team_feed import (
+    TeamPost,
+    TeamPostComment,
+    TeamPostOption,
+    TeamPostReaction,
+    TeamPostVote,
+    TeamPriority,
+    TeamProfile,
+    TeamTimeOff,
+)
