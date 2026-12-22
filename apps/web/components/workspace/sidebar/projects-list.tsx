@@ -30,12 +30,14 @@ import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
 // plane web imports
 // local imports
+import { DepartamentoNomeDialog } from "@/components/superseg/departamentos/departamento-dialogos";
 import { SupersegSidebarDepartamentos } from "@/components/superseg/departamentos/sidebar-departamentos";
 
 export const SidebarProjectsList = observer(function SidebarProjectsList() {
   // states
   const [isAllProjectsListOpen, setIsAllProjectsListOpen] = useState(true);
   const [isProjectModalOpen, setIsProjectModalOpen] = useState(false);
+  const [criandoDepartamento, setCriandoDepartamento] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false); // scroll animation state
   // refs
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -54,6 +56,9 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
     [EUserPermissions.ADMIN, EUserPermissions.MEMBER],
     EUserPermissionsLevel.WORKSPACE
   );
+
+  // Super Seg: só admin cria, renomeia e exclui departamento
+  const isWorkspaceAdmin = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE);
 
   const handleCopyText = (projectId: string) => {
     void copyUrlToClipboard(`${workspaceSlug}/projects/${projectId}/issues`).then(() =>
@@ -120,6 +125,12 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
           workspaceSlug={workspaceSlug.toString()}
         />
       )}
+      {workspaceSlug && criandoDepartamento && (
+        <DepartamentoNomeDialog
+          workspaceSlug={workspaceSlug.toString()}
+          onClose={() => setCriandoDepartamento(false)}
+        />
+      )}
       <div
         ref={containerRef}
         className={cn({
@@ -141,16 +152,19 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
             trailing={
               isAuthorizedUser ? (
                 <span className="hidden text-placeholder group-focus-within/projects-section:inline-flex group-hover/projects-section:inline-flex">
-                  <Tooltip label={t("create_project")}>
+                  <Tooltip label={isWorkspaceAdmin ? "Novo departamento" : t("create_project")}>
                     <IconButton
                       variant="ghost"
                       size="xs"
                       showTooltip={false}
                       icon={<Icon icon={AddOutline} />}
                       onClick={() => {
-                        setIsProjectModalOpen(true);
+                        if (isWorkspaceAdmin) setCriandoDepartamento(true);
+                        else setIsProjectModalOpen(true);
                       }}
-                      aria-label={t("aria_labels.projects_sidebar.create_new_project")}
+                      aria-label={
+                        isWorkspaceAdmin ? "Novo departamento" : t("aria_labels.projects_sidebar.create_new_project")
+                      }
                     />
                   </Tooltip>
                 </span>
@@ -171,6 +185,7 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
                 <SupersegSidebarDepartamentos
                   projectIds={joinedProjects}
                   podeCriar={isAuthorizedUser}
+                  podeGerir={isWorkspaceAdmin}
                   handleCopyText={handleCopyText}
                 />
               </div>

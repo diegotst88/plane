@@ -8,18 +8,23 @@ import { useRef, useState } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import { Collapsible } from "@makeplane/propel/components/collapsible";
-import { AddOutline } from "@makeplane/propel/icons";
+import { AddOutline, DeleteOutline, EditOutline, MoreHorizontalOutline } from "@makeplane/propel/icons";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Icon } from "@makeplane/propel/components/icon";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/components/menu";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
+import { cn } from "@plane/utils";
 import { CreateProjectModal } from "@/components/project/create-project-modal";
 import { SidebarProjectsListItem } from "@/components/workspace/sidebar/projects-list-item";
 import { useProject } from "@/hooks/store/use-project";
+import { DepartamentoExcluirDialog, DepartamentoNomeDialog } from "./departamento-dialogos";
 import { departamentosService, useDepartamentos } from "./use-departamentos";
 
 type Props = {
   projectIds: string[];
   podeCriar: boolean;
+  /** Admin do espaço: renomeia e exclui departamentos. */
+  podeGerir: boolean;
   handleCopyText: (projectId: string) => void;
 };
 
@@ -34,7 +39,7 @@ function lerAbertos(): Record<string, boolean> {
 }
 
 export const SupersegSidebarDepartamentos = observer(function SupersegSidebarDepartamentos(props: Props) {
-  const { projectIds, podeCriar, handleCopyText } = props;
+  const { projectIds, podeCriar, podeGerir, handleCopyText } = props;
   const { workspaceSlug } = useParams();
   const ws = workspaceSlug?.toString() ?? "";
   const { departamentos, mutate } = useDepartamentos(ws);
@@ -43,6 +48,8 @@ export const SupersegSidebarDepartamentos = observer(function SupersegSidebarDep
     typeof window === "undefined" ? {} : lerAbertos()
   );
   const [criandoEm, setCriandoEm] = useState<string | null>(null);
+  const [menuDe, setMenuDe] = useState<string | null>(null);
+  const [acao, setAcao] = useState<{ tipo: "renomear" | "excluir"; id: string; name: string } | null>(null);
   const antes = useRef<string[]>([]);
 
   const alternar = (id: string, aberto: boolean) => {
@@ -91,6 +98,12 @@ export const SupersegSidebarDepartamentos = observer(function SupersegSidebarDep
       {ws && criandoEm && (
         <CreateProjectModal isOpen onClose={fecharCriacao} setToFavorite={false} workspaceSlug={ws} />
       )}
+      {ws && acao?.tipo === "renomear" && (
+        <DepartamentoNomeDialog workspaceSlug={ws} departamento={acao} onClose={() => setAcao(null)} />
+      )}
+      {ws && acao?.tipo === "excluir" && (
+        <DepartamentoExcluirDialog workspaceSlug={ws} departamento={acao} onClose={() => setAcao(null)} />
+      )}
       <div className="flex w-full flex-col gap-1">
         {grupos.map((g) => (
           <Collapsible
@@ -108,7 +121,38 @@ export const SupersegSidebarDepartamentos = observer(function SupersegSidebarDep
             }
             trailing={
               podeCriar && g.id !== "sem" ? (
-                <span className="hidden text-placeholder group-focus-within/dep:inline-flex group-hover/dep:inline-flex">
+                <span
+                  className={cn(
+                    "hidden text-placeholder group-focus-within/dep:inline-flex group-hover/dep:inline-flex",
+                    { "inline-flex": menuDe === g.id }
+                  )}
+                >
+                  {podeGerir && (
+                    <Menu onOpenChange={(aberto: boolean) => setMenuDe(aberto ? g.id : null)}>
+                      <MenuTrigger
+                        render={
+                          <IconButton
+                            variant="ghost"
+                            size="xs"
+                            icon={<Icon icon={MoreHorizontalOutline} />}
+                            aria-label={`Opções de ${g.name}`}
+                          />
+                        }
+                      />
+                      <MenuContent side="bottom" align="start">
+                        <MenuItem
+                          icon={<Icon icon={EditOutline} />}
+                          label="Renomear"
+                          onClick={() => setAcao({ tipo: "renomear", id: g.id, name: g.name })}
+                        />
+                        <MenuItem
+                          icon={<Icon icon={DeleteOutline} />}
+                          label="Excluir"
+                          onClick={() => setAcao({ tipo: "excluir", id: g.id, name: g.name })}
+                        />
+                      </MenuContent>
+                    </Menu>
+                  )}
                   <Tooltip label={`Novo quadro em ${g.name}`}>
                     <IconButton
                       variant="ghost"

@@ -69,6 +69,26 @@ def _pode_mover(user, slug, projeto, destino):
     return all(S.pode_gerir_departamento(ctx, d) for d in privados.values_list("departamento_id", flat=True))
 
 
+def _nome_valido(ws, nome, ignorar=None):
+    """Devolve (nome limpo, erro)."""
+    nome = str(nome or "").strip()
+    if not nome:
+        return nome, "Dê um nome ao departamento."
+    if len(nome) > 120:
+        return nome, "O nome pode ter no máximo 120 letras."
+    if Departamento.objects.filter(workspace=ws, name__iexact=nome).exclude(pk=ignorar).exists():
+        return nome, "Já existe um departamento com esse nome."
+    return nome, None
+
+
+def _departamento_visivel(user, slug, pk):
+    """Um departamento privado que a pessoa não enxerga responde como inexistente, também para admin."""
+    from plane.acesso.servicos import departamentos_escondidos
+
+    ws = Workspace.objects.get(slug=slug)
+    return Departamento.objects.exclude(id__in=departamentos_escondidos(user, ws)).get(workspace=ws, pk=pk)
+
+
 class DepartamentosView(BaseAPIView):
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def get(self, request, slug):
@@ -81,11 +101,9 @@ class DepartamentosView(BaseAPIView):
         if request.data.get("padrao"):
             criar_padrao(ws)
             return Response(_dados(ws, request.user), status=status.HTTP_201_CREATED)
-        nome = (request.data.get("name") or "").strip()
-        if not nome:
-            return Response({"error": "Dê um nome ao departamento."}, status=status.HTTP_400_BAD_REQUEST)
-        if Departamento.objects.filter(workspace=ws, name__iexact=nome).exists():
-            return Response({"error": "Já existe um departamento com esse nome."}, status=status.HTTP_400_BAD_REQUEST)
+        nome, erro = _nome_valido(ws, request.data.get("name"))
+        if erro:
+            return Response({"error": erro}, status=status.HTTP_400_BAD_REQUEST)
         ultimo = Departamento.objects.filter(workspace=ws).order_by("-sort_order").first()
         Departamento.objects.create(
             workspace=ws,
@@ -99,8 +117,12 @@ class DepartamentosView(BaseAPIView):
 class DepartamentoDetalheView(BaseAPIView):
     @allow_permission([ROLE.ADMIN], level="WORKSPACE")
     def patch(self, request, slug, pk):
-        d = Departamento.objects.get(workspace__slug=slug, pk=pk)
-        for campo in ("name", "color", "sort_order"):
+        d = _departamento_visivel(request.user, slug, pk)
+        if "name" in request.data:
+            d.name, erro = _nome_valido(d.workspace, request.data["name"], ignorar=d.pk)
+            if erro:
+                return Response({"error": erro}, status=status.HTTP_400_BAD_REQUEST)
+        for campo in ("color", "sort_order"):
             if campo in request.data:
                 setattr(d, campo, request.data[campo])
         d.save()
@@ -108,7 +130,7 @@ class DepartamentoDetalheView(BaseAPIView):
 
     @allow_permission([ROLE.ADMIN], level="WORKSPACE")
     def delete(self, request, slug, pk):
-        d = Departamento.objects.get(workspace__slug=slug, pk=pk)
+        d = _departamento_visivel(request.user, slug, pk)
         ws = d.workspace
         # os quadros não são apagados: só saem do departamento
         ProjetoDepartamento.all_objects.filter(departamento=d).delete()
