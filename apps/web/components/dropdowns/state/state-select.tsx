@@ -14,6 +14,8 @@ import type { StateOption } from "@plane/blocks/property-select";
 import type { SelectPaginationParams, SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
 import { useTranslation } from "@plane/i18n";
 import type { IState, TPaginatedResponse } from "@plane/types";
+// helpers
+import { formatStateName } from "@/helpers/state-name.helper";
 // hooks
 import { useProjectState } from "@/hooks/store/use-project-state";
 
@@ -39,7 +41,7 @@ type StateSelectWebProps = {
 
 const toOption = (state: IState): StateOption => ({
   id: state.id,
-  name: state.name,
+  name: formatStateName(state.name),
   color: state.color,
   group: state.group,
   order: state.order,

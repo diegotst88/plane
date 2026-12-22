@@ -36,6 +36,7 @@ import {
   KanbanCollapsedColumnTrigger,
 } from "./collapsed-column-trigger";
 import { KanBan } from "./default";
+import { getGroupTint } from "./group-color";
 import { HeaderGroupByCard } from "./headers/group-by-card";
 import { HeaderSubGroupByCard } from "./headers/sub-group-by-card";
 
@@ -90,6 +91,7 @@ const SubGroupSwimlaneHeader = observer(function SubGroupSwimlaneHeader({
           if (subGroupByVisibilityToggle === false) return <></>;
 
           const isCollapsed = !!collapsedGroups?.group_by.includes(_list.id);
+          const tint = getGroupTint(_list.color);
           const headerCard = (
             <HeaderGroupByCard
               sub_group_by={sub_group_by}
@@ -109,8 +111,11 @@ const SubGroupSwimlaneHeader = observer(function SubGroupSwimlaneHeader({
           return (
             <div
               key={`${sub_group_by}_${_list.id}`}
+              style={tint.style}
               className={cn(
-                "flex flex-shrink-0 flex-col rounded-t-lg bg-layer-1",
+                "flex flex-shrink-0 flex-col rounded-t-lg border-t-4 bg-layer-1",
+                _list.color ? "border-(--group-color)" : "border-subtle",
+                tint.className,
                 // Collapsed: the cell stretches to the row so all of it is the expand target.
                 isCollapsed ? `${KANBAN_SWIMLANE_COLLAPSED_COLUMN_WIDTH} self-stretch` : "w-[336px] p-3"
               )}
@@ -197,7 +202,8 @@ const SubGroupSwimlaneColumnFooter = observer(function SubGroupSwimlaneColumnFoo
         ) : (
           <div
             key={`kanban_footer_${sub_group_by}_${_list.id}`}
-            className="h-2 w-[336px] flex-shrink-0 rounded-b-lg bg-layer-1"
+            style={getGroupTint(_list.color).style}
+            className={cn("h-2 w-[336px] flex-shrink-0 rounded-b-lg bg-layer-1", getGroupTint(_list.color).className)}
           />
         );
       })}
