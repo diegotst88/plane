@@ -13,6 +13,8 @@ from django.views import View
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 
+from plane.acesso.politica import formulario_liberado
+
 from .models import CustomField, IssueForm
 from . import services
 
@@ -109,12 +111,16 @@ class PublicFormView(View):
         form = self._form(token)
         if not form:
             return HttpResponseNotFound("Formulário não encontrado.")
+        if not formulario_liberado(request, form):
+            return _pagina(form, "<div class='err'>Entre no Plane para preencher este formulário.</div>")
         return self._html_form(form)
 
     def post(self, request, token):
         form = self._form(token)
         if not form:
             return HttpResponseNotFound("Formulário não encontrado.")
+        if not formulario_liberado(request, form):
+            return _pagina(form, "<div class='err'>Entre no Plane para preencher este formulário.</div>")
         if request.POST.get("website"):  # robô
             return _pagina(form, "<div class='ok'>Recebido.</div>")
         ip = request.META.get("HTTP_X_FORWARDED_FOR", request.META.get("REMOTE_ADDR", "")).split(",")[0]

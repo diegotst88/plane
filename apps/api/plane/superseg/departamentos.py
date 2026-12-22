@@ -9,7 +9,7 @@ from rest_framework.response import Response
 
 from plane.app.permissions import ROLE, allow_permission
 from plane.app.views.base import BaseAPIView
-from plane.db.models import Project, Workspace
+from plane.db.models import Project, ProjectMember, Workspace
 
 from .models import Departamento, ProjetoDepartamento
 
@@ -33,8 +33,10 @@ def criar_padrao(workspace):
             Departamento.objects.create(workspace=workspace, name=nome, color=cor, sort_order=(i + 1) * 1000)
 
 
-def _dados(ws):
-    deps = list(Departamento.objects.filter(workspace=ws))
+def _dados(ws, user):
+    from plane.acesso.servicos import departamentos_escondidos
+
+    deps = list(Departamento.objects.filter(workspace=ws).exclude(id__in=departamentos_escondidos(user, ws)))
     ligacoes = ProjetoDepartamento.objects.filter(departamento__workspace=ws).values_list(
         "departamento_id", "project_id"
     )
@@ -53,18 +55,32 @@ def _dados(ws):
     ]
 
 
+def _pode_mover(user, slug, projeto, destino):
+    """Mover muda quem enxerga: é preciso estar no quadro e cuidar dos departamentos privados envolvidos."""
+    from plane.acesso import servicos as S
+    from plane.acesso.models import DepartamentoAcesso
+
+    ctx = S.contexto(user, slug)
+    participa = ProjectMember.objects.filter(project=projeto, member=user, is_active=True, role__gte=15).exists()
+    if not (participa or S.pode_gerir_quadro(ctx, projeto.id)):
+        return False
+    envolvidos = [d for d in (S.departamento_do_quadro(projeto.id), destino) if d]
+    privados = DepartamentoAcesso.objects.filter(departamento_id__in=envolvidos, privado=True)
+    return all(S.pode_gerir_departamento(ctx, d) for d in privados.values_list("departamento_id", flat=True))
+
+
 class DepartamentosView(BaseAPIView):
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def get(self, request, slug):
         ws = Workspace.objects.get(slug=slug)
-        return Response(_dados(ws))
+        return Response(_dados(ws, request.user))
 
     @allow_permission([ROLE.ADMIN], level="WORKSPACE")
     def post(self, request, slug):
         ws = Workspace.objects.get(slug=slug)
         if request.data.get("padrao"):
             criar_padrao(ws)
-            return Response(_dados(ws), status=status.HTTP_201_CREATED)
+            return Response(_dados(ws, request.user), status=status.HTTP_201_CREATED)
         nome = (request.data.get("name") or "").strip()
         if not nome:
             return Response({"error": "Dê um nome ao departamento."}, status=status.HTTP_400_BAD_REQUEST)
@@ -77,7 +93,7 @@ class DepartamentosView(BaseAPIView):
             color=request.data.get("color") or "#3f76ff",
             sort_order=(ultimo.sort_order + 1000) if ultimo else 1000,
         )
-        return Response(_dados(ws), status=status.HTTP_201_CREATED)
+        return Response(_dados(ws, request.user), status=status.HTTP_201_CREATED)
 
 
 class DepartamentoDetalheView(BaseAPIView):
@@ -88,7 +104,7 @@ class DepartamentoDetalheView(BaseAPIView):
             if campo in request.data:
                 setattr(d, campo, request.data[campo])
         d.save()
-        return Response(_dados(d.workspace))
+        return Response(_dados(d.workspace, request.user))
 
     @allow_permission([ROLE.ADMIN], level="WORKSPACE")
     def delete(self, request, slug, pk):
@@ -97,7 +113,7 @@ class DepartamentoDetalheView(BaseAPIView):
         # os quadros não são apagados: só saem do departamento
         ProjetoDepartamento.all_objects.filter(departamento=d).delete()
         d.delete(soft=False)
-        return Response(_dados(ws))
+        return Response(_dados(ws, request.user))
 
 
 class ProjetoDepartamentoView(BaseAPIView):
@@ -107,8 +123,13 @@ class ProjetoDepartamentoView(BaseAPIView):
     def put(self, request, slug, project_id):
         projeto = Project.objects.get(workspace__slug=slug, pk=project_id)
         dep_id = request.data.get("departamento_id")
+        if not _pode_mover(request.user, slug, projeto, dep_id):
+            return Response(
+                {"error": "Você não pode mover este quadro. Peça a quem cuida do quadro ou do departamento."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
         ProjetoDepartamento.all_objects.filter(project=projeto).delete()
         if dep_id:
             dep = Departamento.objects.get(workspace__slug=slug, pk=dep_id)
             ProjetoDepartamento.objects.create(project=projeto, departamento=dep)
-        return Response(_dados(projeto.workspace))
+        return Response(_dados(projeto.workspace, request.user))

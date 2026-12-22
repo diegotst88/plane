@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 
 from django.apps import apps
 from django.db import IntegrityError, transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from plane.db.models import Project, ProjectMember, ProjectUserProperty, Workspace, WorkspaceMember
@@ -189,7 +190,7 @@ def registrar(workspace, autor, acao, alvo_tipo, alvo_id="", alvo_nome="", antes
 
 def gerar_handle(workspace, nome, exceto=None):
     base = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode().lower()
-    base = re.sub(r"[^a-z0-9]+", "-", base).strip("-") or "equipe"
+    base = re.sub(r"[^a-z0-9]+", "-", base).strip("-")[:70] or "equipe"
     usados = Equipe.objects.filter(workspace=workspace)
     if exceto:
         usados = usados.exclude(pk=exceto)
@@ -279,7 +280,12 @@ def sincronizar_quadro(project, bases=None):
         d_dir[dono] = Nivel.TOTAL
 
     desejado = {}  # user: (nível, é direto)
-    for origem, direto, do_departamento in ((d_eq, False, True), (d_dir, True, True), (q_eq, False, False), (q_dir, True, False)):  # noqa: E501
+    for origem, direto, do_departamento in (
+        (d_eq, False, True),
+        (d_dir, True, True),
+        (q_eq, False, False),
+        (q_dir, True, False),
+    ):  # noqa: E501
         for uid, nivel in origem.items():
             base = bases.get(uid)
             if base is None or (do_departamento and base == C.CONVIDADO):
@@ -358,8 +364,6 @@ def sincronizar_equipe(equipe_id):
 
 def sincronizar_pessoa(workspace, user_id):
     equipes = EquipeMembro.objects.filter(user_id=user_id, equipe__workspace=workspace).values("equipe_id")
-    from django.db.models import Q
-
     pares = set(
         Compartilhamento.objects.filter(Q(user_id=user_id) | Q(equipe_id__in=equipes), workspace=workspace).values_list(
             "tipo", "item_id"
@@ -403,3 +407,87 @@ def quadros_escondidos(user, slug):
         return Project.objects.none()
     meus = ProjectMember.objects.filter(member=user, is_active=True, workspace=ws).values("project_id")
     return Project.objects.filter(workspace=ws, network=0).exclude(id__in=meus)
+
+
+def pode_gerir_departamento(ctx, departamento_id):
+    if ctx.proprietario:
+        return True
+    d = DepartamentoAcesso.objects.filter(departamento_id=departamento_id).first()
+    if d and d.dono_id == ctx.membro.member_id:
+        return True
+    if ctx.base != C.ADMIN:
+        return False
+    return not (d and d.privado) or seguranca(ctx.workspace).admins_gerenciam_privados
+
+
+def pode_gerir_quadro(ctx, project_id):
+    dep = departamento_do_quadro(project_id)
+    if dep and pode_gerir_departamento(ctx, dep):
+        return True
+    if ctx.proprietario:
+        return True
+    if ProjectMember.objects.filter(
+        project_id=project_id, member_id=ctx.membro.member_id, role=20, is_active=True
+    ).exists():
+        return True
+    if ctx.base != C.ADMIN:
+        return False
+    return not quadro_privado(project_id, dep) or seguranca(ctx.workspace).admins_gerenciam_privados
+
+
+def departamentos_escondidos(user, workspace):
+    """Departamentos privados de que a pessoa não participa (nem administra)."""
+    membro = WorkspaceMember.objects.filter(member=user, workspace=workspace, is_active=True).first()
+    if not membro:
+        return set()
+    ctx = contexto_do_membro(membro)
+    fechados = DepartamentoAcesso.objects.filter(workspace=workspace, privado=True)
+    escondidos = set()
+    for d in fechados:
+        if pode_gerir_departamento(ctx, d.departamento_id):
+            continue
+        diretos, por_equipe = _niveis("departamento", d.departamento_id)
+        if ctx.base != C.CONVIDADO and (user.id in diretos or user.id in por_equipe):
+            continue
+        meus = ProjectMember.objects.filter(
+            member=user, is_active=True, project__in=quadros_do_departamento(d.departamento_id)
+        )
+        if not meus.exists():
+            escondidos.add(d.departamento_id)
+    return escondidos
+
+
+def nomes_das_equipes(workspace_id, user_ids):
+    """{user_id: [nomes das equipes]} (usado pela área Equipe)."""
+    saida = {}
+    for uid, nome in EquipeMembro.objects.filter(
+        user_id__in=user_ids, equipe__workspace_id=workspace_id, equipe__deleted_at__isnull=True
+    ).values_list("user_id", "equipe__name").order_by("equipe__name"):  # fmt: skip
+        saida.setdefault(uid, []).append(nome)
+    return saida
+
+
+def definir_equipes_da_pessoa(workspace, user_id, nomes, autor=None):
+    """Deixa a pessoa exatamente nas equipes com esses nomes; cria as que ainda não existem."""
+    from .cores import cor
+
+    equipes = {e.name.casefold(): e for e in Equipe.objects.filter(workspace=workspace)}
+    alvo = set()
+    for nome in nomes:
+        e = equipes.get(nome.casefold())
+        if e is None:
+            e = Equipe.objects.create(
+                workspace=workspace, name=nome, handle=gerar_handle(workspace, nome), color=cor(nome)
+            )
+            registrar(workspace, autor, "equipe_criada", "equipe", e.id, nome)
+        alvo.add(e.id)
+    atuais = set(
+        EquipeMembro.objects.filter(user_id=user_id, equipe__workspace=workspace).values_list("equipe_id", flat=True)
+    )
+    EquipeMembro.objects.filter(user_id=user_id, equipe_id__in=atuais - alvo).delete(soft=False)
+    for eid in alvo - atuais:
+        EquipeMembro.objects.create(equipe_id=eid, user_id=user_id)
+    if atuais != alvo:
+        registrar(workspace, autor, "equipes_da_pessoa", "pessoa", user_id, depois={"equipes": sorted(nomes)})
+        for eid in atuais ^ alvo:
+            sincronizar_equipe(eid)

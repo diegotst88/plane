@@ -57,6 +57,11 @@ app.conf.beat_schedule = {
         "task": "plane.superseg.tasks.prazos_vencidos",
         "schedule": crontab(minute=5),
     },
+    # Super Seg: retenção do chat e dos acessos de quem saiu
+    "acesso-limpar-retencao": {
+        "task": "plane.acesso.tasks.limpar_retencao",
+        "schedule": crontab(hour=4, minute=10),
+    },
     # Intra day recurring jobs
     "check-every-five-minutes-to-send-email-notifications": {
         "task": "plane.bgtasks.email_notification_task.stack_email_notification",

@@ -38,7 +38,8 @@ def iniciar(user):
     segredo = base64.b32encode(secrets.token_bytes(20)).decode()
     SegundoFator.all_objects.filter(user=user).delete()
     SegundoFator.objects.create(user=user, segredo=encrypt_data(segredo))
-    uri = f"otpauth://totp/{quote('Plane Super Seg')}:{quote(user.email)}?secret={segredo}&issuer={quote('Plane Super Seg')}"
+    emissor = quote("Plane Super Seg")
+    uri = f"otpauth://totp/{emissor}:{quote(user.email)}?secret={segredo}&issuer={emissor}"
     return segredo, uri
 
 
@@ -62,9 +63,7 @@ def conferir(user, digitado):
         if sf:
             segredo, agora = decrypt_data(sf.segredo), int(time.time()) // PASSO
             for passo in (agora - 1, agora, agora + 1):
-                if passo > sf.ultimo_passo and hmac.compare_digest(
-                    codigo(segredo, passo).encode(), digitado.encode()
-                ):
+                if passo > sf.ultimo_passo and hmac.compare_digest(codigo(segredo, passo).encode(), digitado.encode()):
                     sf.ultimo_passo = passo
                     sf.save()
                     cache.delete(f"acesso-2fa-{user.id}")

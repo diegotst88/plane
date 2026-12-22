@@ -299,6 +299,9 @@ def _parar(entrada):
 class TimeEntryView(Base):
     def get(self, request, slug, project_id, issue_id):
         qs = TimeEntry.objects.filter(issue_id=issue_id, project_id=project_id)
+        ctx = getattr(request, "_acesso_contexto", None)
+        if ctx and not ctx.pode("planilhas_horas"):
+            qs = qs.filter(user=request.user)
         total = sum(e.duration_seconds for e in qs if e.ended_at) + sum(
             int((timezone.now() - e.started_at).total_seconds()) for e in qs if not e.ended_at
         )

@@ -25,6 +25,7 @@ from plane.db.models import (
     ProjectMember,
     State,
     WorkspaceMember,
+    WorkspaceMemberInvite,
 )
 
 from . import catalogo as C
@@ -176,10 +177,16 @@ def _checar_pessoas(ctx, view, request, rota):
     if rota == "members/<uuid:pk>/":
         _exigir(ctx, "gerenciar_usuarios")
         alvo = WorkspaceMember.objects.filter(pk=view.kwargs.get("pk")).values_list("member_id", flat=True).first()
-        if alvo == ctx.workspace.owner_id:
+        # mexer em si mesmo já é recusado pelo próprio Plane, com a mensagem certa
+        if alvo == ctx.workspace.owner_id and alvo != request.user.id:
             raise Negado("O proprietário não pode ser alterado nem removido.", "PROPRIETARIO")
     if rota == "invitations/<uuid:pk>/":
-        _exigir(ctx, "gerenciar_usuarios")
+        # o Plane já limita ao papel de quem mexe; aqui vale a mesma permissão de quem pode convidar
+        atual = WorkspaceMemberInvite.objects.filter(workspace=ctx.workspace, pk=view.kwargs.get("pk"))
+        papel = atual.values_list("role", flat=True).first()
+        novo = request.data.get("role", papel) if isinstance(request.data, dict) else papel
+        externo = str(papel) == str(novo) == "5"
+        _exigir(ctx, "convidar_convidados" if externo else "convidar_membros")
     if rota == "invitations/" and request.method == "POST":
         lista = request.data.get("emails") if isinstance(request.data, dict) else None
         for e in lista if isinstance(lista, list) else []:
@@ -229,9 +236,9 @@ def _participa(ctx, user, project_id):
 def aplicar(view, request):
     """Levanta ``Negado`` se a rota não pode ser usada; devolve True se a matriz já autorizou por completo."""
     user = request.user
-    if user is None or user.is_anonymous:
-        return False
     rota_completa, rota = _rota(request)
+    if user is None or not user.is_authenticated or not rota_completa:
+        return False
     token = _por_token(request)
 
     if rota is None:
@@ -255,15 +262,18 @@ def aplicar(view, request):
         _sessao(request, seg)
         if rota != "acesso/eu/":
             if seg.sso and user.last_login_medium != seg.sso:
-                raise Negado(
-                    "Este espaço de trabalho exige entrar com o Google.", "SSO_OBRIGATORIO", provedor=seg.sso
-                )
+                raise Negado("Este espaço de trabalho exige entrar com o Google.", "SSO_OBRIGATORIO", provedor=seg.sso)
             _segundo_fator(request, seg)
         _atividade(ctx)
 
     _checar_pessoas(ctx, view, request, rota)
     project_id = _quadro_da_rota(view, request, rota)
     _checar_nivel(ctx, request, rota, project_id)
+
+    if rota == "projects/invitations/" and request.method == "POST" and isinstance(request.data, dict):
+        ids = request.data.get("project_ids") or []
+        if S.quadros_escondidos(user, ctx.workspace.slug).filter(id__in=ids).exists():
+            raise Negado("Este quadro é privado. Peça acesso ao responsável.", "QUADRO_PRIVADO")
 
     if seg.bloquear_publico and request.method == "POST" and PUBLICAR.search(rota):
         raise Negado("O compartilhamento público está bloqueado neste espaço de trabalho.", "PUBLICO_BLOQUEADO")
@@ -297,3 +307,23 @@ def _tokens(user):
 def concedido(request):
     """A matriz já autorizou esta chamada, então o papel do Plane não precisa ser conferido de novo."""
     return bool(getattr(request, "_acesso_concedido", False))
+
+
+def _membro_verificado(request, workspace):
+    """Pessoa logada, membro ativo e com o segundo fator em dia (para páginas fora da API do app)."""
+    user = request.user
+    if user.is_anonymous or not WorkspaceMember.objects.filter(
+        member=user, workspace=workspace, is_active=True
+    ).exists():  # fmt: skip
+        return False
+    return not F.ligado(user) or request.session.get(F.SESSAO_OK) == str(user.id)
+
+
+def checar_publico(request, board):
+    if board and S.seguranca(board.workspace).publico_exige_login and not _membro_verificado(request, board.workspace):
+        raise Negado("Entre no Plane para ver este quadro.", "LOGIN_OBRIGATORIO", status=401)
+
+
+def formulario_liberado(request, form):
+    ws = form.project.workspace
+    return not S.seguranca(ws).formularios_autenticados or _membro_verificado(request, ws)

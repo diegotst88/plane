@@ -16,6 +16,7 @@ from rest_framework import status
 from rest_framework.response import Response
 
 # Module imports
+from plane.acesso.servicos import quadros_escondidos
 from plane.app.permissions import ROLE, ProjectMemberPermission, allow_permission
 from plane.app.serializers import (
     DeployBoardSerializer,
@@ -102,7 +103,9 @@ class ProjectViewSet(BaseViewSet):
     @allow_permission(allowed_roles=[ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST], level="WORKSPACE")
     def list_detail(self, request, slug):
         fields = [field for field in request.GET.get("fields", "").split(",") if field]
-        projects = self.get_queryset().order_by("sort_order", "name")
+        projects = (
+            self.get_queryset().order_by("sort_order", "name").exclude(id__in=quadros_escondidos(request.user, slug))
+        )
         if WorkspaceMember.objects.filter(
             member=request.user,
             workspace__slug=slug,
@@ -152,49 +155,53 @@ class ProjectViewSet(BaseViewSet):
         ).values("sort_order")
 
         projects = (
-            Project.objects.filter(workspace__slug=self.kwargs.get("slug"))
-            .select_related("workspace", "workspace__owner", "default_assignee", "project_lead")
-            .annotate(
-                member_role=ProjectMember.objects.filter(
-                    project_id=OuterRef("pk"),
-                    member_id=self.request.user.id,
-                    is_active=True,
-                ).values("role")
-            )
-            .annotate(
-                intake_count=Count(
-                    "project_intakeissue",
-                    filter=Q(
-                        project_intakeissue__status=IntakeIssueStatus.PENDING.value,
-                        project_intakeissue__deleted_at__isnull=True,
-                    ),
+            (
+                Project.objects.filter(workspace__slug=self.kwargs.get("slug"))
+                .select_related("workspace", "workspace__owner", "default_assignee", "project_lead")
+                .annotate(
+                    member_role=ProjectMember.objects.filter(
+                        project_id=OuterRef("pk"),
+                        member_id=self.request.user.id,
+                        is_active=True,
+                    ).values("role")
                 )
+                .annotate(
+                    intake_count=Count(
+                        "project_intakeissue",
+                        filter=Q(
+                            project_intakeissue__status=IntakeIssueStatus.PENDING.value,
+                            project_intakeissue__deleted_at__isnull=True,
+                        ),
+                    )
+                )
+                .annotate(inbox_view=F("intake_view"))
+                .annotate(sort_order=Subquery(sort_order))
+                .distinct()
             )
-            .annotate(inbox_view=F("intake_view"))
-            .annotate(sort_order=Subquery(sort_order))
-            .distinct()
-        ).values(
-            "id",
-            "name",
-            "identifier",
-            "sort_order",
-            "logo_props",
-            "member_role",
-            "intake_count",
-            "archived_at",
-            "workspace",
-            "cycle_view",
-            "issue_views_view",
-            "module_view",
-            "page_view",
-            "inbox_view",
-            "guest_view_all_features",
-            "project_lead",
-            "network",
-            "created_at",
-            "updated_at",
-            "created_by",
-            "updated_by",
+            .values(
+                "id",
+                "name",
+                "identifier",
+                "sort_order",
+                "logo_props",
+                "member_role",
+                "intake_count",
+                "archived_at",
+                "workspace",
+                "cycle_view",
+                "issue_views_view",
+                "module_view",
+                "page_view",
+                "inbox_view",
+                "guest_view_all_features",
+                "project_lead",
+                "network",
+                "created_at",
+                "updated_at",
+                "created_by",
+                "updated_by",
+            )
+            .exclude(id__in=quadros_escondidos(request.user, slug))
         )
 
         if WorkspaceMember.objects.filter(
