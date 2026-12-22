@@ -10,7 +10,7 @@ import { autoScrollForElements } from "@atlaskit/pragmatic-drag-and-drop-auto-sc
 import { observer } from "mobx-react";
 import { useParams, usePathname } from "next/navigation";
 import { Collapsible } from "@makeplane/propel/components/collapsible";
-import { AddOutline, MoreHorizontalOutline } from "@makeplane/propel/icons";
+import { AddOutline } from "@makeplane/propel/icons";
 // plane imports
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
@@ -21,19 +21,16 @@ import { ListItemButton } from "@makeplane/propel/elements/list";
 import { setToast } from "@plane/blocks/toast";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { Loader } from "@plane/blocks/skeleton";
-import { copyUrlToClipboard, cn, orderJoinedProjects } from "@plane/utils";
+import { copyUrlToClipboard, cn } from "@plane/utils";
 // components
 import { CreateProjectModal } from "@/components/project/create-project-modal";
 // hooks
-import { useAppTheme } from "@/hooks/store/use-app-theme";
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
-import { useProjectNavigationPreferences } from "@/hooks/use-navigation-preferences";
 // plane web imports
-import type { TProject } from "@plane/types";
 // local imports
-import { SidebarProjectsListItem } from "./projects-list-item";
+import { SupersegSidebarDepartamentos } from "@/components/superseg/departamentos/sidebar-departamentos";
 
 export const SidebarProjectsList = observer(function SidebarProjectsList() {
   // states
@@ -46,10 +43,8 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
   const { t } = useTranslation();
   const { toggleCreateProjectModal } = useCommandPalette();
   const { allowPermissions } = useUserPermissions();
-  const { preferences: projectPreferences } = useProjectNavigationPreferences();
-  const { isExtendedProjectSidebarOpened, toggleExtendedProjectSidebar } = useAppTheme();
 
-  const { loader, getPartialProjectById, joinedProjectIds: joinedProjects, updateProjectView } = useProject();
+  const { loader, joinedProjectIds: joinedProjects } = useProject();
   // router params
   const { workspaceSlug } = useParams();
   const pathname = usePathname();
@@ -60,53 +55,14 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
     EUserPermissionsLevel.WORKSPACE
   );
 
-  // Compute limited projects for main sidebar
-  const displayedProjects = projectPreferences.showLimitedProjects
-    ? joinedProjects.slice(0, projectPreferences.limitedProjectsCount)
-    : joinedProjects;
-
-  // Check if there are more projects to show
-  const hasMoreProjects =
-    projectPreferences.showLimitedProjects && joinedProjects.length > projectPreferences.limitedProjectsCount;
-
   const handleCopyText = (projectId: string) => {
-    copyUrlToClipboard(`${workspaceSlug}/projects/${projectId}/issues`).then(() => {
+    void copyUrlToClipboard(`${workspaceSlug}/projects/${projectId}/issues`).then(() =>
       setToast({
         type: "success",
         title: t("link_copied"),
         message: t("project_link_copied_to_clipboard"),
-      });
-    });
-  };
-
-  const handleOnProjectDrop = (
-    sourceId: string | undefined,
-    destinationId: string | undefined,
-    shouldDropAtEnd: boolean
-  ) => {
-    if (!sourceId || !destinationId || !workspaceSlug) return;
-    if (sourceId === destinationId) return;
-
-    const joinedProjectsList: TProject[] = [];
-    joinedProjects.map((projectId) => {
-      const projectDetails = getPartialProjectById(projectId);
-      if (projectDetails) joinedProjectsList.push(projectDetails);
-    });
-
-    const sourceIndex = joinedProjects.indexOf(sourceId);
-    const destinationIndex = shouldDropAtEnd ? joinedProjects.length : joinedProjects.indexOf(destinationId);
-
-    if (joinedProjectsList.length <= 0) return;
-
-    const updatedSortOrder = orderJoinedProjects(sourceIndex, destinationIndex, sourceId, joinedProjectsList);
-    if (updatedSortOrder != undefined)
-      updateProjectView(workspaceSlug.toString(), sourceId, { sort_order: updatedSortOrder }).catch(() => {
-        setToast({
-          type: "error",
-          title: t("error"),
-          message: t("something_went_wrong"),
-        });
-      });
+      })
+    );
   };
 
   /**
@@ -181,7 +137,7 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
             }
             open={isAllProjectsListOpen}
             onOpenChange={toggleListDisclosure}
-            trigger={<span className="text-body-xs-semibold whitespace-nowrap text-tertiary">{t("projects")}</span>}
+            trigger={<span className="text-body-xs-semibold whitespace-nowrap text-tertiary">Departamentos</span>}
             trailing={
               isAuthorizedUser ? (
                 <span className="hidden text-placeholder group-focus-within/projects-section:inline-flex group-hover/projects-section:inline-flex">
@@ -211,37 +167,12 @@ export const SidebarProjectsList = observer(function SidebarProjectsList() {
                     ))}
                   </Loader>
                 )}
-                {displayedProjects.map((projectId, index) => (
-                  <SidebarProjectsListItem
-                    key={projectId}
-                    projectId={projectId}
-                    handleCopyText={() => handleCopyText(projectId)}
-                    projectListType={"JOINED"}
-                    disableDrag={false}
-                    disableDrop={false}
-                    isLastChild={index === displayedProjects.length - 1}
-                    handleOnProjectDrop={handleOnProjectDrop}
-                  />
-                ))}
-                {hasMoreProjects && (
-                  <ListItem density="comfortable">
-                    <ListItemButton
-                      type="button"
-                      onClick={() => toggleExtendedProjectSidebar()}
-                      id="extended-project-sidebar-toggle"
-                      aria-label={t(
-                        isExtendedProjectSidebarOpened
-                          ? "aria_labels.projects_sidebar.close_extended_sidebar"
-                          : "aria_labels.projects_sidebar.open_extended_sidebar"
-                      )}
-                    >
-                      <Icon icon={MoreHorizontalOutline} />
-                      <ListItemLabel>
-                        {isExtendedProjectSidebarOpened ? t("sidebar.hide") : t("sidebar.more")}
-                      </ListItemLabel>
-                    </ListItemButton>
-                  </ListItem>
-                )}
+                {/* Super Seg: quadros agrupados por departamento */}
+                <SupersegSidebarDepartamentos
+                  projectIds={joinedProjects}
+                  podeCriar={isAuthorizedUser}
+                  handleCopyText={handleCopyText}
+                />
               </div>
             </div>
           </Collapsible>

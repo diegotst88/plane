@@ -10,6 +10,7 @@ import { NotAuthorizedView } from "@/components/auth-screens/not-authorized-view
 import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsHeading } from "@/components/settings/heading";
+import { ProjetoDepartamentoSelect } from "@/components/superseg/departamentos/projeto-departamento";
 import { FieldsSettings } from "@/components/superseg/settings/fields-settings";
 import { FormsSettings } from "@/components/superseg/settings/forms-settings";
 import { TemplatesSettings } from "@/components/superseg/settings/templates-settings";
@@ -32,6 +33,15 @@ function SupersegSettingsPage({ params }: Route.ComponentProps) {
         }
       />
       <section className="w-full space-y-10">
+        <div>
+          <SettingsHeading
+            title="Departamento"
+            description="Em qual departamento este quadro aparece no menu da esquerda."
+          />
+          <div className="mt-4">
+            <ProjetoDepartamentoSelect workspaceSlug={workspaceSlug} projectId={projectId} />
+          </div>
+        </div>
         <div>
           <SettingsHeading
             title="Campos da OS"

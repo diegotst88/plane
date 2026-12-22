@@ -10,6 +10,7 @@ from django.conf import settings
 from django.db import models
 from django.db.models import Q
 
+from plane.db.models.base import BaseModel
 from plane.db.models.project import ProjectBaseModel
 
 
@@ -236,3 +237,33 @@ class InboxDone(ProjectBaseModel):
                 name="superseg_inbox_done_unico",
             )
         ]
+
+
+class Departamento(BaseModel):
+    """Primeiro nível do menu (como o Espaço do ClickUp): agrupa os quadros (projetos)."""
+
+    workspace = models.ForeignKey("db.Workspace", on_delete=models.CASCADE, related_name="+")
+    name = models.CharField(max_length=120)
+    color = models.CharField(max_length=20, default="#3f76ff")
+    sort_order = models.FloatField(default=65535)
+
+    class Meta:
+        db_table = "superseg_departamentos"
+        ordering = ("sort_order", "name")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "name"],
+                condition=models.Q(deleted_at__isnull=True),
+                name="superseg_departamento_nome_unico",
+            )
+        ]
+
+
+class ProjetoDepartamento(BaseModel):
+    """Em qual departamento cada quadro (projeto) fica."""
+
+    project = models.OneToOneField("db.Project", on_delete=models.CASCADE, related_name="superseg_departamento")
+    departamento = models.ForeignKey(Departamento, on_delete=models.CASCADE, related_name="projetos")
+
+    class Meta:
+        db_table = "superseg_projeto_departamento"
