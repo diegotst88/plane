@@ -100,6 +100,16 @@ export const coreRoutes: RouteConfigEntry[] = [
           ),
         ]),
 
+        // Chat
+        layout("./(all)/[workspaceSlug]/(projects)/chat/layout.tsx", [
+          route(":workspaceSlug/chat", "./(all)/[workspaceSlug]/(projects)/chat/page.tsx"),
+        ]),
+
+        // Equipe: mural e pessoas
+        layout("./(all)/[workspaceSlug]/(projects)/equipe/layout.tsx", [
+          route(":workspaceSlug/equipe", "./(all)/[workspaceSlug]/(projects)/equipe/page.tsx"),
+        ]),
+
         // Super Seg: Painel
         layout("./(all)/[workspaceSlug]/(projects)/painel/layout.tsx", [
           route(":workspaceSlug/painel", "./(all)/[workspaceSlug]/(projects)/painel/page.tsx"),
@@ -108,11 +118,6 @@ export const coreRoutes: RouteConfigEntry[] = [
         // Super Seg: Caixa de entrada e Respostas
         layout("./(all)/[workspaceSlug]/(projects)/caixa-de-entrada/layout.tsx", [
           route(":workspaceSlug/caixa-de-entrada", "./(all)/[workspaceSlug]/(projects)/caixa-de-entrada/page.tsx"),
-        ]),
-
-        // Chat
-        layout("./(all)/[workspaceSlug]/(projects)/chat/layout.tsx", [
-          route(":workspaceSlug/chat", "./(all)/[workspaceSlug]/(projects)/chat/page.tsx"),
         ]),
 
         // Stickies

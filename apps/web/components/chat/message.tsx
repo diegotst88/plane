@@ -13,10 +13,9 @@ import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
 import type { TChatIssue, TChatMessage } from "@/services/chat.service";
 // local
 import { Composer } from "./composer";
+import { EMOJIS, ReactionChips, RichText } from "./rich-text";
 import { TaskCard } from "./task-card";
-import { splitText, timeOf, useChatNames, usePlainText } from "./util";
-
-const EMOJIS = ["👍", "❤️", "😂", "🎉", "👀", "✅", "🙏", "🚨"];
+import { timeOf, useChatNames, usePlainText } from "./util";
 
 type Props = {
   workspaceSlug: string;
@@ -39,7 +38,6 @@ export const Message = observer(function Message(props: Props) {
   const plainText = usePlainText();
   const [mode, setMode] = useState<"view" | "edit" | "delete" | "react">("view");
   const mine = message.sender_id === me?.id;
-  const issueOf = (id: string) => message.issues.find((i) => i.id === id);
 
   const action = "grid size-7 place-items-center rounded-md text-tertiary hover:bg-layer-2 hover:text-primary";
 
@@ -92,52 +90,7 @@ export const Message = observer(function Message(props: Props) {
           />
         ) : (
           <div className="text-14 leading-5 break-words whitespace-pre-wrap text-primary">
-            {splitText(message.text).map((part, i) => {
-              // a ordem das partes só muda se o texto mudar
-              const key = `${i}-${part.kind}`;
-              if (part.kind === "link")
-                return (
-                  <a
-                    key={key}
-                    href={part.value}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-accent-primary underline"
-                  >
-                    {part.value}
-                  </a>
-                );
-              if (part.kind === "person")
-                return (
-                  <span
-                    key={key}
-                    className={cn("rounded-sm px-1 font-medium", {
-                      "bg-accent-primary text-on-color": part.value === me?.id,
-                      "bg-accent-subtle text-accent-primary": part.value !== me?.id,
-                    })}
-                  >
-                    @{personName(part.value)}
-                  </span>
-                );
-              if (part.kind === "issue") {
-                const issue = issueOf(part.value);
-                return issue ? (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => onOpenIssue(issue)}
-                    className="rounded-sm bg-layer-2 px-1 font-medium text-secondary hover:text-primary"
-                  >
-                    {issue.identifier}
-                  </button>
-                ) : (
-                  <span key={key} className="rounded-sm bg-layer-2 px-1 text-tertiary italic">
-                    tarefa sem acesso
-                  </span>
-                );
-              }
-              return <span key={key}>{part.value}</span>;
-            })}
+            <RichText text={message.text} issues={message.issues} onOpenIssue={onOpenIssue} />
             {message.edited_at && <span className="ml-1 text-11 text-tertiary">(editada)</span>}
           </div>
         )}
@@ -146,24 +99,7 @@ export const Message = observer(function Message(props: Props) {
           <TaskCard key={issue.id} issue={issue} onOpen={() => onOpenIssue(issue)} />
         ))}
 
-        {message.reactions.length > 0 && (
-          <div className="mt-1 flex flex-wrap gap-1">
-            {message.reactions.map((r) => (
-              <button
-                key={r.emoji}
-                type="button"
-                title={r.user_ids.map(personName).join(", ")}
-                onClick={() => onReact(r.emoji)}
-                className={cn("flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-12", {
-                  "border-accent-strong bg-accent-subtle": !!me && r.user_ids.includes(me.id),
-                  "border-subtle bg-layer-1": !me || !r.user_ids.includes(me.id),
-                })}
-              >
-                {r.emoji} <span className="text-secondary">{r.user_ids.length}</span>
-              </button>
-            ))}
-          </div>
-        )}
+        <ReactionChips reactions={message.reactions} onReact={onReact} />
 
         {mode === "delete" && (
           <div className="mt-1 flex items-center gap-2 text-12 text-secondary">
