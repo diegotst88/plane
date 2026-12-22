@@ -51,7 +51,7 @@ export const PortaoAcesso = observer(function PortaoAcesso({ ws, children }: { w
             </p>
             <a
               href={entrarComGoogle}
-              className="self-start rounded-md bg-accent-primary px-3 py-1.5 text-body-xs-medium text-white"
+              className="self-start rounded-md bg-accent-primary px-3 py-1.5 text-body-xs-medium text-on-color"
             >
               Entrar com o Google
             </a>
