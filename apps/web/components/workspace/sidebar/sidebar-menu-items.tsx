@@ -26,6 +26,7 @@ import {
   usePersonalNavigationPreferences,
   useWorkspaceNavigationPreferences,
 } from "@/hooks/use-navigation-preferences";
+import { ChatUnreadBadge } from "@/components/chat/unread-badge";
 import { SupersegSidebarInboxLinks } from "@/components/superseg/inbox/sidebar-links";
 import { SidebarItemBase } from "./sidebar-item";
 
@@ -101,9 +102,12 @@ export const SidebarMenuItems = observer(function SidebarMenuItems() {
           <SidebarItemBase key={`static_${item.key}`} item={item} />
         ))}
         <SupersegSidebarInboxLinks />
-        {filteredStaticNavigationItems.slice(1).map((item, _index) => (
-          // oxlint-disable-next-line react/no-array-index-key
-          <SidebarItemBase key={`static_${_index}`} item={item} />
+        {filteredStaticNavigationItems.slice(1).map((item) => (
+          <SidebarItemBase
+            key={`static_${item.key}`}
+            item={item}
+            additionalRender={(key) => (key === "chat" ? <ChatUnreadBadge /> : null)}
+          />
         ))}
       </div>
       <Collapsible

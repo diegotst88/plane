@@ -4,7 +4,7 @@
 # A merge conflict here means another PR added a migration to the same app first:
 # merge preview, delete your migration, and run makemigrations again.
 
-db: 0128_profile_language_default_pt_br
+db: 0129_chat
 
 license: 0006_instance_is_current_version_deprecated
 
