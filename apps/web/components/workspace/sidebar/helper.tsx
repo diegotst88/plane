@@ -8,6 +8,7 @@ import {
   AnalyticsOutline,
   ArchiveOutline,
   ChatOutline,
+  MembersOutline,
   CyclesOutline,
   DraftsOutline,
   HomeOutline,
@@ -41,6 +42,8 @@ export const getSidebarNavigationItemIcon = (key: string, className: string = ""
       return <ArchiveOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "chat":
       return <ChatOutline className={cn("size-4 flex-shrink-0", className)} />;
+    case "team":
+      return <MembersOutline className={cn("size-4 flex-shrink-0", className)} />;
     case "stickies":
       return <MultipleStickyOutline className={cn("size-4 flex-shrink-0", className)} />;
   }
