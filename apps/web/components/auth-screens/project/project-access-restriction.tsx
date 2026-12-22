@@ -14,10 +14,12 @@ type TProps = {
   handleJoinProject: () => void;
   isJoinButtonDisabled: boolean;
   errorStatusCode: number | undefined;
+  /** Super Seg: botão para pedir entrada no quadro privado. */
+  pedirAcesso?: React.ReactNode;
 };
 
 export const ProjectAccessRestriction = observer(function ProjectAccessRestriction(props: TProps) {
-  const { isWorkspaceAdmin, handleJoinProject, isJoinButtonDisabled, errorStatusCode } = props;
+  const { isWorkspaceAdmin, handleJoinProject, isJoinButtonDisabled, errorStatusCode, pedirAcesso } = props;
   // plane hooks
   const { t } = useTranslation();
 
@@ -55,6 +57,7 @@ export const ProjectAccessRestriction = observer(function ProjectAccessRestricti
           description={t("project_empty_state.no_access.restricted_description")}
           assetKey="no-access"
           assetClassName="size-40"
+          customButton={pedirAcesso}
         />
       </div>
     );

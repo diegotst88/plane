@@ -101,6 +101,21 @@
           }
         }
       },
+      "equipes": {
+        "title": "Teams"
+      },
+      "permissoes": {
+        "title": "Role permissions"
+      },
+      "acesso": {
+        "title": "Access"
+      },
+      "seguranca": {
+        "title": "Security"
+      },
+      "conexoes": {
+        "title": "Connections"
+      },
       "webhooks": {
         "heading": "Webhooks",
         "description": "Automate notifications to external services when project events occur.",
