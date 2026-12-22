@@ -44,6 +44,13 @@ class TimezoneMixin:
         else:
             timezone.deactivate()
 
+    def check_permissions(self, request):
+        # Super Seg: matriz de permissões, segurança e nível de acesso (plane.acesso)
+        from plane.acesso.politica import aplicar
+
+        if not aplicar(self, request):
+            super().check_permissions(request)
+
 
 # Actions that DRF's generic mixins implement for us. Authorization in this
 # codebase lives on the concrete method — either an @allow_permission decorator

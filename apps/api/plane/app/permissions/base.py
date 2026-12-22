@@ -22,6 +22,10 @@ def allow_permission(allowed_roles, level="PROJECT", creator=False, model=None):
     def decorator(view_func):
         @wraps(view_func)
         def _wrapped_view(instance, request, *args, **kwargs):
+            # Super Seg: a matriz de permissões (plane.acesso) já autorizou esta chamada
+            if getattr(request, "_acesso_concedido", False):
+                return view_func(instance, request, *args, **kwargs)
+
             # Check for creator if required
             if creator and model:
                 # check if the user is part of the workspace or not

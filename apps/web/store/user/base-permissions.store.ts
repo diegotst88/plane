@@ -58,6 +58,7 @@ export interface IBaseUserPermissionStore {
   joinProject: (workspaceSlug: string, projectId: string) => Promise<void>;
   leaveProject: (workspaceSlug: string, projectId: string) => Promise<void>;
   hasPageAccess: (workspaceSlug: string, key: string) => boolean;
+  definirSoLeitura: (workspaceSlug: string, projectIds: string[]) => void;
 }
 
 /**
@@ -70,6 +71,8 @@ export class BaseUserPermissionStore implements IBaseUserPermissionStore {
   workspaceUserInfo: Record<string, IWorkspaceMemberMe> = {};
   projectUserInfo: Record<string, Record<string, TProjectMembership>> = {};
   workspaceProjectsPermissions: Record<string, IUserProjectsRole> = {};
+  /** Super Seg: quadros em que a pessoa só vê ou só comenta. "*" vale para todos. */
+  quadrosSoLeitura: Record<string, string[]> = {};
   // observables
 
   constructor(protected store: RootStore) {
@@ -79,8 +82,10 @@ export class BaseUserPermissionStore implements IBaseUserPermissionStore {
       workspaceUserInfo: observable,
       projectUserInfo: observable,
       workspaceProjectsPermissions: observable,
+      quadrosSoLeitura: observable,
       // computed
       // actions
+      definirSoLeitura: action,
       fetchUserWorkspaceInfo: action,
       leaveWorkspace: action,
       fetchUserProjectInfo: action,
@@ -89,6 +94,10 @@ export class BaseUserPermissionStore implements IBaseUserPermissionStore {
       leaveProject: action,
     });
   }
+
+  definirSoLeitura = (workspaceSlug: string, projectIds: string[]) => {
+    this.quadrosSoLeitura[workspaceSlug] = projectIds;
+  };
 
   // computed helpers
   /**
@@ -125,7 +134,9 @@ export class BaseUserPermissionStore implements IBaseUserPermissionStore {
     if (!projectRole) return undefined;
     const workspaceRole = this.workspaceUserInfo?.[workspaceSlug]?.role;
     if (workspaceRole === EUserWorkspaceRoles.ADMIN) return EUserPermissions.ADMIN;
-    else return projectRole;
+    const soLeitura = this.quadrosSoLeitura[workspaceSlug] ?? [];
+    if (soLeitura.includes("*") || soLeitura.includes(projectId)) return EUserPermissions.GUEST;
+    return projectRole;
   });
 
   /**

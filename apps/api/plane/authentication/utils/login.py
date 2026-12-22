@@ -28,5 +28,9 @@ def user_login(request, user, is_app=False, is_admin=False, is_space=False):
         "domain": base_host(request=request, is_app=is_app, is_admin=is_admin, is_space=is_space),
     }
     request.session["device_info"] = device_info
+    if not is_admin:
+        from plane.acesso.dois_fatores import contar_login
+
+        contar_login(user)
     request.session.save()
     return

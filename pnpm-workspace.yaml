@@ -150,6 +150,7 @@ catalog:
   "react-hook-form": "^7.84.0"
   "react-i18next": "16.6.6"
   "react-is": "^19.2.8"
+  "qrcode.react": "4.2.0"
   "react-markdown": "^10.1.0"
   "react-masonry-component": "^6.3.0"
   "react-pdf-html": "^2.1.2"

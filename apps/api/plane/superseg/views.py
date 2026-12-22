@@ -49,6 +49,8 @@ def _papel(request, slug, project_id):
 
 
 def _so_admin(request, slug, project_id):
+    if getattr(request, "_acesso_concedido", False):
+        return None
     if (_papel(request, slug, project_id) or 0) < ADMIN:
         return Response(
             {"error": "Só administradores do projeto podem alterar isso."}, status=status.HTTP_403_FORBIDDEN
@@ -297,6 +299,9 @@ def _parar(entrada):
 class TimeEntryView(Base):
     def get(self, request, slug, project_id, issue_id):
         qs = TimeEntry.objects.filter(issue_id=issue_id, project_id=project_id)
+        ctx = getattr(request, "_acesso_contexto", None)
+        if ctx and not ctx.pode("planilhas_horas"):
+            qs = qs.filter(user=request.user)
         total = sum(e.duration_seconds for e in qs if e.ended_at) + sum(
             int((timezone.now() - e.started_at).total_seconds()) for e in qs if not e.ended_at
         )

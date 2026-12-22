@@ -141,9 +141,13 @@ class DashboardView(BaseAPIView):
 
         # horas lançadas no período, por pessoa
         horas = defaultdict(int)
-        for nome, seg_, ini, fim_e in TimeEntry.objects.filter(
-            project_id__in=pids, started_at__gte=ini_dt, started_at__lte=fim_dt
-        ).values_list("user__display_name", "duration_seconds", "started_at", "ended_at"):
+        entradas = TimeEntry.objects.filter(project_id__in=pids, started_at__gte=ini_dt, started_at__lte=fim_dt)
+        ctx = getattr(request, "_acesso_contexto", None)
+        if ctx and not ctx.pode("planilhas_horas"):
+            entradas = entradas.filter(user=request.user)
+        for nome, seg_, ini, fim_e in entradas.values_list(
+            "user__display_name", "duration_seconds", "started_at", "ended_at"
+        ):
             horas[nome] += seg_ if fim_e else int((timezone.now() - ini).total_seconds())
 
         # tempo médio em cada etapa, pelas mudanças de etapa do período

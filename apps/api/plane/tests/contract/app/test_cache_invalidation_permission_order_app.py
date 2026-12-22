@@ -9,6 +9,9 @@ from unittest.mock import patch
 import pytest
 from rest_framework import status
 
+from plane.acesso import catalogo as C
+from plane.acesso.models import PermissaoFuncao
+from plane.acesso.servicos import garantir_funcoes
 from plane.db.models import Project, ProjectMember, WorkspaceMember
 from plane.tests.factories import WorkspaceFactory
 
@@ -39,6 +42,10 @@ class TestCacheInvalidationPermissionOrder:
     def test_denied_project_write_does_not_invalidate_cache(
         self, session_client, workspace, project, create_user, resource, payload
     ):
+        # Super Seg: a matriz deixa o Membro mexer em etapas e etiquetas; aqui as duas estão desligadas
+        membro = garantir_funcoes(workspace)[C.MEMBRO]
+        for chave in ("editar_status", "gerenciar_tags"):
+            PermissaoFuncao.objects.create(funcao=membro, chave=chave, valor="nao")
         # A workspace and project member: allowed into the project, but not an admin
         WorkspaceMember.objects.filter(workspace=workspace, member=create_user).update(role=15)
         ProjectMember.objects.filter(project=project, member=create_user).update(role=15)

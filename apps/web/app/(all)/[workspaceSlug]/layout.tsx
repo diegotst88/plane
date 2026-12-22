@@ -11,6 +11,7 @@ import { AppRailVisibilityProvider } from "@/lib/app-rail";
 import { ChatAlerts } from "@/components/chat/alerts";
 import { TeamAlerts } from "@/components/team/alerts";
 import { GlobalModals } from "@/components/common/modal/global";
+import { PortaoAcesso } from "@/components/superseg/acesso/portao";
 import { WorkspaceAuthWrapper } from "@/layouts/auth-layout/workspace-wrapper";
 import type { Route } from "./+types/layout";
 
@@ -19,16 +20,18 @@ export default function WorkspaceLayout(props: Route.ComponentProps) {
 
   return (
     <AuthenticationWrapper>
-      <WorkspaceAuthWrapper>
-        <AppRailVisibilityProvider>
-          <WorkspaceContentWrapper>
-            <GlobalModals workspaceSlug={workspaceSlug} />
-            <ChatAlerts workspaceSlug={workspaceSlug} />
-            <TeamAlerts workspaceSlug={workspaceSlug} />
-            <Outlet />
-          </WorkspaceContentWrapper>
-        </AppRailVisibilityProvider>
-      </WorkspaceAuthWrapper>
+      <PortaoAcesso ws={workspaceSlug}>
+        <WorkspaceAuthWrapper>
+          <AppRailVisibilityProvider>
+            <WorkspaceContentWrapper>
+              <GlobalModals workspaceSlug={workspaceSlug} />
+              <ChatAlerts workspaceSlug={workspaceSlug} />
+              <TeamAlerts workspaceSlug={workspaceSlug} />
+              <Outlet />
+            </WorkspaceContentWrapper>
+          </AppRailVisibilityProvider>
+        </WorkspaceAuthWrapper>
+      </PortaoAcesso>
     </AuthenticationWrapper>
   );
 }

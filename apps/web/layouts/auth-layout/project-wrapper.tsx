@@ -12,6 +12,7 @@ import useSWR from "swr";
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { GANTT_TIMELINE_TYPE } from "@plane/types";
 // components
+import { FaixaSoLeitura, PedirAcesso } from "@/components/superseg/acesso/pedir-acesso";
 import { ProjectAccessRestriction } from "@/components/auth-screens/project/project-access-restriction";
 import {
   PROJECT_DETAILS,
@@ -149,6 +150,7 @@ export const ProjectAuthWrapper = observer(function ProjectAuthWrapper(props: IP
   if (!isProjectLoading && hasPermissionToCurrentProject === false) {
     return (
       <ProjectAccessRestriction
+        pedirAcesso={<PedirAcesso ws={workspaceSlug} projectId={projectId} />}
         errorStatusCode={projectDetailsError?.status}
         isWorkspaceAdmin={isWorkspaceAdmin}
         handleJoinProject={handleJoinProject}
@@ -157,5 +159,10 @@ export const ProjectAuthWrapper = observer(function ProjectAuthWrapper(props: IP
     );
   }
 
-  return <>{children}</>;
+  return (
+    <>
+      <FaixaSoLeitura ws={workspaceSlug} projectId={projectId} />
+      {children}
+    </>
+  );
 });
