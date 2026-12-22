@@ -49,6 +49,8 @@ def _papel(request, slug, project_id):
 
 
 def _so_admin(request, slug, project_id):
+    if getattr(request, "_acesso_concedido", False):
+        return None
     if (_papel(request, slug, project_id) or 0) < ADMIN:
         return Response(
             {"error": "Só administradores do projeto podem alterar isso."}, status=status.HTTP_403_FORBIDDEN
