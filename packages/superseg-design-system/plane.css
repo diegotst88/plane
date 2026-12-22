@@ -82,6 +82,8 @@
     --txt-nav-selected: var(--brand-default);
     --txt-success-secondary: var(--green-800);
     --bg-backdrop: rgb(11 18 32 / 0.4);
+    --txt-on-color-disabled: var(--ss-text-on-disabled);
+    --txt-icon-on-color-disabled: var(--ss-text-on-disabled);
 
     @variant dark {
       --neutral-black: #10151f;
