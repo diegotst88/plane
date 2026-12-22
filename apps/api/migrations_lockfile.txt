@@ -8,4 +8,4 @@ db: 0130_team
 
 license: 0006_instance_is_current_version_deprecated
 
-superseg: 0002_caixa_de_entrada
+superseg: 0003_departamentos

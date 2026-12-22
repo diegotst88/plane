@@ -7,7 +7,7 @@ from django.db import transaction
 from django.db.models.signals import post_save, pre_save
 from django.dispatch import receiver
 
-from plane.db.models import Issue, State
+from plane.db.models import Issue, ProjectUserProperty, State
 
 
 def _ator():
@@ -51,3 +51,18 @@ def depois_de_salvar(sender, instance, created, **kwargs):
         return
     for ev, dados in eventos:
         transaction.on_commit(lambda ev=ev, dados=dados: automations.disparar_async(ev, instance.id, ator, dados))
+
+
+def _kanban(df):
+    df = dict(df or {})
+    df["layout"] = "kanban"
+    if not df.get("group_by"):
+        df["group_by"] = "state"
+    return df
+
+
+@receiver(pre_save, sender=ProjectUserProperty)
+def quadro_abre_em_kanban(sender, instance, **kwargs):
+    """Todo quadro abre na visualização de quadro (kanban) na primeira vez de cada pessoa."""
+    if instance._state.adding and not kwargs.get("raw"):
+        instance.display_filters = _kanban(instance.display_filters)
