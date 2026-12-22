@@ -9,6 +9,8 @@ from django.utils import timezone
 
 from plane.db.models import Issue, IssueActivity, IssueAssignee, IssueComment, State
 from plane.superseg.models import CommentAssignment, TimeEntry
+from plane.acesso import servicos
+from plane.acesso.models import Equipe, Funcao, PermissaoFuncao
 from plane.tests.contract.app.test_chat_app import client, make_issue, no_celery, team  # noqa: F401
 
 BASE = "/api/workspaces/equipe/team-feed/people/"
@@ -127,11 +129,28 @@ class TestTeamPeople:
         assert change(bia, bia, teams=["Financeiro"]).status_code == 403
         assert change(bia, bia, manager_id=str(caio.id)).status_code == 403
         done = change(ana, bia, teams=["Financeiro", " financeiro ", "Marketing"], manager_id=str(caio.id)).data
-        assert done["teams"] == ["financeiro", "Marketing"]
+        assert sorted(done["teams"], key=str.casefold) == ["financeiro", "Marketing"]
         assert done["manager_id"] == str(caio.id)
         # agora Caio é gerente da Bia
         assert change(caio, bia, title="Técnica 2").status_code == 200
         assert change(ana, bia, manager_id=str(bia.id)).status_code == 400
+
+    def test_teams_are_the_ones_that_grant_access(self, team, work):  # noqa: F811
+        ana, bia, caio = team["ana"], team["bia"], team["caio"]
+        change(ana, bia, teams=["Técnico"])
+        equipe = Equipe.objects.get(workspace=team["workspace"], name="Técnico")
+        assert list(equipe.membros.values_list("user_id", flat=True)) == [bia.id]
+        assert people(caio)[str(bia.id)]["teams"] == ["Técnico"]
+
+        # quem recebe a permissão de gerenciar equipes muda as equipes, e só elas
+        assert person(caio, bia)["can_manage_teams"] is False
+        contexto = servicos.contexto(caio, "equipe")
+        funcao = Funcao.objects.get(workspace=team["workspace"], key=contexto.funcao_key)
+        PermissaoFuncao.objects.create(funcao=funcao, chave="gerenciar_equipes", valor="sim")
+        assert person(caio, bia)["can_manage_teams"] is True
+        assert change(caio, bia, teams=[]).data["teams"] == []
+        assert change(caio, bia, teams=["Técnico"], title="x").status_code == 403
+        assert not equipe.membros.exists()
 
     def test_priorities(self, team, work):  # noqa: F811
         ids = [str(work["todo"].id), str(work["late"].id)]

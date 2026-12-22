@@ -94,6 +94,7 @@ export type TTeamPerson = TPersonBase & {
   email: string | null;
   can_edit: boolean;
   can_manage: boolean;
+  can_manage_teams: boolean;
   upcoming_time_off: TTimeOff[];
   tasks: Record<TTaskGroup, { count: number; items: TChatIssue[] }>;
   priorities: TChatIssue[];
