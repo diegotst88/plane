@@ -1,0 +1,18 @@
+{
+  "name": "@superseg/design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Super Seg Design System: tokens, themes and brand assets shared by Super Seg products",
+  "license": "AGPL-3.0",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./plane.css": "./plane.css",
+    "./brand/*": "./brand/*"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "catalog:"
+  }
+}

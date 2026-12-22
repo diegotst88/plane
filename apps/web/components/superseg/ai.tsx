@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { AiStarFourOutline } from "@makeplane/propel/icons";
 import { useState } from "react";
 import { mutate } from "swr";
 import { supersegService as api } from "./service";
@@ -48,7 +49,7 @@ export function AISection(props: Props) {
     }
   };
   return (
-    <Section title="Assistente (IA)" icon="✨" defaultOpen={false}>
+    <Section title="Assistente (IA)" icon={AiStarFourOutline} defaultOpen={false}>
       <div className="flex flex-wrap gap-2">
         {ACOES.map(([k, rotulo]) => (
           <Btn key={k} disabled={Boolean(carregando)} onClick={() => void pedir(k)}>

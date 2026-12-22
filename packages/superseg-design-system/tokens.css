@@ -1,0 +1,151 @@
+/*
+ * Super Seg Design System: tokens.
+ *
+ * Plain CSS custom properties, no framework needed. Any Super Seg product can import this file,
+ * set data-theme="light" or data-theme="dark" on <html>, and read the --ss-* variables.
+ * To change the brand, change the values here. Nothing else holds a brand colour.
+ *
+ * Blue #1A53A0 and green #289547 were sampled from the official logo (brand/superseg-logo.png).
+ */
+
+:root {
+  /* ---------- Brand (official) ---------- */
+  --ss-brand-blue: #1a53a0;
+  --ss-brand-green: #289547;
+
+  /* ---------- Typography ---------- */
+  --ss-font-sans:
+    "Geist Variable", "Geist", "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --ss-font-mono:
+    "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --ss-title-lg: 1.75rem; /* 28px / 600 */
+  --ss-title-md: 1.625rem; /* 26px / 600 */
+  --ss-title-sm: 1.5rem; /* 24px / 600 */
+  --ss-section-lg: 1.25rem; /* 20px / 600 */
+  --ss-section-sm: 1.125rem; /* 18px / 600 */
+  --ss-subtitle-lg: 1rem; /* 16px / 500 */
+  --ss-subtitle-sm: 0.9375rem; /* 15px / 500 */
+  --ss-text-md: 0.875rem; /* 14px / 400 or 500 */
+  --ss-text-sm: 0.8125rem; /* 13px / 400 or 500 */
+  --ss-text-xs: 0.75rem; /* 12px / 400 */
+  --ss-weight-regular: 400;
+  --ss-weight-medium: 500;
+  --ss-weight-semibold: 600;
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --ss-space-1: 0.25rem;
+  --ss-space-2: 0.5rem;
+  --ss-space-3: 0.75rem;
+  --ss-space-4: 1rem;
+  --ss-space-5: 1.25rem;
+  --ss-space-6: 1.5rem;
+  --ss-space-8: 2rem;
+
+  /* ---------- Radius ---------- */
+  --ss-radius-micro: 0.25rem; /* 4px: checkboxes and marks up to 20px only */
+  --ss-radius-sm: 0.375rem; /* 6px: buttons, inputs, chips */
+  --ss-radius-md: 0.5rem; /* 8px: cards, menus */
+  --ss-radius-lg: 0.625rem; /* 10px: modals, panels */
+
+  /* ---------- Motion ---------- */
+  --ss-duration-fast: 120ms;
+  --ss-duration-base: 150ms;
+  --ss-duration-slow: 200ms;
+  --ss-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Density: comfortable is the default ---------- */
+  --ss-row-height: 2.75rem; /* 44px */
+  --ss-row-padding: 0.75rem;
+  --ss-card-padding: 0.75rem;
+  --ss-card-gap: 0.5rem;
+  --ss-nav-item-padding: 0.25rem;
+}
+
+[data-density="compact"] {
+  --ss-row-height: 2.25rem; /* 36px */
+  --ss-row-padding: 0.375rem;
+  --ss-card-padding: 0.5rem;
+  --ss-card-gap: 0.375rem;
+  --ss-nav-item-padding: 0.125rem;
+}
+
+/* ---------- Light theme ---------- */
+:root,
+[data-theme*="light"] {
+  --ss-bg: #f5f7fa;
+  --ss-surface: #ffffff;
+  --ss-surface-raised: #ffffff;
+  --ss-surface-sunken: #f8fafc;
+  --ss-sidebar: #fafbfd;
+  --ss-text: #111827;
+  --ss-text-strong: #334155;
+  --ss-text-secondary: #64748b;
+  --ss-text-disabled: #94a3b8;
+  --ss-text-on-disabled: #75849b;
+  --ss-border: #e2e8f0;
+  --ss-border-strong: #cbd5e1;
+
+  --ss-primary: #1a53a0;
+  --ss-primary-hover: #154483;
+  --ss-primary-active: #113669;
+  --ss-primary-subtle: #e9f0fa;
+  --ss-primary-subtle-hover: #dbe6f6;
+  --ss-primary-text: #1a53a0;
+  --ss-on-primary: #ffffff;
+
+  --ss-success: #289547;
+  --ss-success-solid: #1f7d3a;
+  --ss-success-subtle: #e8f5ec;
+  --ss-success-text: #1c6e34;
+  --ss-focus-ring: #1a53a0;
+
+  /* Charts and meters */
+  --ss-data-primary: #1a53a0;
+  --ss-data-success: #289547;
+  --ss-data-warning: #d08413;
+  --ss-data-danger: #c5352b;
+  --ss-data-neutral: #94a3b8;
+
+  --ss-shadow-color: rgb(17 24 39 / 0.05);
+  --ss-shadow-color-strong: rgb(17 24 39 / 0.1);
+}
+
+/* ---------- Dark theme ---------- */
+[data-theme*="dark"] {
+  --ss-bg: #10151f;
+  --ss-surface: #18212f;
+  --ss-surface-raised: #18212f;
+  --ss-surface-sunken: #131a26;
+  --ss-sidebar: #0d121b;
+  --ss-text: #f1f5f9;
+  --ss-text-strong: #cbd5e1;
+  --ss-text-secondary: #94a3b8;
+  --ss-text-disabled: #64748b;
+  --ss-text-on-disabled: #7f8ea5;
+  --ss-border: #293548;
+  --ss-border-strong: #3d4d68;
+
+  --ss-primary: #2f6dc2;
+  --ss-primary-hover: #3672c6;
+  --ss-primary-active: #1f5aad;
+  --ss-primary-subtle: #1a2f4d;
+  --ss-primary-subtle-hover: #20395d;
+  --ss-primary-text: #86b4ee;
+  --ss-on-primary: #ffffff;
+
+  --ss-success: #43b566;
+  --ss-success-solid: #23813f;
+  --ss-success-subtle: #15301f;
+  --ss-success-text: #6fd08c;
+  --ss-focus-ring: #86b4ee;
+
+  --ss-data-primary: #5b93dc;
+  --ss-data-success: #43b566;
+  --ss-data-warning: #e0a03c;
+  --ss-data-danger: #e5645a;
+  --ss-data-neutral: #7f8ea5;
+
+  --ss-shadow-color: rgb(0 0 0 / 0.24);
+  --ss-shadow-color-strong: rgb(0 0 0 / 0.4);
+}

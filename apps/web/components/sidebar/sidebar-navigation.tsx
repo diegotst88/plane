@@ -17,9 +17,9 @@ export function SidebarNavItem(props: TSidebarNavItem) {
   return (
     <div
       className={cn(
-        "group relative flex w-full cursor-pointer items-center justify-between gap-1.5 rounded-md px-2 py-1 outline-none",
+        "group relative flex w-full cursor-pointer items-center justify-between gap-1.5 rounded-md px-2 py-(--ss-nav-item-padding) transition-colors outline-none",
         {
-          "!bg-layer-transparent-active text-primary": isActive,
+          "!bg-nav-selected text-nav-selected": isActive,
           "text-secondary hover:bg-layer-transparent-hover active:bg-layer-transparent-active": !isActive,
         },
         className

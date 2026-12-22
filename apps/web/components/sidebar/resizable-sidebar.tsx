@@ -174,12 +174,14 @@ export function ResizableSidebar({
     if (!isAnySidebarDropdownOpen && isCollapsed && isHoveringTrigger) {
       handlePeekLeave();
     }
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- runs only when the dropdown closes
   }, [isAnySidebarDropdownOpen]);
 
   useEffect(() => {
     if (!isAnyExtendedSidebarExpanded && isCollapsed && isHoveringTrigger) {
       handlePeekLeave();
     }
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- runs only when the extended sidebar closes
   }, [isAnyExtendedSidebarExpanded]);
 
   // Reset peek when sidebar is expanded
@@ -208,10 +210,10 @@ export function ResizableSidebar({
       <div
         id="main-sidebar"
         className={cn(
-          "z-20 h-full border-r border-subtle bg-surface-1",
-          !isResizing && "transition-all duration-300 ease-in-out",
+          "z-20 h-full border-r border-subtle bg-sidebar",
+          !isResizing && "transition-all duration-200",
           isCollapsed ? "w-0 translate-x-[-100%] opacity-0" : "translate-x-0 opacity-100",
-          isMobile && "absolute z-30",
+          isMobile ? "absolute z-30" : "max-md:absolute max-md:z-30",
           className
         )}
         style={{
@@ -227,7 +229,7 @@ export function ResizableSidebar({
       >
         <aside
           className={cn(
-            "group/sidebar relative flex h-full w-full flex-col overflow-hidden bg-surface-1",
+            "superseg-nav group/sidebar relative flex h-full w-full flex-col overflow-hidden bg-sidebar",
             isAnyExtendedSidebarExpanded && "rounded-none"
           )}
         >
@@ -258,8 +260,8 @@ export function ResizableSidebar({
       {/* Peek View */}
       <div
         className={cn(
-          "shadow-sm absolute left-0 z-20 h-full bg-surface-1",
-          !isResizing && "transition-all duration-300 ease-in-out",
+          "shadow-sm absolute left-0 z-20 h-full bg-sidebar",
+          !isResizing && "transition-all duration-200",
           isCollapsed && showPeek ? "translate-x-0 opacity-100" : "translate-x-[-100%] opacity-0",
           "pointer-events-none",
           isCollapsed && showPeek && "pointer-events-auto",
@@ -277,7 +279,7 @@ export function ResizableSidebar({
       >
         <aside
           className={cn(
-            "group/sidebar relative z-20 flex h-full w-full flex-col overflow-hidden bg-surface-1 pt-4",
+            "superseg-nav group/sidebar relative z-20 flex h-full w-full flex-col overflow-hidden bg-sidebar pt-4",
             "self-center rounded-md rounded-tl-none rounded-bl-none border-r border-subtle",
             isAnyExtendedSidebarExpanded && "rounded-none"
           )}
@@ -307,7 +309,7 @@ export function ResizableSidebar({
       </div>
 
       {/* Extended Sidebar */}
-      {extendedSidebar && extendedSidebar}
+      {extendedSidebar}
     </>
   );
 }

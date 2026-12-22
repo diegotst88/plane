@@ -16,7 +16,7 @@ import { useInbox } from "./use-inbox";
 function Contador({ n }: { n?: number }) {
   if (!n) return null;
   return (
-    <span className="ml-auto rounded-full bg-danger-primary px-1.5 text-caption-sm-semibold text-white">
+    <span className="ml-auto rounded-full bg-danger-primary px-1.5 text-caption-sm-semibold text-on-color">
       {n > 99 ? "99+" : n}
     </span>
   );

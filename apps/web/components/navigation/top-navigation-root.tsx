@@ -50,7 +50,7 @@ export const TopNavigationRoot = observer(function TopNavigationRoot() {
   return (
     <div
       className={cn(
-        "desktop-header z-27 flex min-h-10 w-full items-center gap-2 bg-canvas px-3.5 transition-all duration-300 md:gap-0",
+        "desktop-header z-27 flex min-h-10 w-full items-center gap-2 bg-canvas px-3.5 transition-all duration-200 md:gap-0",
         {
           "px-2": !showLabel,
         }

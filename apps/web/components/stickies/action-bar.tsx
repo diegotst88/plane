@@ -69,7 +69,7 @@ export const StickyActionBar = observer(function StickyActionBar() {
       className="sticky-action-bar__item flex flex-col overflow-hidden rounded-full border-2 border-accent-strong/10 bg-surface-2 p-[2px]"
     >
       <div
-        className={`flex origin-bottom flex-col gap-2 transition-all duration-300 ease-in-out ${isExpanded ? "mb-2 scale-y-100 opacity-100 " : "h-0 scale-y-0 opacity-0"}`}
+        className={`flex origin-bottom flex-col gap-2 transition-all duration-200 ease-in-out ${isExpanded ? "mb-2 scale-y-100 opacity-100 " : "h-0 scale-y-0 opacity-0"}`}
       >
         <Tooltip label="Todos os Stickies" side="left">
           <button
@@ -117,7 +117,7 @@ export const StickyActionBar = observer(function StickyActionBar() {
       </div>
 
       <button
-        className={`btn btn--icon shadow-sm flex h-10 w-10 items-center justify-center rounded-full bg-surface-1 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}
+        className={`btn btn--icon shadow-sm flex h-10 w-10 items-center justify-center rounded-full bg-surface-1 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
         onClick={() => setIsExpanded(!isExpanded)}
       >
         {isExpanded ? (
@@ -130,7 +130,7 @@ export const StickyActionBar = observer(function StickyActionBar() {
       <div
         className={cn(
           "absolute right-0 bottom-16 z-[20]",
-          "transform transition-all duration-300 ease-in-out",
+          "transform transition-all duration-200 ease-in-out",
           newSticky || showRecentSticky ? "min-h-[300px] translate-y-[0%]" : "h-0 translate-y-[100%]"
         )}
       >

@@ -1,0 +1,40 @@
+/**
+ * Copyright (c) 2023-present Plane Software, Inc. and contributors
+ * SPDX-License-Identifier: AGPL-3.0-only
+ * See the LICENSE file for details.
+ */
+
+import * as React from "react";
+
+/** Official symbol, 87x96. Source: packages/superseg-design-system/brand/superseg-symbol.png */
+const SYMBOL_SRC =
+  "data:image/webp;base64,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";
+
+export type SuperSegSymbolProps = Omit<React.ComponentPropsWithoutRef<"img">, "src">;
+
+/** Super Seg symbol. Decorative by default; pass `alt` when it stands alone. */
+export function SuperSegSymbol({ alt = "", ...props }: SuperSegSymbolProps) {
+  return <img src={SYMBOL_SRC} alt={alt} width={87} height={96} draggable={false} {...props} />;
+}
+
+export type SuperSegLockupProps = {
+  /** Symbol height in px; the name scales with it. */
+  height?: number;
+  className?: string;
+};
+
+/** Symbol plus company name. The name follows the text color, so it works on light and dark surfaces. */
+export function SuperSegLockup({ height = 28, className = "" }: SuperSegLockupProps) {
+  return (
+    <span className={`inline-flex items-center gap-2 text-primary ${className}`}>
+      <SuperSegSymbol className="w-auto shrink-0" style={{ height }} />
+      {/* i18n-ignore: company name */}
+      <span
+        className="font-semibold tracking-tight whitespace-nowrap"
+        style={{ fontSize: height * 0.62, lineHeight: 1 }}
+      >
+        Super Seg
+      </span>
+    </span>
+  );
+}

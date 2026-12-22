@@ -19,6 +19,10 @@ import { ThemeSwitch } from "@/components/core/theme/theme-switch";
 import { SettingsControlItem } from "@/components/settings/control-item";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
+// local imports
+import { MAIN_THEMES, ThemeCards } from "./theme-cards";
+
+const OTHER_THEME_OPTIONS = THEME_OPTIONS.filter((option) => !MAIN_THEMES.some((theme) => theme === option.value));
 
 export const ThemeSwitcher = observer(function ThemeSwitcher(props: {
   option: {
@@ -61,19 +65,17 @@ export const ThemeSwitcher = observer(function ThemeSwitcher(props: {
 
         const updatePromise = updateUserTheme({ theme: themeOption.value });
         setPromiseToast(updatePromise, {
-          loading: "Updating theme...",
+          loading: "Atualizando tema...",
           success: {
             title: "Tema atualizado",
-            message: () => "Reloading to apply changes...",
+            message: () => "Sua preferência foi salva.",
           },
           error: {
             title: "Erro!",
-            message: () => "Failed to update theme. Please try again.",
+            message: () => "Não foi possível salvar o tema. Tente de novo.",
           },
         });
-        // Wait for the promise to resolve, then reload after showing toast
         await updatePromise;
-        window.location.reload();
       } catch (error) {
         console.error("Error updating theme:", error);
       }
@@ -89,8 +91,22 @@ export const ThemeSwitcher = observer(function ThemeSwitcher(props: {
         title={t(props.option.title)}
         description={t(props.option.description)}
         control={
+          <ThemeCards
+            value={currentTheme?.value}
+            onChange={(theme) => {
+              const themeOption = THEME_OPTIONS.find((option) => option.value === theme);
+              if (themeOption) void handleThemeChange(themeOption);
+            }}
+          />
+        }
+      />
+      <SettingsControlItem
+        title="Outros temas"
+        description="Alto contraste para melhorar a leitura, ou um tema com as suas cores."
+        control={
           <ThemeSwitch
-            value={currentTheme}
+            options={OTHER_THEME_OPTIONS}
+            value={OTHER_THEME_OPTIONS.find((option) => option.value === currentTheme?.value) ?? null}
             onChange={(themeOption) => {
               void handleThemeChange(themeOption);
             }}

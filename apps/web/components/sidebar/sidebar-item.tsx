@@ -56,10 +56,10 @@ interface AppSidebarButtonItemProps {
 const styles = {
   base: "group flex flex-col gap-0.5 items-center justify-center text-tertiary",
   icon: "flex items-center justify-center gap-2 size-8 rounded-md text-tertiary",
-  iconActive: "bg-layer-transparent-selected text-secondary !text-icon-primary",
+  iconActive: "bg-nav-selected !text-nav-selected",
   iconInactive: "group-hover:text-icon-secondary group-hover:bg-layer-transparent-hover !text-icon-tertiary",
   label: "text-caption-sm-medium",
-  labelActive: "text-secondary",
+  labelActive: "text-nav-selected",
   labelInactive: "group-hover:text-secondary text-tertiary",
 } as const;
 

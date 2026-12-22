@@ -8,7 +8,7 @@
 
 import { useState } from "react";
 import { observer } from "mobx-react";
-import { CloseOutline } from "@makeplane/propel/icons";
+import { CloseOutline, TickOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import { cn } from "@plane/utils";
 // components
@@ -85,7 +85,7 @@ export const PeopleDialog = observer(function PeopleDialog(props: Props) {
       role="dialog"
       aria-modal="true"
       aria-label={TITLES[mode]}
-      className="fixed inset-0 z-30 grid place-items-center bg-black/40 p-4"
+      className="fixed inset-0 z-30 grid place-items-center bg-backdrop p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
       onKeyDown={(e) => e.key === "Escape" && onClose()}
     >
@@ -145,7 +145,7 @@ export const PeopleDialog = observer(function PeopleDialog(props: Props) {
                   >
                     <ButtonAvatars showTooltip userIds={p.id} size="sm" />
                     <span className="flex-1 truncate">{p.name}</span>
-                    {selected && <span className="text-accent-primary">✓</span>}
+                    {selected && <TickOutline className="size-4 text-accent-primary" />}
                   </button>
                 );
               })}

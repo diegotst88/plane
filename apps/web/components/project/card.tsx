@@ -246,7 +246,7 @@ export const ProjectCard = observer(function ProjectCard(props: Props) {
           }
         }}
         data-prevent-progress={!isMemberOfProject || isArchived}
-        className="group/project-card flex w-full flex-col justify-between overflow-hidden rounded-lg border border-subtle-1 bg-layer-2 transition-all duration-300 hover:border-strong hover:shadow-raised-200"
+        className="group/project-card flex w-full flex-col justify-between overflow-hidden rounded-lg border border-subtle-1 bg-layer-2 transition-all duration-200 hover:border-strong hover:shadow-raised-200"
       >
         <ContextMenu parentRef={projectCardRef} items={MENU_ITEMS} />
         <div className="relative h-[108px] w-full rounded-t">
@@ -255,8 +255,6 @@ export const ProjectCard = observer(function ProjectCard(props: Props) {
             alt={project.name}
             className="absolute top-0 left-0 h-full w-full rounded-t"
           />
-          {/* fades the cover into the card surface below it */}
-          <div className="absolute inset-0 rounded-t bg-[linear-gradient(180deg,var(--background-color-layer-transparent-selected)_40%,var(--background-color-layer-2)_100%)]" />
           <div className="absolute top-3 left-3 grid size-9 place-items-center rounded-md bg-layer-3">
             <Logo logo={project.logo_props} size={20} />
           </div>

@@ -138,7 +138,7 @@ export const WorkspaceInvitationsListItem = observer(function WorkspaceInvitatio
         }}
         onSubmit={handleRemoveInvitation}
       />
-      <div className="group flex h-full w-full items-center justify-between rounded px-3 py-4 hover:bg-layer-transparent-hover">
+      <div className="group flex h-full w-full items-center justify-between rounded-sm px-3 py-4 hover:bg-layer-transparent-hover">
         <div className="flex items-center gap-x-4 gap-y-2">
           <Avatar
             size="lg"

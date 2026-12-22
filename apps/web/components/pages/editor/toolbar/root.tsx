@@ -42,7 +42,7 @@ export const PageEditorToolbarRoot = observer(function PageEditorToolbarRoot(pro
     <>
       <div
         id="page-toolbar-container"
-        className={cn("max-h-[52px] overflow-hidden transition-all duration-300 ease-linear", {
+        className={cn("max-h-[52px] overflow-hidden transition-all duration-200 ease-linear", {
           "border-b border-subtle": !shouldHideToolbar,
           "max-h-0": shouldHideToolbar,
         })}

@@ -63,20 +63,20 @@ export function SetPasswordRoot({ onPasswordChange, onConfirmPasswordChange, dis
 
   const chevronIconClasses = useMemo(
     () =>
-      `w-4 h-4 text-placeholder transition-transform duration-300 ease-in-out ${isExpanded ? "rotate-180" : "rotate-0"}`,
+      `w-4 h-4 text-placeholder transition-transform duration-200 ease-in-out ${isExpanded ? "rotate-180" : "rotate-0"}`,
     [isExpanded]
   );
 
   const expandedContentClasses = useMemo(
     () =>
-      `flex flex-col gap-4 transition-all duration-300 ease-in-out overflow-hidden px-3 ${
+      `flex flex-col gap-4 transition-all duration-200 ease-in-out overflow-hidden px-3 ${
         isExpanded ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
       }`,
     [isExpanded]
   );
 
   return (
-    <div className={`flex flex-col overflow-hidden rounded-lg bg-surface-2 transition-all duration-300 ease-in-out`}>
+    <div className={`flex flex-col overflow-hidden rounded-lg bg-surface-2 transition-all duration-200 ease-in-out`}>
       <button
         type="button"
         className={cn(
@@ -100,7 +100,7 @@ export function SetPasswordRoot({ onPasswordChange, onConfirmPasswordChange, dis
 
       <div className={expandedContentClasses}>
         {/* Password input */}
-        <div className="flex transform flex-col gap-2 pt-1 transition-all duration-300 ease-in-out">
+        <div className="flex transform flex-col gap-2 pt-1 transition-all duration-200 ease-in-out">
           <PasswordInput
             id="password"
             label="Senha"
@@ -114,7 +114,7 @@ export function SetPasswordRoot({ onPasswordChange, onConfirmPasswordChange, dis
 
         <div className="flex flex-col gap-2 pb-2">
           {/* Confirm password input */}
-          <div className="transform transition-all delay-100 duration-300 ease-in-out">
+          <div className="transform transition-all delay-100 duration-200 ease-in-out">
             <PasswordInput
               id="confirm-password"
               label="Confirmar senha"

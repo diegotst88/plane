@@ -54,7 +54,7 @@ export const SpreadsheetHeader = observer(function SpreadsheetHeader(props: Prop
       <tr>
         {/* Single header column containing both identifier and workitem */}
         <th
-          className="group/list-header relative left-0 z-[15] h-11 min-w-60 border-r-[0.5px] border-b-[0.5px] border-subtle bg-layer-1 text-body-xs-medium nth-last-2:border-r-0 md:sticky"
+          className="group/list-header relative left-0 z-[15] h-(--ss-row-height) min-w-60 border-r-[0.5px] border-b-[0.5px] border-subtle bg-layer-1 text-body-xs-medium nth-last-2:border-r-0 md:sticky"
           tabIndex={-1}
         >
           <div className="flex h-full w-full items-center gap-2 px-page-x">
@@ -92,7 +92,7 @@ export const SpreadsheetHeader = observer(function SpreadsheetHeader(props: Prop
         ))}
 
         {/* Config column header, pinned to the right edge */}
-        <th className="right-0 z-15 h-11 w-12 min-w-12 border-b-[0.5px] border-l-[0.5px] border-subtle bg-layer-1 shadow-direction-left md:sticky">
+        <th className="right-0 z-15 h-(--ss-row-height) w-12 min-w-12 border-b-[0.5px] border-l-[0.5px] border-subtle bg-layer-1 shadow-direction-left md:sticky">
           <div className="flex size-full items-center justify-center">
             {handleDisplayPropertiesUpdate && (
               <SpreadsheetColumnsToggle

@@ -34,7 +34,7 @@ export const WorkspaceSettingsSidebarHeader = observer(function WorkspaceSetting
   if (!currentWorkspaceRole) return null;
 
   return (
-    <div className="sticky top-0 z-[1] shrink-0 bg-surface-1 pb-1.5">
+    <div className="sticky top-0 z-[1] shrink-0 bg-sidebar pb-1.5">
       <div className="flex items-center gap-2 py-3 pr-5 pl-4 text-body-md-medium">
         <IconButton
           variant="tertiary"

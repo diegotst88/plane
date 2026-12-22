@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@makeplane/propel": "catalog:",
+    "@superseg/design-system": "workspace:*",
     "@tailwindcss/postcss": "catalog:",
     "postcss": "catalog:"
   },

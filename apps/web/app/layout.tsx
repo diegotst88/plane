@@ -4,10 +4,12 @@
  * See the LICENSE file for details.
  */
 
+import { useEffect } from "react";
 import { Outlet, redirect } from "react-router";
 // plane imports
 import { cn } from "@plane/utils";
 // local
+import { restoreDensity } from "@/lib/density";
 import { ensureTrailingSlash } from "./compat/next/helper";
 import { AppProvider } from "./provider";
 import type { Route } from "./+types/layout";
@@ -26,6 +28,9 @@ export const clientMiddleware: Route.ClientMiddlewareFunction[] = [trailingSlash
 // layer, and app chrome live here instead of root.tsx so they stay out of the SPA-mode
 // server build — see the note in app/root.tsx.
 export default function AppShellLayout() {
+  // Browser extensions can make React rebuild <html>, which drops what the inline script had set.
+  useEffect(restoreDensity, []);
+
   return (
     <AppProvider>
       <div className={cn("relative flex h-screen w-full flex-col overflow-hidden bg-canvas", "desktop-app-container")}>

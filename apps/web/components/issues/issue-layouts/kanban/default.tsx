@@ -72,7 +72,7 @@ export interface IKanBan {
   handleOnDrop: (source: GroupDropLocation, destination: GroupDropLocation) => Promise<void>;
   showEmptyGroup?: boolean;
   subGroupIndex?: number;
-  /** In swimlanes, the last visible band closes the column panels with rounded bottom corners. */
+  /** In swimlanes, the last visible band closes the column panels with rounded-sm bottom corners. */
   isLastSubGroup?: boolean;
   isEpic?: boolean;
 }

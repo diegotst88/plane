@@ -34,7 +34,7 @@ export const SpreadsheetDueDateColumn = observer(function SpreadsheetDueDateColu
   const stateDetails = getStateById(issue.state_id);
 
   return (
-    <div className="h-11 border-b-[0.5px] border-subtle">
+    <div className="h-(--ss-row-height) border-b-[0.5px] border-subtle">
       <DateSelect
         value={getDate(issue.target_date) ?? null}
         minDate={getDate(issue.start_date)}

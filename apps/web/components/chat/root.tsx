@@ -8,6 +8,7 @@ import { useState } from "react";
 import { observer } from "mobx-react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { AddOutline, HashOutline, LockOutline } from "@makeplane/propel/icons";
+import { BellIcon } from "@/components/superseg/inbox/icons";
 import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { cn } from "@plane/utils";
 // components
@@ -149,7 +150,8 @@ export const ChatRoot = observer(function ChatRoot() {
             onClick={async () => setPermission(await Notification.requestPermission())}
             className="mt-4 w-full rounded-md border border-subtle px-2 py-2 text-left text-12 text-secondary hover:bg-layer-1"
           >
-            🔔 Ativar avisos no computador quando alguém falar com você
+            <BellIcon className="mr-1 inline size-3.5 align-text-bottom" />
+            Ativar avisos no computador quando alguém falar com você
           </button>
         )}
       </aside>

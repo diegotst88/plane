@@ -18,7 +18,7 @@ export function SettingsControlItem(props: Props) {
   const { control, description, title } = props;
 
   return (
-    <Field.Root className="flex w-full flex-col items-start gap-4 py-3 md:flex-row md:items-center md:justify-between md:gap-8">
+    <Field.Root className="flex w-full flex-col items-start gap-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
       <div className="flex min-w-0 flex-col gap-1">
         <Field.Label
           nativeLabel={false}

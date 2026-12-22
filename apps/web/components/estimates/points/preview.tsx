@@ -72,7 +72,7 @@ export const EstimatePointItemPreview = observer(function EstimatePointItemPrevi
         <div className="group relative my-1 flex min-w-0 items-center justify-between gap-2 rounded-lg border border-subtle-1 bg-layer-2 px-3 py-2 text-primary hover:bg-layer-2-hover">
           <span
             aria-hidden="true"
-            className="absolute top-1/2 -left-1.5 z-10 hidden -translate-y-1/2 cursor-grab items-center justify-center rounded border border-subtle-1 bg-layer-2 py-0.5 text-secondary transition-colors group-focus-within:flex group-hover:flex hover:bg-layer-2-hover hover:text-primary"
+            className="absolute top-1/2 -left-1.5 z-10 hidden -translate-y-1/2 cursor-grab items-center justify-center rounded-sm border border-subtle-1 bg-layer-2 py-0.5 text-secondary transition-colors group-focus-within:flex group-hover:flex hover:bg-layer-2-hover hover:text-primary"
           >
             <DragDropOutline className="size-3" />
           </span>

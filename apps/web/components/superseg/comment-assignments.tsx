@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { ChatOutline } from "@makeplane/propel/icons";
 import { observer } from "mobx-react";
 import { cn } from "@plane/utils";
 import useSWR from "swr";
@@ -46,7 +47,8 @@ export const AssignCommentButton = observer(function AssignCommentButton(props: 
       {atual ? (
         <>
           <span className={atual.resolved_at ? "text-success-primary" : "text-accent-primary"}>
-            {atual.resolved_at ? "✓ Resolvido" : "➜ Atribuído a"} {getUserDetails(atual.assignee)?.display_name}
+            {atual.resolved_at ? "Resolvido, atribuído a" : "Atribuído a"}{" "}
+            {getUserDetails(atual.assignee)?.display_name}
           </span>
           {(atual.assignee === currentUser?.id || !disabled) && (
             <Btn variant="ghost" onClick={() => void resolver()}>
@@ -82,7 +84,7 @@ export function MyAssignedComments({ workspaceSlug }: { workspaceSlug: string })
   );
   if (!data?.length) return null;
   return (
-    <Section title={`Comentários atribuídos a você (${data.length})`} icon="💬">
+    <Section title={`Comentários atribuídos a você (${data.length})`} icon={ChatOutline}>
       <ul className="space-y-2">
         {data.map((c) => (
           <li key={c.id} className="flex items-start gap-2 text-body-xs-regular">

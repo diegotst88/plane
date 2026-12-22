@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { PropertiesOutline } from "@makeplane/propel/icons";
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
@@ -96,7 +97,7 @@ export const CustomFieldInput = observer(function CustomFieldInput(props: InputP
                 className="rounded-full border px-2 py-0.5 text-caption-sm-medium"
                 style={{
                   borderColor: o.color || "#8892a6",
-                  background: on ? o.color || "#3f76ff" : "transparent",
+                  background: on ? o.color || "var(--ss-data-primary)" : "transparent",
                   color: on ? "#fff" : undefined,
                 }}
               >
@@ -191,7 +192,7 @@ export function valorLegivel(field: TCustomField, value: unknown, nomeUsuario?: 
     case "money":
       return fmtMoeda(value);
     case "checkbox":
-      return value ? "✓ " + field.name : "";
+      return value ? field.name : "";
     case "select":
       return field.options.find((o) => o.id === value)?.name ?? "";
     case "multi_select":
@@ -232,7 +233,7 @@ export const CustomFieldsSection = observer(function CustomFieldsSection(props: 
   return (
     <Section
       title="Dados da OS"
-      icon="🗂️"
+      icon={PropertiesOutline}
       extra={
         <span className="text-caption-sm-regular text-tertiary">
           {preenchidos}/{fields.length}

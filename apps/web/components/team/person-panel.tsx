@@ -285,7 +285,7 @@ const Overview = observer(function Overview(props: OverviewProps) {
             className="relative flex w-full items-center gap-2 overflow-hidden rounded-md px-2 py-1.5 text-left text-13 hover:bg-layer-1"
           >
             <span
-              className="absolute inset-y-0.5 right-0 rounded-md bg-[#22a06b]/15"
+              className="absolute inset-y-0.5 right-0 rounded-md bg-(--ss-data-success)/15"
               style={{ width: `${percent}%` }}
             />
             <span className="relative flex min-w-0 flex-1 items-center gap-2">

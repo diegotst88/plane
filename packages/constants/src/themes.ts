@@ -25,9 +25,9 @@ export const THEME_OPTIONS: I_THEME_OPTION[] = [
     i18n_label: "System preference",
     type: "light",
     icon: {
-      border: "#DEE2E6",
-      color1: "#FAFAFA",
-      color2: "#3F76FF",
+      border: "#CBD5E1",
+      color1: "#FFFFFF",
+      color2: "#1A53A0",
     },
   },
   {
@@ -36,9 +36,9 @@ export const THEME_OPTIONS: I_THEME_OPTION[] = [
     i18n_label: "Light",
     type: "light",
     icon: {
-      border: "#DEE2E6",
-      color1: "#FAFAFA",
-      color2: "#3F76FF",
+      border: "#CBD5E1",
+      color1: "#FFFFFF",
+      color2: "#1A53A0",
     },
   },
   {
@@ -47,9 +47,9 @@ export const THEME_OPTIONS: I_THEME_OPTION[] = [
     i18n_label: "Dark",
     type: "dark",
     icon: {
-      border: "#2E3234",
-      color1: "#191B1B",
-      color2: "#3C85D9",
+      border: "#293548",
+      color1: "#18212F",
+      color2: "#2F6DC2",
     },
   },
   {
@@ -60,7 +60,7 @@ export const THEME_OPTIONS: I_THEME_OPTION[] = [
     icon: {
       border: "#000000",
       color1: "#FFFFFF",
-      color2: "#3F76FF",
+      color2: "#1A53A0",
     },
   },
   {
@@ -71,7 +71,7 @@ export const THEME_OPTIONS: I_THEME_OPTION[] = [
     icon: {
       border: "#FFFFFF",
       color1: "#030303",
-      color2: "#3A8BE9",
+      color2: "#2F6DC2",
     },
   },
   {

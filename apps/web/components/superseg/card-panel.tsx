@@ -42,7 +42,7 @@ export function SupersegCardPanel(props: Props) {
       {!disabled && (
         <div className="flex justify-end">
           <Btn variant="ghost" onClick={() => void salvarModelo()}>
-            💾 Salvar este card como modelo
+            Salvar este card como modelo
           </Btn>
         </div>
       )}

@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { RepeatOutline } from "@makeplane/propel/icons";
 import { useEffect, useState } from "react";
 import { cn } from "@plane/utils";
 import useSWR from "swr";
@@ -50,7 +51,7 @@ export function RecurrenceSection(props: Props) {
   return (
     <Section
       title="Repetir este card"
-      icon="🔁"
+      icon={RepeatOutline}
       defaultOpen={Boolean(data)}
       extra={data && <span className="text-caption-sm-regular text-accent-primary">Ativa</span>}
     >
@@ -105,7 +106,7 @@ export function RecurrenceSection(props: Props) {
                     weekdays: on ? (form.weekdays ?? []).filter((x) => x !== i) : [...(form.weekdays ?? []), i],
                   })
                 }
-                className={`rounded-md px-2 py-1 text-caption-sm-medium ${on ? "bg-accent-primary text-white" : "bg-layer-2 text-secondary"}`}
+                className={`rounded-md px-2 py-1 text-caption-sm-medium ${on ? "bg-accent-primary text-on-color" : "bg-layer-2 text-secondary"}`}
               >
                 {d}
               </button>

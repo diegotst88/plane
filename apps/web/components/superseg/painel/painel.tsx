@@ -83,7 +83,10 @@ function Barras({
           <div className="h-3 flex-1 overflow-hidden rounded-sm bg-layer-2">
             <div
               className="h-full rounded-sm"
-              style={{ width: `${Math.max(2, (valor(l) / max) * 100)}%`, background: l.cor || "#3f76ff" }}
+              style={{
+                width: `${Math.max(2, (valor(l) / max) * 100)}%`,
+                background: l.cor || "var(--ss-data-primary)",
+              }}
             />
           </div>
           <span className="w-28 shrink-0 text-right font-medium text-primary">{rotulo(l)}</span>
@@ -182,11 +185,19 @@ export const SupersegPainel = observer(function SupersegPainel() {
             <Cartao titulo="Números do período" largo>
               <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                 <Kpi rotulo="OS em aberto" valor={String(k.abertas)} />
-                <Kpi rotulo="Atrasadas" valor={String(k.atrasadas)} cor={k.atrasadas ? "#dc2626" : undefined} />
+                <Kpi
+                  rotulo="Atrasadas"
+                  valor={String(k.atrasadas)}
+                  cor={k.atrasadas ? "var(--ss-data-danger)" : undefined}
+                />
                 <Kpi rotulo="Criadas no período" valor={String(k.criadas_periodo)} />
-                <Kpi rotulo="Concluídas no período" valor={String(k.concluidas_periodo)} cor="#16a34a" />
+                <Kpi rotulo="Concluídas no período" valor={String(k.concluidas_periodo)} cor="var(--ss-data-success)" />
                 <Kpi rotulo="Valor em aberto" valor={fmtMoeda(k.valor_aberto)} />
-                <Kpi rotulo="Valor concluído no período" valor={fmtMoeda(k.valor_concluido_periodo)} cor="#16a34a" />
+                <Kpi
+                  rotulo="Valor concluído no período"
+                  valor={fmtMoeda(k.valor_concluido_periodo)}
+                  cor="var(--ss-data-success)"
+                />
                 <Kpi rotulo="Horas lançadas" valor={`${k.horas_periodo.toLocaleString("pt-BR")} h`} />
               </div>
             </Cartao>
@@ -216,11 +227,11 @@ export const SupersegPainel = observer(function SupersegPainel() {
                   >
                     <div className="flex h-32 w-full items-end justify-center gap-0.5">
                       <div
-                        className="w-1/2 rounded-t-sm bg-[#3f76ff]"
+                        className="w-1/2 rounded-t-sm bg-(--ss-data-primary)"
                         style={{ height: `${(s.criadas / maxSemana) * 100}%` }}
                       />
                       <div
-                        className="w-1/2 rounded-t-sm bg-[#16a34a]"
+                        className="w-1/2 rounded-t-sm bg-(--ss-data-success)"
                         style={{ height: `${(s.concluidas / maxSemana) * 100}%` }}
                       />
                     </div>
@@ -232,11 +243,11 @@ export const SupersegPainel = observer(function SupersegPainel() {
               </div>
               <div className="mt-2 flex gap-4 text-caption-sm-regular text-tertiary">
                 <span>
-                  <span className="mr-1 inline-block size-2 rounded-full bg-[#3f76ff]" />
+                  <span className="mr-1 inline-block size-2 rounded-full bg-(--ss-data-primary)" />
                   Criadas
                 </span>
                 <span>
-                  <span className="mr-1 inline-block size-2 rounded-full bg-[#16a34a]" />
+                  <span className="mr-1 inline-block size-2 rounded-full bg-(--ss-data-success)" />
                   Concluídas
                 </span>
               </div>
@@ -262,14 +273,14 @@ export const SupersegPainel = observer(function SupersegPainel() {
                   </ul>
                   {data.atrasadas_por_responsavel.length > 0 && (
                     <Barras
-                      linhas={data.atrasadas_por_responsavel.map((r) => ({ ...r, cor: "#dc2626" }))}
+                      linhas={data.atrasadas_por_responsavel.map((r) => ({ ...r, cor: "var(--ss-data-danger)" }))}
                       valor={(l) => l.qtd}
                       rotulo={(l) => `${l.qtd} atrasada(s)`}
                     />
                   )}
                 </>
               ) : (
-                <p className="text-body-xs-regular text-success-primary">Nada atrasado. 👏</p>
+                <p className="text-body-xs-regular text-success-primary">Nada atrasado.</p>
               )}
             </Cartao>
           )}

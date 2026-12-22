@@ -47,7 +47,10 @@ export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWr
   });
 
   useEffect(() => {
-    if (windowSize[0] < 768 && !sidebarCollapsed) toggleSidebar();
+    if (windowSize[0] >= 768) return;
+    // One frame later, because on mount ResizableSidebar still reports the previous state and would reopen the menu.
+    const frame = requestAnimationFrame(() => toggleSidebar(true));
+    return () => cancelAnimationFrame(frame);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [windowSize]);
 
@@ -83,7 +86,7 @@ export const SidebarWrapper = observer(function SidebarWrapper(props: TSidebarWr
           </ScrollArea>
         </div>
         {/* Help Section */}
-        <div className="flex h-12 items-center justify-between border-t border-subtle bg-surface-1 p-3">
+        <div className="flex h-12 items-center justify-between border-t border-subtle bg-sidebar p-3">
           <WorkspaceEditionBadge />
           {/* TODO: To be checked if we need this */}
           {/* <div className="flex items-center gap-2">

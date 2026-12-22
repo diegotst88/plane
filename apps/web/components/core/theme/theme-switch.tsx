@@ -11,6 +11,7 @@ import { THEME_OPTIONS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 
 type Props = {
+  options?: I_THEME_OPTION[];
   value: I_THEME_OPTION | null;
   onChange: (value: I_THEME_OPTION) => void;
 };
@@ -42,7 +43,7 @@ function ThemeOptionIcon({ option }: { option: I_THEME_OPTION }) {
 }
 
 export function ThemeSwitch(props: Props) {
-  const { value, onChange } = props;
+  const { options = THEME_OPTIONS, value, onChange } = props;
   // translation
   const { t } = useTranslation();
 
@@ -53,11 +54,11 @@ export function ThemeSwitch(props: Props) {
       width="fit"
       value={value?.value ?? null}
       onValueChange={(themeValue) => {
-        const themeOption = THEME_OPTIONS.find((option) => option.value === themeValue);
+        const themeOption = options.find((option) => option.value === themeValue);
         if (themeOption) onChange(themeOption);
       }}
       icon={value ? <ThemeOptionIcon option={value} /> : undefined}
-      options={THEME_OPTIONS.map((option) => ({
+      options={options.map((option) => ({
         value: option.value,
         label: t(option.key),
         icon: <ThemeOptionIcon option={option} />,

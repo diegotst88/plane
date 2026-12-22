@@ -47,7 +47,7 @@ export const SpreadsheetModuleColumn = observer(function SpreadsheetModuleColumn
   );
 
   return (
-    <div className="h-11 border-b-[0.5px] border-subtle">
+    <div className="h-(--ss-row-height) border-b-[0.5px] border-subtle">
       <ModuleSelect
         multiple
         projectId={issue?.project_id ?? undefined}

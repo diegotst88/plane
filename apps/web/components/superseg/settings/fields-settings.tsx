@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { CloseOutline } from "@makeplane/propel/icons";
 import { useState } from "react";
 import { cn } from "@plane/utils";
 import { useCustomFields } from "../custom-fields";
@@ -58,7 +59,7 @@ function OpcoesEditor({ value, onChange }: { value: TOption[]; onChange: (v: TOp
             />
             {o.name}
             <button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))}>
-              ✕
+              <CloseOutline className="size-3.5" aria-label="Remover" />
             </button>
           </span>
         ))}
