@@ -106,7 +106,7 @@ export function EditarAvisos({
   return (
     <div className="text-xs flex w-80 flex-col gap-1 rounded-md border border-subtle bg-surface-1 p-2 text-left">
       <label className="flex items-center justify-between gap-2 whitespace-nowrap">
-        Cobrar atrasadas a cada
+        Lembrar atrasadas a cada
         <span>
           <input
             type="number"
@@ -135,7 +135,9 @@ export function EditarAvisos({
           min
         </span>
       </label>
-      <span className="text-placeholder">Rotina com 0 avisa só uma vez em cada horário.</span>
+      <span className="text-placeholder">
+        Atrasadas: só pelo aviso do computador. Rotina com 0 avisa só uma vez em cada horário.
+      </span>
       <div className="flex justify-end gap-2">
         <button type="button" onClick={() => setAberto(false)} className="px-2 py-0.5 opacity-70">
           Cancelar
