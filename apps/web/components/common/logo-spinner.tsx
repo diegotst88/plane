@@ -4,19 +4,13 @@
  * See the LICENSE file for details.
  */
 
-import { useTheme } from "next-themes";
-// assets
-import LogoSpinnerDark from "@/app/assets/images/logo-spinner-dark.gif?url";
-import LogoSpinnerLight from "@/app/assets/images/logo-spinner-light.gif?url";
+// The asset is imported directly: app/root.tsx renders this and must not pull in the component packages.
+import superSegSymbol from "@/app/assets/images/superseg-symbol.webp?url";
 
 export function LogoSpinner() {
-  const { resolvedTheme } = useTheme();
-
-  const logoSrc = resolvedTheme === "dark" ? LogoSpinnerDark : LogoSpinnerLight;
-
   return (
     <div className="flex items-center justify-center">
-      <img src={logoSrc} alt="logo" className="h-6 w-auto object-contain sm:h-11" />
+      <img src={superSegSymbol} alt="logo" className="h-8 w-auto animate-pulse object-contain sm:h-11" />
     </div>
   );
 }

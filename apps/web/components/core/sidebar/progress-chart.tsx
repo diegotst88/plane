@@ -32,8 +32,8 @@ function ProgressChart({ distribution, totalIssues, className = "", plotTitle = 
           {
             key: "current",
             label: `${plotTitle} atual`,
-            strokeColor: "#3F76FF",
-            fill: "#3F76FF33",
+            strokeColor: "var(--ss-data-primary)",
+            fill: "color-mix(in srgb, var(--ss-data-primary) 20%, transparent)",
             fillOpacity: 1,
             showDot: true,
             smoothCurves: true,
@@ -43,8 +43,8 @@ function ProgressChart({ distribution, totalIssues, className = "", plotTitle = 
           {
             key: "ideal",
             label: `${plotTitle} ideal`,
-            strokeColor: "#A9BBD0",
-            fill: "#A9BBD0",
+            strokeColor: "var(--ss-data-neutral)",
+            fill: "var(--ss-data-neutral)",
             fillOpacity: 0,
             showDot: true,
             smoothCurves: true,

@@ -6,6 +6,8 @@
 
 import { observer } from "mobx-react";
 import useSWR from "swr";
+import { CheckSquareOutline, ClockOutline, TimeTrackingOutline } from "@makeplane/propel/icons";
+import { cn } from "@plane/utils";
 import { useMember } from "@/hooks/store/use-member";
 import { useCustomFields, valorLegivel } from "./custom-fields";
 import { supersegService as api } from "./service";
@@ -75,18 +77,24 @@ export const SupersegCardBadges = observer(function SupersegCardBadges(props: Pr
       {(p || t || h?.due_time) && (
         <div className="flex flex-wrap items-center gap-2 text-caption-sm-medium">
           {p && (
-            <span className={p[0] === p[1] ? "text-success-primary" : "text-secondary"} title="Checklist">
-              ☑ {p[0]}/{p[1]}
+            <span
+              className={cn(
+                "inline-flex items-center gap-1",
+                p[0] === p[1] ? "text-success-primary" : "text-secondary"
+              )}
+              title="Checklist"
+            >
+              <CheckSquareOutline className="size-3.5" aria-hidden /> {p[0]}/{p[1]}
             </span>
           )}
           {h?.due_time && (
-            <span className="text-secondary" title="Hora do prazo">
-              🕑 {h.due_time.slice(0, 5)}
+            <span className="inline-flex items-center gap-1 text-secondary" title="Hora do prazo">
+              <ClockOutline className="size-3.5" aria-hidden /> {h.due_time.slice(0, 5)}
             </span>
           )}
           {t ? (
-            <span className="text-secondary" title="Tempo registrado">
-              ⏱ {fmtDuracao(t)}
+            <span className="inline-flex items-center gap-1 text-secondary" title="Tempo registrado">
+              <TimeTrackingOutline className="size-3.5" aria-hidden /> {fmtDuracao(t)}
             </span>
           ) : null}
         </div>

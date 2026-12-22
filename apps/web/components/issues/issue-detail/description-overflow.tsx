@@ -74,7 +74,7 @@ export function DescriptionOverflow(props: Props) {
         id={containerId}
         className={cn("relative", {
           "overflow-hidden": !isMeasured || (isOverflowing && (!isExpanded || isTransitioning)),
-          "transition-[height] duration-300 ease-in-out motion-reduce:transition-none": isOverflowing,
+          "transition-[height] duration-200 ease-in-out motion-reduce:transition-none": isOverflowing,
         })}
         style={style}
         onFocus={() => {

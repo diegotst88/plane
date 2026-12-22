@@ -8,7 +8,7 @@ import { useState } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { Avatar } from "@makeplane/propel/components/avatar";
 import { Popover, PopoverContent, PopoverTrigger } from "@makeplane/propel/components/popover";
-import { CloseOutline } from "@makeplane/propel/icons";
+import { CloseOutline, TickOutline } from "@makeplane/propel/icons";
 import { Breadcrumbs } from "@plane/blocks/breadcrumb";
 import { WORKSPACE_SETTINGS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
@@ -158,7 +158,7 @@ export function Opcao({ titulo, descricao, onClick, marcada, perigo, disabled, i
         <span className="block truncate">{titulo}</span>
         {descricao && <span className="block text-caption-sm-regular text-tertiary">{descricao}</span>}
       </span>
-      {marcada && <span className="text-accent-primary">✓</span>}
+      {marcada && <TickOutline className="size-4 shrink-0 text-accent-primary" />}
     </button>
   );
 }

@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { TickOutline } from "@makeplane/propel/icons";
 import { useState } from "react";
 import type { ReactElement } from "react";
 import { observer } from "mobx-react";
@@ -54,7 +55,7 @@ export const SupersegInboxPage = observer(function SupersegInboxPage() {
         <h1 className="text-h4-semibold text-primary">Caixa de entrada</h1>
         {aba !== "feitos" && itens.length > 0 && (
           <Btn variant="ghost" onClick={() => void limparTudo()}>
-            ✓ Resolver tudo
+            <TickOutline className="size-3.5" /> Resolver tudo
           </Btn>
         )}
       </div>
@@ -72,7 +73,7 @@ export const SupersegInboxPage = observer(function SupersegInboxPage() {
             {icone}
             {rotulo}
             {n ? (
-              <span className="rounded-full bg-danger-primary px-1.5 text-caption-sm-semibold text-white">{n}</span>
+              <span className="rounded-full bg-danger-primary px-1.5 text-caption-sm-semibold text-on-color">{n}</span>
             ) : null}
           </button>
         ))}

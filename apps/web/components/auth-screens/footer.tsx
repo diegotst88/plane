@@ -4,44 +4,22 @@
  * See the LICENSE file for details.
  */
 
-import React from "react";
-import { AccentureLogo, DolbyLogo, SonyLogo, ZerodhaLogo } from "@plane/blocks/icons";
-import { useTranslation } from "@plane/i18n";
+const PLANE_SOURCE_URL = "https://github.com/makeplane/plane";
 
-const BRAND_LOGOS: {
-  id: string;
-  icon: React.ReactNode;
-}[] = [
-  {
-    id: "zerodha",
-    icon: <ZerodhaLogo className="h-7 w-24 text-[#387ED1]" />,
-  },
-  {
-    id: "sony",
-    icon: <SonyLogo className="h-7 w-16 dark:text-on-color" />,
-  },
-  {
-    id: "dolby",
-    icon: <DolbyLogo className="h-7 w-16 dark:text-on-color" />,
-  },
-  {
-    id: "accenture",
-    icon: <AccentureLogo className="h-7 w-24 dark:text-on-color" />,
-  },
-];
-
+/** Credit to the original software, as its license asks. Keep it when changing the login screen. */
 export function AuthFooter() {
-  const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center gap-6">
-      <span className="text-body-xs-regular whitespace-nowrap text-tertiary">{t("ui.auth.join_teams")}</span>
-      <div className="flex w-full flex-wrap items-center justify-center gap-x-10 gap-y-4">
-        {BRAND_LOGOS.map((brand) => (
-          <div className="flex h-7 flex-1 items-center justify-center" key={brand.id}>
-            {brand.icon}
-          </div>
-        ))}
-      </div>
-    </div>
+    <p className="text-center text-caption-md-regular text-tertiary">
+      Baseado no{" "}
+      <a
+        href={PLANE_SOURCE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline underline-offset-2 transition-colors hover:text-primary"
+      >
+        Plane
+      </a>
+      , software livre sob a licença AGPL-3.0
+    </p>
   );
 }

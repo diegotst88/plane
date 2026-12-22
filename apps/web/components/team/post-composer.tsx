@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
-import { AddOutline, CloseOutline, ImageOutline } from "@makeplane/propel/icons";
+import { AddOutline, BarOutline, CloseOutline, ImageOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import { EFileAssetType } from "@plane/types";
 // components
@@ -114,7 +114,7 @@ export const PostComposer = observer(function PostComposer({ workspaceSlug, onPu
               setPoll(poll ? null : { options: [newOption(), newOption()], multiple: false, closesAt: "" })
             }
           >
-            📊 Enquete
+            <BarOutline className="size-4" /> Enquete
           </button>
         </>
       }

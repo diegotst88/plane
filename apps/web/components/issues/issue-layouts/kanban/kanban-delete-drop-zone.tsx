@@ -58,7 +58,7 @@ export const KanbanDeleteDropZone = observer(function KanbanDeleteDropZone({ onR
           isDragging ? `opacity-100` : `opacity-0`
         } flex w-full items-center justify-center rounded-sm border-2 border-danger-strong/20 bg-surface-1 px-3 py-5 text-caption-sm-medium text-danger-primary italic ${
           isDragOverDelete ? "bg-danger-primary blur-2xl" : ""
-        } transition duration-300`}
+        } transition duration-200`}
       >
         Solte aqui para excluir o item de trabalho.
       </div>

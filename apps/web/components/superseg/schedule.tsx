@@ -4,6 +4,8 @@
  * See the LICENSE file for details.
  */
 
+import { BellIcon } from "./inbox/icons";
+import { ClockOutline, CloseOutline, TickCircleOutline } from "@makeplane/propel/icons";
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { cn } from "@plane/utils";
@@ -81,7 +83,7 @@ export const ScheduleSection = observer(function ScheduleSection(props: Props) {
   return (
     <Section
       title="Horários, estimativa e lembretes"
-      icon="⏰"
+      icon={ClockOutline}
       defaultOpen={Boolean(sched?.due_time || sched?.estimate_minutes || lembretes?.length)}
     >
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -138,7 +140,9 @@ export const ScheduleSection = observer(function ScheduleSection(props: Props) {
         <ul className="mb-2 space-y-1">
           {(lembretes ?? []).map((l) => (
             <li key={l.id} className="flex items-center gap-2 text-body-xs-regular">
-              <span>{l.sent_at ? "✅" : "🔔"}</span>
+              <span className={l.sent_at ? "text-success-primary" : "text-tertiary"}>
+                {l.sent_at ? <TickCircleOutline className="size-3.5" /> : <BellIcon className="size-3.5" />}
+              </span>
               <span className="text-primary">{fmtDataHora(l.remind_at)}</span>
               <span className="text-tertiary">{getUserDetails(l.user)?.display_name}</span>
               {l.note && <span className="truncate text-secondary">· {l.note}</span>}
@@ -147,7 +151,7 @@ export const ScheduleSection = observer(function ScheduleSection(props: Props) {
                 className="ml-auto"
                 onClick={() => void api.deleteReminder(workspaceSlug, projectId, l.id).then(() => mutLemb())}
               >
-                ✕
+                <CloseOutline className="size-3.5" aria-label="Remover" />
               </Btn>
             </li>
           ))}

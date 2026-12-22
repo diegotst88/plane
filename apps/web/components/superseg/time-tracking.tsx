@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { CloseOutline, TimeInStateOutline, TimeTrackingOutline } from "@makeplane/propel/icons";
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { cn } from "@plane/utils";
@@ -78,7 +79,7 @@ export const TimeTrackingSection = observer(function TimeTrackingSection(props: 
   return (
     <Section
       title="Controle de tempo"
-      icon="⏱️"
+      icon={TimeTrackingOutline}
       defaultOpen={Boolean(data?.entries.length)}
       extra={
         <>
@@ -107,7 +108,10 @@ export const TimeTrackingSection = observer(function TimeTrackingSection(props: 
           <div className="h-1.5 overflow-hidden rounded-full bg-layer-3">
             <div
               className="h-full"
-              style={{ width: `${pct}%`, background: total > estimado ? "#dc2626" : "#3f76ff" }}
+              style={{
+                width: `${pct}%`,
+                background: total > estimado ? "var(--ss-data-danger)" : "var(--ss-data-primary)",
+              }}
             />
           </div>
         </div>
@@ -123,7 +127,7 @@ export const TimeTrackingSection = observer(function TimeTrackingSection(props: 
             <span className="flex-1 truncate text-tertiary">{e.note}</span>
             {e.user === currentUser?.id && e.ended_at && (
               <Btn variant="danger" onClick={() => void api.deleteTime(workspaceSlug, projectId, e.id).then(atualizar)}>
-                ✕
+                <CloseOutline className="size-3.5" aria-label="Remover" />
               </Btn>
             )}
           </li>
@@ -160,7 +164,7 @@ export function TimeInStatusSection(props: Props) {
   if (!data?.length) return null;
   const max = Math.max(...data.map((d) => d.seconds), 1);
   return (
-    <Section title="Tempo em cada etapa" icon="📊" defaultOpen={false}>
+    <Section title="Tempo em cada etapa" icon={TimeInStateOutline} defaultOpen={false}>
       <ul className="space-y-1.5">
         {data.map((d) => (
           <li key={d.state_id} className="flex items-center gap-2 text-body-xs-regular">

@@ -128,7 +128,7 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
 
   const peekOverviewIssueClassName = cn(
     !embedIssue
-      ? "absolute z-[25] flex flex-col overflow-hidden rounded-sm border border-subtle bg-surface-1 transition-all duration-300"
+      ? "absolute z-[25] flex flex-col overflow-hidden rounded-sm border border-subtle bg-surface-1 transition-all duration-200"
       : `h-full w-full`,
     !embedIssue && {
       "top-0 right-0 bottom-0 w-full border-0 border-l md:w-[50%]": peekMode === "side-peek",
@@ -145,7 +145,7 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
     <div className="w-full text-body-sm-regular">
       {/* Modal mode dims the page behind the peek; a press on it closes the peek like any outside click. */}
       {issueId && !embedIssue && peekMode === "modal" && (
-        <div aria-hidden className="absolute inset-0 z-[25] bg-backdrop transition-opacity duration-300" />
+        <div aria-hidden className="absolute inset-0 z-[25] bg-backdrop transition-opacity duration-200" />
       )}
       {issueId && (
         <div

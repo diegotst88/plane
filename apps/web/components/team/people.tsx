@@ -31,7 +31,7 @@ type Props = {
 export const OnlineDot = ({ online }: { online: boolean }) => (
   <span
     className={cn("inline-block size-2 flex-shrink-0 rounded-full border", {
-      "border-transparent bg-[#22a06b]": online,
+      "border-transparent bg-(--ss-data-success)": online,
       "border-strong bg-transparent": !online,
     })}
   />

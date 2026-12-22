@@ -63,7 +63,7 @@ export const AdminSidebar = observer(function AdminSidebar() {
         id="admin-sidebar"
         aria-label="Administrador da instância"
         className={cn(
-          "fixed inset-y-0 left-0 z-30 flex h-full w-72 shrink-0 flex-col border-r border-subtle bg-surface-1 transition-[width,transform] duration-300 motion-reduce:transition-none md:relative md:translate-x-0",
+          "superseg-nav fixed inset-y-0 left-0 z-30 flex h-full w-72 shrink-0 flex-col border-r border-subtle bg-sidebar transition-[width,transform] duration-200 motion-reduce:transition-none md:relative md:translate-x-0",
           {
             "-translate-x-full max-md:invisible md:w-17.5": isSidebarCollapsed,
             "translate-x-0": !isSidebarCollapsed,

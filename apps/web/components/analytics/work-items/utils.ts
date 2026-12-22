@@ -26,14 +26,14 @@ export const generateBarColor = (
   if (params.x_axis === ChartXAxisProperty.PRIORITY) {
     color =
       value === "urgent"
-        ? "#ef4444"
+        ? "var(--priority-urgent)"
         : value === "high"
-          ? "#f97316"
+          ? "var(--priority-high)"
           : value === "medium"
-            ? "#eab308"
+            ? "var(--priority-medium)"
             : value === "low"
-              ? "#22c55e"
-              : "#ced4da";
+              ? "var(--priority-low)"
+              : "var(--priority-none)";
   }
 
   // State

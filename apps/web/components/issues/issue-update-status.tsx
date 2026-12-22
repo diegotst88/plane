@@ -20,7 +20,7 @@ export const NameDescriptionUpdateStatus = observer(function NameDescriptionUpda
   return (
     <>
       <div
-        className={`flex items-center gap-x-2 transition-all duration-300 ${
+        className={`flex items-center gap-x-2 transition-all duration-200 ${
           isSubmitting === "saved" ? "fade-out" : "fade-in"
         }`}
       >

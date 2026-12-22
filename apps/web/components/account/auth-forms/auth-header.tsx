@@ -8,6 +8,7 @@ import { observer } from "mobx-react";
 import useSWR from "swr";
 import { validate as uuidValidate } from "uuid";
 import { WorkspaceAvatar } from "@makeplane/propel/components/workspace-avatar";
+import { SuperSegSymbol } from "@plane/blocks/icons";
 import { useTranslation } from "@plane/i18n";
 import type { IWorkspaceMemberInvitation } from "@plane/types";
 import { getFileURL, SLUG_REGEX } from "@plane/utils";
@@ -92,10 +93,7 @@ export const AuthHeader = observer(function AuthHeader(props: TAuthHeader) {
             {workspace.name}
           </div>
         ),
-        subHeader:
-          mode == EAuthModes.SIGN_UP
-            ? t("auth.sign_up.header.label")
-            : t("auth.sign_in.header.label"),
+        subHeader: mode == EAuthModes.SIGN_UP ? t("auth.sign_up.header.label") : t("auth.sign_in.header.label"),
       };
     }
 
@@ -128,8 +126,9 @@ type TAuthHeaderBase = {
 export function AuthHeaderBase(props: TAuthHeaderBase) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-h4-semibold text-primary">{props.header}</span>
-      <span className="text-h4-semibold text-placeholder">{props.subHeader}</span>
+      <SuperSegSymbol className="mb-4 h-11 w-auto self-start" />
+      <h1 className="text-h3-semibold text-primary">{props.header}</h1>
+      <p className="text-body-sm-regular text-tertiary">{props.subHeader}</p>
     </div>
   );
 }

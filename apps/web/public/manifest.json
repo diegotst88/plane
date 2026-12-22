@@ -1,6 +1,6 @@
 {
-  "name": "Plane",
-  "short_name": "Plane",
+  "name": "Super Seg | Gestão de projetos",
+  "short_name": "Super Seg",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
@@ -19,8 +19,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#FFFFFF",
-  "background_color": "#FFFFFF",
+  "theme_color": "#F5F7FA",
+  "background_color": "#F5F7FA",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait"

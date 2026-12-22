@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { TickOutline } from "@makeplane/propel/icons";
 import { useState } from "react";
 import Link from "next/link";
 import { cn } from "@plane/utils";
@@ -71,7 +72,7 @@ export function InboxItem({ workspaceSlug, item, resolvido, compacto, onMudou }:
   return (
     <div className={cn("rounded-lg border border-subtle bg-surface-1 p-3", { "opacity-70": resolvido })}>
       <div className="flex items-start gap-3">
-        <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-primary text-body-xs-semibold text-white">
+        <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-primary text-body-xs-semibold text-on-color">
           {(item.autor || "?").slice(0, 1).toUpperCase()}
         </div>
         <div className="min-w-0 flex-1">
@@ -107,7 +108,7 @@ export function InboxItem({ workspaceSlug, item, resolvido, compacto, onMudou }:
                     Responder
                   </Btn>
                   <Btn onClick={() => void marcar(true)}>
-                    {item.motivo === "resposta" ? "✓ Marcar como lida" : "✓ Resolvido"}
+                    <TickOutline className="size-3.5" /> {item.motivo === "resposta" ? "Marcar como lida" : "Resolvido"}
                   </Btn>
                 </>
               )}

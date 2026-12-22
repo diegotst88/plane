@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { CheckSquareOutline, CloseOutline, MoreHorizontalOutline } from "@makeplane/propel/icons";
 import { useEffect, useState } from "react";
 import { observer } from "mobx-react";
 import { cn } from "@plane/utils";
@@ -22,7 +23,7 @@ function Barra({ feitos, total }: { feitos: number; total: number }) {
       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-layer-3">
         <div
           className="h-full rounded-full transition-all"
-          style={{ width: `${pct}%`, background: pct === 100 ? "#16a34a" : "#3f76ff" }}
+          style={{ width: `${pct}%`, background: pct === 100 ? "var(--ss-data-success)" : "var(--ss-data-primary)" }}
         />
       </div>
       <span className="w-16 text-right text-caption-sm-regular text-tertiary">
@@ -82,14 +83,14 @@ const Item = observer(function Item(props: Props & { item: TChecklistItem; reloa
         {!disabled && (
           <span className="hidden gap-1 group-hover:flex">
             <Btn variant="ghost" title="Responsável e data" onClick={() => setAberto(!aberto)}>
-              ⋯
+              <MoreHorizontalOutline className="size-3.5" aria-label="Opções do item" />
             </Btn>
             <Btn
               variant="danger"
               title="Apagar item"
               onClick={() => void api.deleteItem(workspaceSlug, projectId, item.id).then(reload).catch(erro)}
             >
-              ✕
+              <CloseOutline className="size-3.5" aria-label="Remover" />
             </Btn>
           </span>
         )}
@@ -230,7 +231,7 @@ export function ChecklistsSection(props: Props) {
   return (
     <Section
       title="Checklists"
-      icon="☑️"
+      icon={CheckSquareOutline}
       defaultOpen={Boolean(data?.length)}
       extra={
         <>

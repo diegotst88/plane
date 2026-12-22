@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { CloseOutline, TickOutline } from "@makeplane/propel/icons";
 import { useState } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
@@ -384,7 +385,7 @@ function Editor({
           </select>
           <Condicao ctx={ctx} c={c} set={(n) => setConds(conds.map((x, j) => (j === i ? n : x)))} />
           <Btn variant="danger" onClick={() => setConds(conds.filter((_, j) => j !== i))}>
-            ✕
+            <CloseOutline className="size-3.5" aria-label="Remover" />
           </Btn>
         </div>
       ))}
@@ -408,7 +409,7 @@ function Editor({
           <Acao ctx={ctx} a={a} set={(n) => setAcoes(acoes.map((x, j) => (j === i ? n : x)))} />
           {acoes.length > 1 && (
             <Btn variant="danger" onClick={() => setAcoes(acoes.filter((_, j) => j !== i))}>
-              ✕
+              <CloseOutline className="size-3.5" aria-label="Remover" />
             </Btn>
           )}
         </div>
@@ -437,7 +438,11 @@ function Historico({ ctx, id }: { ctx: Ctx; id: string }) {
         <li key={r.id} className="flex gap-2">
           <span className="w-28 text-tertiary">{fmtDataHora(r.created_at)}</span>
           <span className={r.status === "ok" ? "text-success-primary" : "text-danger-primary"}>
-            {r.status === "ok" ? "✓" : "✕"}
+            {r.status === "ok" ? (
+              <TickOutline className="size-3.5" aria-label="Funcionou" />
+            ) : (
+              <CloseOutline className="size-3.5" aria-label="Falhou" />
+            )}
           </span>
           <span className="truncate text-secondary">{r.message}</span>
         </li>

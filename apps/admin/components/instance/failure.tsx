@@ -28,7 +28,9 @@ export const InstanceFailureView = observer(function InstanceFailureView() {
         <div className="relative flex w-full max-w-[22.5rem] flex-col gap-6">
           <div className="relative flex flex-col items-center justify-center space-y-4">
             <img src={instanceImage} alt="Ilustração de falha da instância" />
-            <h3 className="text-center text-h4-medium text-on-color">Não foi possível carregar os detalhes da instância.</h3>
+            <h3 className="text-center text-h4-medium text-primary">
+              Não foi possível carregar os detalhes da instância.
+            </h3>
             <p className="text-center text-body-sm-medium">
               Não foi possível carregar os detalhes da instância. Não se preocupe, pode ser só um problema de conexão.
             </p>

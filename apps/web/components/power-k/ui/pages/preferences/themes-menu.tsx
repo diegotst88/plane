@@ -34,7 +34,7 @@ export const PowerKPreferencesThemesMenu = observer(function PowerKPreferencesTh
   return (
     <Command.Group>
       {THEME_OPTIONS.map((theme) => (
-        <PowerKModalCommandItem key={theme.value} onSelect={() => onSelect(theme.value)} label={t(theme.i18n_label)} />
+        <PowerKModalCommandItem key={theme.value} onSelect={() => onSelect(theme.value)} label={t(theme.key)} />
       ))}
     </Command.Group>
   );

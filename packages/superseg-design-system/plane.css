@@ -1,0 +1,299 @@
+/*
+ * Bridge between the Super Seg tokens and the ones Plane's components read (@makeplane/propel).
+ * Import it after "@makeplane/propel/styles". Components keep using their usual classes
+ * (bg-surface-1, text-primary, bg-accent-primary...) and pick up the Super Seg look from here.
+ *
+ * Propel derives its semantic tokens from colour ramps (--neutral-*, --brand-*). We change the ramps
+ * and touch a semantic token only where its meaning changes. Custom themes and high contrast keep
+ * working: a custom theme writes the ramps inline on <html>, which wins over this file.
+ */
+@import "./tokens.css";
+
+@layer base {
+  :root,
+  :host {
+    /* ---------- Neutrals ---------- */
+    --neutral-white: #ffffff;
+    --neutral-100: #fafbfd;
+    --neutral-200: #f8fafc;
+    --neutral-300: #f5f7fa;
+    --neutral-400: #edf1f6;
+    --neutral-500: #e2e8f0;
+    --neutral-600: #cbd5e1;
+    --neutral-700: #b3c0d0;
+    --neutral-800: #94a3b8;
+    --neutral-900: #64748b;
+    --neutral-1000: #64748b;
+    --neutral-1100: #334155;
+    --neutral-1200: #111827;
+    --neutral-black: #0b1220;
+
+    /* ---------- Brand blue ---------- */
+    --brand-50: #f5f9fd;
+    --brand-100: #eff4fb;
+    --brand-200: #e9f0fa;
+    --brand-300: #dbe6f6;
+    --brand-400: #c0d4ee;
+    --brand-500: #94b6e0;
+    --brand-600: #5e8ecb;
+    --brand-700: #2f69b5;
+    --brand-800: #1a53a0;
+    --brand-900: #154483;
+    --brand-1000: #113669;
+    --brand-1100: #0d284e;
+    --brand-1200: #091b36;
+    --brand-default: #1a53a0;
+
+    /* Information uses the brand blue, so there is a single blue on screen. */
+    --blue-50: #f5f9fd;
+    --blue-100: #eff4fb;
+    --blue-200: #dbe6f6;
+    --blue-300: #c0d4ee;
+    --blue-400: #94b6e0;
+    --blue-500: #5e8ecb;
+    --blue-600: #2f69b5;
+    --blue-700: #1a53a0;
+    --blue-800: #184b91;
+    --blue-900: #154483;
+    --blue-1000: #113669;
+    --blue-1100: #0d284e;
+    --blue-1200: #091b36;
+
+    /* ---------- Brand green ---------- */
+    --green-50: #f3faf5;
+    --green-100: #e8f5ec;
+    --green-200: #cfead7;
+    --green-300: #a6d8b5;
+    --green-400: #77c08c;
+    --green-500: #4baa67;
+    --green-600: #349e53;
+    --green-700: #289547;
+    --green-800: #1f7d3a;
+    --green-900: #1c6e34;
+    --green-1000: #165729;
+    --green-1100: #103d1d;
+    --green-1200: #0a2612;
+    --state-green: #289547;
+
+    /* ---------- Meanings that differ from propel ---------- */
+    --bg-canvas: var(--neutral-300);
+    --bg-sidebar: var(--neutral-100);
+    --bg-nav-selected: var(--brand-200);
+    --txt-nav-selected: var(--brand-default);
+    --txt-success-secondary: var(--green-800);
+    --bg-backdrop: rgb(11 18 32 / 0.4);
+    --txt-on-color-disabled: var(--ss-text-on-disabled);
+    --txt-icon-on-color-disabled: var(--ss-text-on-disabled);
+
+    @variant dark {
+      --neutral-black: #10151f;
+      --neutral-100: #18212f;
+      --neutral-200: #1d2737;
+      --neutral-300: #222d3f;
+      --neutral-400: #293548;
+      --neutral-500: #324058;
+      --neutral-600: #3d4d68;
+      --neutral-700: #4c5d7a;
+      --neutral-800: #64748b;
+      --neutral-900: #94a3b8;
+      --neutral-1000: #94a3b8;
+      --neutral-1100: #cbd5e1;
+      --neutral-1200: #f1f5f9;
+      --neutral-white: #ffffff;
+
+      --brand-50: #131e2f;
+      --brand-100: #16263d;
+      --brand-200: #1a2f4d;
+      --brand-300: #20395d;
+      --brand-400: #28497a;
+      --brand-500: #2f6dc2;
+      --brand-600: #5b93dc;
+      --brand-700: #86b4ee;
+      --brand-800: #a3c6f3;
+      --brand-900: #c5dbf8;
+      --brand-1000: #dce9fb;
+      --brand-1100: #edf4fd;
+      --brand-1200: #f7faff;
+      --brand-default: #2f6dc2;
+
+      --blue-50: #1a2f4d;
+      --blue-100: #20395d;
+      --blue-200: #28497a;
+      --blue-300: #2b5a9f;
+      --blue-400: #2f6dc2;
+      --blue-500: #5b93dc;
+      --blue-600: #86b4ee;
+      --blue-700: #86b4ee;
+      --blue-800: #a3c6f3;
+      --blue-900: #c5dbf8;
+      --blue-1000: #dce9fb;
+      --blue-1100: #edf4fd;
+      --blue-1200: #f7faff;
+
+      --green-50: #12251a;
+      --green-100: #15301f;
+      --green-200: #1c4a2c;
+      --green-300: #23663a;
+      --green-400: #289547;
+      --green-500: #23813f;
+      --green-600: #57c178;
+      --green-700: #6fd08c;
+      --green-800: #8fdba6;
+      --green-900: #b3e8c2;
+      --green-1000: #d0f1da;
+      --green-1100: #e8f8ed;
+      --green-1200: #f4fbf6;
+      --state-green: #43b566;
+
+      --bg-canvas: var(--neutral-black);
+      --bg-sidebar: #0d121b;
+      --txt-nav-selected: var(--brand-700);
+
+      /* White text sits on the solid blue in every state, so hover stays dark enough to read. */
+      --bg-accent-primary-hover: #3672c6;
+      --bg-accent-primary-active: #1f5aad;
+      --bg-danger-primary: var(--red-400);
+      --bg-danger-primary-hover: oklch(0.56 0.19 28.7);
+      --bg-danger-primary-active: var(--red-300);
+      --bg-danger-primary-selected: var(--red-400);
+      --txt-accent-primary: var(--brand-700);
+      --txt-accent-secondary: var(--brand-700);
+      --txt-icon-accent-primary: var(--brand-700);
+      --txt-link-primary-hover: var(--brand-800);
+      --border-accent-strong: var(--brand-600);
+      --bg-backdrop: rgb(4 7 13 / 0.64);
+    }
+  }
+
+  /* Light only: the page colour is too close to the sunken one to show a hover. */
+  [data-theme="light"] {
+    --bg-layer-1-hover: var(--neutral-400);
+    --bg-layer-1-active: var(--neutral-500);
+    --bg-layer-1-selected: var(--neutral-500);
+    --bg-layer-3-hover: var(--neutral-400);
+    --bg-layer-3-active: var(--neutral-500);
+    --bg-layer-3-selected: var(--neutral-500);
+    --border-subtle: var(--neutral-500);
+    --border-subtle-1: color-mix(in srgb, var(--neutral-500), var(--neutral-600));
+  }
+
+  /* Dark only: cards sit on a sunken track, the same relation the light theme has. */
+  [data-theme="dark"] {
+    --bg-surface-2: #131a26;
+    --bg-layer-1: #131a26;
+    --bg-layer-1-hover: var(--neutral-200);
+    --bg-layer-1-active: var(--neutral-300);
+    --bg-layer-1-selected: var(--neutral-300);
+    --bg-layer-2: var(--neutral-100);
+    --bg-layer-2-hover: var(--neutral-200);
+    --bg-layer-2-active: var(--neutral-300);
+    --bg-layer-2-selected: var(--neutral-300);
+    --bg-layer-3: var(--neutral-200);
+    --bg-layer-3-hover: var(--neutral-300);
+    --bg-layer-3-active: var(--neutral-400);
+    --bg-layer-3-selected: var(--neutral-400);
+    --bg-layer-disabled: var(--neutral-300);
+    --txt-on-color-disabled: var(--ss-text-on-disabled);
+    --txt-icon-on-color-disabled: var(--ss-text-on-disabled);
+  }
+
+  /* A custom theme colours the selection from its own ramp. */
+  [data-theme="custom"] {
+    --txt-nav-selected: var(--brand-900);
+  }
+
+  html {
+    accent-color: var(--bg-accent-primary);
+  }
+
+  ::selection {
+    background-color: --alpha(var(--brand-default) / 24%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      scroll-behavior: auto !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@theme inline {
+  --background-color-sidebar: var(--bg-sidebar);
+  --background-color-nav-selected: var(--bg-nav-selected);
+  --text-color-nav-selected: var(--txt-nav-selected);
+}
+
+@theme {
+  /* ---------- Typography ---------- */
+  --font-heading: var(--ss-font-sans);
+  --font-body: var(--ss-font-sans);
+  --font-code: var(--ss-font-mono);
+  --font-weight-regular: 400;
+
+  /* Main titles 24-28, sections 18-20, subtitles 16, body 13-14, secondary 12. */
+  --text-h1-regular: var(--ss-title-lg);
+  --text-h1-medium: var(--ss-title-lg);
+  --text-h1-semibold: var(--ss-title-lg);
+  --text-h1-bold: var(--ss-title-lg);
+  --text-h2-regular: var(--ss-title-md);
+  --text-h2-medium: var(--ss-title-md);
+  --text-h2-semibold: var(--ss-title-md);
+  --text-h2-bold: var(--ss-title-md);
+  --text-caption-sm-regular: var(--ss-text-xs);
+  --text-caption-sm-medium: var(--ss-text-xs);
+  --text-caption-sm-semibold: var(--ss-text-xs);
+  --text-caption-sm-bold: var(--ss-text-xs);
+
+  /* ---------- Radius: 6 to 10px, 4px only for marks up to 20px ---------- */
+  --radius-xs: var(--ss-radius-micro);
+  --radius-sm: var(--ss-radius-sm);
+  --radius-md: var(--ss-radius-sm);
+  --radius-lg: var(--ss-radius-md);
+  --radius-xl: var(--ss-radius-lg);
+  --radius-2xl: var(--ss-radius-lg);
+  --radius-3xl: var(--ss-radius-lg);
+
+  /* ---------- Shadows ---------- */
+  --shadow-raised-100: 0px 1px 2px 0px var(--ss-shadow-color);
+  --shadow-raised-200: 0px 1px 3px 0px var(--ss-shadow-color), 0px 1px 2px -1px var(--ss-shadow-color);
+  --shadow-raised-300: 0px 2px 6px -1px var(--ss-shadow-color), 0px 1px 2px 0px var(--ss-shadow-color);
+  --shadow-overlay-100: 0px 8px 24px -6px var(--ss-shadow-color-strong), 0px 2px 6px -2px var(--ss-shadow-color);
+  --shadow-overlay-200: 0px 16px 40px -10px var(--ss-shadow-color-strong), 0px 4px 10px -4px var(--ss-shadow-color);
+  --shadow-direction-left: -8px 0px 24px -8px var(--ss-shadow-color-strong);
+  --shadow-direction-right: 8px 0px 24px -8px var(--ss-shadow-color-strong);
+
+  /* ---------- Motion ---------- */
+  --default-transition-duration: var(--ss-duration-base);
+  --default-transition-timing-function: var(--ss-ease);
+}
+
+/*
+ * Navigation rows built with propel's ListItem mark the current page with aria-current.
+ * Inside a .superseg-nav container the current row uses the brand selection.
+ */
+@layer utilities {
+  .superseg-nav :has(> [aria-current="page"][data-list-item-primary]) {
+    background-color: var(--bg-nav-selected);
+    color: var(--txt-nav-selected);
+  }
+
+  .superseg-nav [aria-current="page"][data-list-item-primary] :is(svg, span) {
+    color: inherit;
+  }
+
+  /* Tab underline follows the navigation colour. */
+  [role="tablist"] > .bg-inverse {
+    background-color: var(--bg-accent-primary);
+  }
+
+  /* Solid buttons ask for "inverse" text, which is dark in the dark theme. Ours need white on blue. */
+  .bg-accent-primary,
+  .bg-danger-primary,
+  .bg-success-primary {
+    --txt-inverse: var(--txt-on-color);
+    --txt-icon-inverse: var(--txt-icon-on-color);
+  }
+}

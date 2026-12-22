@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { TickOutline } from "@makeplane/propel/icons";
 import { observer } from "mobx-react";
 import { cn } from "@plane/utils";
 import { useChatNames } from "@/components/chat/util";
@@ -42,7 +43,7 @@ export const Poll = observer(function Poll({ poll, onVote, onClose }: Props) {
           >
             <span className="absolute inset-y-0 left-0 bg-accent-subtle" style={{ width: `${percent}%` }} />
             <span className="relative flex items-center gap-2">
-              <span className="w-3.5 text-accent-primary">{mine ? "✓" : ""}</span>
+              <span className="w-3.5 text-accent-primary">{mine && <TickOutline className="size-3.5" />}</span>
               <span className="min-w-0 flex-1 break-words text-primary">{o.text}</span>
               <span className="text-12 text-secondary">
                 {percent}% ({o.voter_ids.length})

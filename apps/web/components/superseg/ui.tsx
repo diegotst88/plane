@@ -5,12 +5,13 @@
  */
 
 import { useState } from "react";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
+import { ChevronRightOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import { cn } from "@plane/utils";
 
 export const inputCls =
-  "w-full rounded-md border border-subtle bg-surface-1 px-2 py-1 text-body-xs-regular text-primary outline-none focus:border-accent-strong disabled:opacity-60";
+  "w-full rounded-md border border-subtle bg-surface-1 px-2 py-1 text-body-xs-regular text-primary outline-none transition-colors focus:border-accent-strong disabled:opacity-60";
 
 type BtnProps = {
   children: ReactNode;
@@ -32,10 +33,11 @@ export function Btn({ children, onClick, variant = "soft", disabled, title, clas
       className={cn(
         "inline-flex items-center gap-1 rounded-md px-2 py-1 text-body-xs-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
         {
-          "bg-accent-primary text-white hover:opacity-90": variant === "primary",
+          "bg-accent-primary text-on-color hover:bg-accent-primary-hover active:bg-accent-primary-active":
+            variant === "primary",
           "text-secondary hover:bg-layer-transparent-hover": variant === "ghost",
           "text-danger-primary hover:bg-danger-subtle": variant === "danger",
-          "bg-layer-2 text-primary hover:bg-layer-2-hover": variant === "soft",
+          "border border-subtle bg-layer-2 text-primary hover:bg-layer-2-hover": variant === "soft",
         },
         className
       )}
@@ -47,13 +49,13 @@ export function Btn({ children, onClick, variant = "soft", disabled, title, clas
 
 type SectionProps = {
   title: string;
-  icon?: string;
+  icon?: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
   extra?: ReactNode;
   children: ReactNode;
   defaultOpen?: boolean;
 };
 
-export function Section({ title, icon, extra, children, defaultOpen = true }: SectionProps) {
+export function Section({ title, icon: SectionIcon, extra, children, defaultOpen = true }: SectionProps) {
   const [escolha, setOpen] = useState<boolean | null>(null);
   const open = escolha ?? defaultOpen;
   return (
@@ -62,10 +64,14 @@ export function Section({ title, icon, extra, children, defaultOpen = true }: Se
         <button
           type="button"
           className="flex min-w-0 flex-1 items-center gap-2 text-left text-body-sm-medium text-primary"
+          aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          <span className="w-3 text-tertiary">{open ? "▾" : "▸"}</span>
-          {icon && <span aria-hidden>{icon}</span>}
+          <ChevronRightOutline
+            className={cn("size-3.5 shrink-0 text-tertiary transition-transform", { "rotate-90": open })}
+            aria-hidden
+          />
+          {SectionIcon && <SectionIcon className="size-4 shrink-0 text-tertiary" aria-hidden />}
           <span className="truncate">{title}</span>
         </button>
         {extra && <div className="flex shrink-0 items-center gap-1">{extra}</div>}

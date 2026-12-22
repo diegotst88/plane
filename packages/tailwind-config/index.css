@@ -14,6 +14,8 @@
  * utilities emit. propel's CSS does not import tailwindcss itself.
  */
 @import "@makeplane/propel/styles";
+/* Super Seg values for those tokens. See DESIGN_SYSTEM.md. */
+@import "@superseg/design-system/plane.css";
 @source "../**/*.{ts,tsx}";
 
 * {

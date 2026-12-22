@@ -86,6 +86,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
     window.addEventListener("resize", handleToggleProfileSidebar);
     handleToggleProfileSidebar();
     return () => window.removeEventListener("resize", handleToggleProfileSidebar);
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- runs once and listens to resize
   }, []);
 
   return (
@@ -196,10 +197,10 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                             <div className="flex items-center gap-0.5">
                               {/* Only non-empty segments render, so an empty one never takes up a gap. */}
                               {[
-                                { key: "created", count: project.created_issues, color: "#203b80" },
-                                { key: "assigned", count: project.assigned_issues, color: "#3f76ff" },
-                                { key: "pending", count: project.pending_issues, color: "#f59e0b" },
-                                { key: "completed", count: project.completed_issues, color: "#16a34a" },
+                                { key: "created", count: project.created_issues, color: "var(--ss-data-neutral)" },
+                                { key: "assigned", count: project.assigned_issues, color: "var(--ss-data-primary)" },
+                                { key: "pending", count: project.pending_issues, color: "var(--ss-data-warning)" },
+                                { key: "completed", count: project.completed_issues, color: "var(--ss-data-success)" },
                               ]
                                 .filter((segment) => segment.count > 0)
                                 .map((segment) => (
@@ -214,7 +215,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                           <div className="mt-7 space-y-5 text-body-xs-regular text-secondary">
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <div className="h-2.5 w-2.5 rounded-xs bg-[#203b80]" />
+                                <div className="h-2.5 w-2.5 rounded-xs bg-(--ss-data-neutral)" />
                                 Criado
                               </div>
                               <div className="font-medium">
@@ -223,7 +224,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                             </div>
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <div className="h-2.5 w-2.5 rounded-xs bg-[#3f76ff]" />
+                                <div className="h-2.5 w-2.5 rounded-xs bg-(--ss-data-primary)" />
                                 Atribuído
                               </div>
                               <div className="font-medium">
@@ -232,7 +233,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                             </div>
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <div className="h-2.5 w-2.5 rounded-xs bg-[#f59e0b]" />
+                                <div className="h-2.5 w-2.5 rounded-xs bg-(--ss-data-warning)" />
                                 Vence
                               </div>
                               <div className="font-medium">
@@ -241,7 +242,7 @@ export const ProfileSidebar = observer(function ProfileSidebar(props: TProfileSi
                             </div>
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <div className="h-2.5 w-2.5 rounded-xs bg-[#16a34a]" />
+                                <div className="h-2.5 w-2.5 rounded-xs bg-(--ss-data-success)" />
                                 Concluído
                               </div>
                               <div className="font-medium">

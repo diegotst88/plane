@@ -209,7 +209,7 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
           rowRef(node);
         }}
         className={cn(
-          "group/list-block relative flex min-h-11 flex-col gap-3 bg-layer-transparent py-3 text-body-xs-regular transition-colors hover:bg-layer-transparent-hover",
+          "group/list-block relative flex min-h-(--ss-row-height) flex-col gap-3 bg-layer-transparent py-(--ss-row-padding) text-body-xs-regular transition-colors hover:bg-layer-transparent-hover",
           {
             "border-accent-strong": getIsIssuePeeked(issue.id) && peekIssue?.nestingLevel === nestingLevel,
             "border-strong-1": isIssueActive,

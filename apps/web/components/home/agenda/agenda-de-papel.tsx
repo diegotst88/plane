@@ -123,7 +123,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
       const d = diaDaTarefa(t);
       return d && d < hoje;
     })
-    .sort((a, b) => (diaDaTarefa(a) ?? "").localeCompare(diaDaTarefa(b) ?? ""));
+    .toSorted((a, b) => (diaDaTarefa(a) ?? "").localeCompare(diaDaTarefa(b) ?? ""));
   const maisAntiga = atrasadas.length ? diasEntre(diaDaTarefa(atrasadas[0]) as string, hoje) : 0;
   const semData = pendentes.filter((t) => !diaDaTarefa(t));
   const rotinas: TRotinaDoDia[] = useMemo(
@@ -216,7 +216,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
   };
 
   const estadoDoGrupo = (projectId: string | null | undefined, grupos: string[]) => {
-    const estados = [...(getProjectStates(projectId) ?? [])].sort((a, b) => a.sequence - b.sequence);
+    const estados = (getProjectStates(projectId) ?? []).toSorted((a, b) => a.sequence - b.sequence);
     for (const g of grupos) {
       const e = estados.find((s) => s.group === g);
       if (e) return e;
@@ -276,7 +276,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
 
       {/* janela de cobrança das atrasadas */}
       {cobranca && atrasadas.length > 0 && (
-        <div className="fixed inset-0 z-30 grid place-items-center bg-black/40 p-4">
+        <div className="fixed inset-0 z-30 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/40 p-4">
           <div
             className="agenda-folha shadow-xl w-full max-w-[560px] rounded-md p-6"
             style={{ background: "#fffdf5", color: "#263238", borderTop: "10px solid #c62828" }}
@@ -295,7 +295,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
                 return (
                   <div
                     key={t.id}
-                    className="flex items-center gap-2 rounded-xs p-2"
+                    className="flex flex-wrap items-center gap-2 rounded-xs p-2"
                     style={{ background: cat.papel, color: cat.texto }}
                   >
                     <button
@@ -307,7 +307,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
                         setCobranca(false);
                         abrir(t);
                       }}
-                      className="min-w-0 flex-1 cursor-pointer text-left hover:underline"
+                      className="min-w-0 flex-1 basis-48 cursor-pointer text-left hover:underline"
                     >
                       <div className="agenda-mao truncate">{t.name}</div>
                       <div className="text-[11px] font-bold" style={{ color: "#b71c1c" }}>
@@ -465,6 +465,7 @@ export const AgendaDePapel = observer(function AgendaDePapel({ user, workspaceSl
           <div className="absolute top-3 right-6 left-16 flex justify-between">
             {Array.from({ length: 12 }).map((_, i) => (
               <span
+                // oxlint-disable-next-line react/no-array-index-key -- fixed decoration, never reordered
                 key={i}
                 className="h-4 w-4 rounded-full"
                 style={{ background: "#cfd8dc", boxShadow: "inset 0 2px 3px rgba(0,0,0,.35)" }}

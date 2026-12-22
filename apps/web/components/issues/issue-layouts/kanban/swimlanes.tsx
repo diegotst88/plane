@@ -166,7 +166,7 @@ interface ISubGroupSwimlane extends ISubGroupSwimlaneHeader {
   updateIssue: ((projectId: string | null, issueId: string, data: Partial<TIssue>) => Promise<void>) | undefined;
 }
 
-// Closes the column panels with rounded caps when the last sub-group is collapsed and renders no cards.
+// Closes the column panels with rounded-sm caps when the last sub-group is collapsed and renders no cards.
 const SubGroupSwimlaneColumnFooter = observer(function SubGroupSwimlaneColumnFooter({
   collapsedGroups,
   getGroupIssueCount,

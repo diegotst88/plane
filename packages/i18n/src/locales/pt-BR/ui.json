@@ -1,9 +1,9 @@
 {
   "ui": {
     "auth": {
-      "work_in_all_dimensions": "Trabalhe em todas as dimensões.",
-      "welcome_back": "Boas-vindas de volta ao Plane.",
-      "create_your_account": "Crie sua conta no Plane.",
+      "work_in_all_dimensions": "Gestão de projetos",
+      "welcome_back": "Entre para continuar seu trabalho.",
+      "create_your_account": "Crie sua conta para começar.",
       "join_teams": "Junte-se a mais de 10.000 equipes que usam o Plane",
       "by_creating_account": "Ao criar uma conta",
       "by_signing_in": "Ao entrar",

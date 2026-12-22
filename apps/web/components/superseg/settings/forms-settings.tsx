@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { CloseOutline } from "@makeplane/propel/icons";
 import { useState } from "react";
 import useSWR from "swr";
 import { cn } from "@plane/utils";
@@ -116,7 +117,7 @@ function UmFormulario({ ctx, form, reload }: { ctx: Ctx; form: TForm; reload: ()
                 </label>
                 {c.key !== "name" && (
                   <Btn variant="danger" onClick={() => setCfg({ ...cfg, fields: campos.filter((_, j) => j !== i) })}>
-                    ✕
+                    <CloseOutline className="size-3.5" aria-label="Remover" />
                   </Btn>
                 )}
               </div>

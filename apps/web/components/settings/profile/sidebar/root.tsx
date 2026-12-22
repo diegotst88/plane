@@ -24,7 +24,7 @@ export function ProfileSettingsSidebarRoot(props: Props) {
   return (
     <div
       className={cn(
-        "flex min-h-0 shrink-0 flex-col overflow-hidden border-r border-r-subtle bg-surface-1 px-3 py-4",
+        "superseg-nav flex min-h-0 shrink-0 flex-col overflow-hidden border-r border-subtle bg-sidebar px-3 py-4",
         className
       )}
     >

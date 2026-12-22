@@ -16,6 +16,7 @@ export { DolbyLogo } from "./brand/dolby-logo";
 export { PlaneLockup } from "./brand/plane-lockup";
 export { PlaneLogo } from "./brand/plane-logo";
 export { SonyLogo } from "./brand/sony-logo";
+export { SuperSegLockup, SuperSegSymbol } from "./brand/super-seg-logo";
 export { ZerodhaLogo } from "./brand/zerodha-logo";
 export { CalendarAfterIcon } from "./calendar-after-icon";
 export { CalendarBeforeIcon } from "./calendar-before-icon";
