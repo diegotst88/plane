@@ -15,4 +15,20 @@ services:
   web: { logging: *log }
   worker: { logging: *log }
   beat-worker: { logging: *log }
-  proxy: { logging: *log }
+  proxy:
+    logging: *log
+    # O docker-compose.yml da raiz não repassa estas variáveis, e sem SITE_ADDRESS o proxy não inicia.
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?defina SITE_ADDRESS no .env}
+      CERT_EMAIL: ${CERT_EMAIL:-}
+      CERT_ACME_CA: ${CERT_ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+      CERT_ACME_DNS: ${CERT_ACME_DNS:-}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-private_ranges}
+    # guarda o certificado HTTPS entre atualizações
+    volumes:
+      - proxy_config:/config
+      - proxy_data:/data
+
+volumes:
+  proxy_config:
+  proxy_data:

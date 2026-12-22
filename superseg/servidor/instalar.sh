@@ -7,7 +7,15 @@ EMAIL="${2:?informe um e-mail para o certificado HTTPS}"
 PASTA=/opt/plane
 REPO=https://github.com/diegotst88/plane.git
 
-segredo() { tr -dc "${2:-a-z0-9}" < /dev/urandom | head -c"$1"; }
+# o "|| true" evita que o pipefail derrube o script quando o head fecha o cano antes do tr
+segredo() { { LC_ALL=C tr -dc "${2:-a-z0-9}" < /dev/urandom 2>/dev/null || true; } | head -c"$1"; }
+
+[ "$(id -u)" = 0 ] || { echo "Rode como root (sudo bash instalar.sh ...)."; exit 1; }
+if [ ! -d "$PASTA/.git" ] && ss -Hltn '( sport = :80 or sport = :443 )' | grep -q .; then
+  echo "As portas 80/443 já estão em uso. Este instalador é para um servidor só do Plane:"
+  echo "ele ocupa essas portas e fecha as outras no firewall. Veja superseg/servidor/LEIA-ME.md."
+  exit 1
+fi
 
 echo "== 1/6 Sistema, firewall e memória extra"
 export DEBIAN_FRONTEND=noninteractive
@@ -53,7 +61,7 @@ AWS_S3_BUCKET_NAME=uploads
 FILE_SIZE_LIMIT=52428800
 USE_MINIO=1
 CERT_ACME_CA=https://acme-v02.api.letsencrypt.org/directory
-TRUSTED_PROXIES=0.0.0.0/0
+TRUSTED_PROXIES=private_ranges
 SITE_ADDRESS=$DOMINIO
 CERT_EMAIL=email $EMAIL
 CERT_ACME_DNS=
