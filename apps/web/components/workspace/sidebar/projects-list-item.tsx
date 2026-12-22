@@ -68,6 +68,8 @@ type Props = {
   disableDrop?: boolean;
   isLastChild: boolean;
   renderInExtendedSidebar?: boolean;
+  /** Super Seg: clicar no nome abre o quadro na hora, também no modo sanfona (a seta mostra o submenu). */
+  abrirDireto?: boolean;
 };
 
 export const SidebarProjectsListItem = observer(function SidebarProjectsListItem(props: Props) {
@@ -80,6 +82,7 @@ export const SidebarProjectsListItem = observer(function SidebarProjectsListItem
     handleOnProjectDrop,
     projectListType,
     renderInExtendedSidebar = false,
+    abrirDireto = false,
   } = props;
   // store hooks
   const { t } = useTranslation();
@@ -125,7 +128,8 @@ export const SidebarProjectsListItem = observer(function SidebarProjectsListItem
   const { tabPreferences } = useTabPreferences(workspaceSlug.toString(), projectId);
   const defaultTabKey = tabPreferences.defaultTab;
   // Validate that the default tab is available
-  const validatedDefaultTabKey = availableTabKeys.includes(defaultTabKey) ? defaultTabKey : DEFAULT_TAB_KEY;
+  const validatedDefaultTabKey =
+    !abrirDireto && availableTabKeys.includes(defaultTabKey) ? defaultTabKey : DEFAULT_TAB_KEY;
   const defaultTabUrl = project ? getTabUrl(workspaceSlug.toString(), project.id, validatedDefaultTabKey) : "";
 
   // toggle project list open
@@ -256,7 +260,7 @@ export const SidebarProjectsListItem = observer(function SidebarProjectsListItem
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
     if (URLProjectId === project?.id) {
-      setIsProjectListOpen(true);
+      if (!abrirDireto) setIsProjectListOpen(true);
       // Scroll to active project
       if (projectRef.current) {
         timeoutId = setTimeout(() => {
@@ -276,14 +280,14 @@ export const SidebarProjectsListItem = observer(function SidebarProjectsListItem
         clearTimeout(timeoutId);
       }
     };
-  }, [URLProjectId, project?.id, setIsProjectListOpen]);
+  }, [URLProjectId, project?.id, setIsProjectListOpen, abrirDireto]);
 
   if (!project) return null;
 
   const isAccordionMode = projectPreferences.navigationMode === "ACCORDION";
 
   const handleItemClick = () => {
-    if (projectPreferences.navigationMode === "ACCORDION") {
+    if (isAccordionMode && !abrirDireto) {
       setIsProjectListOpen(!isProjectListOpen);
     } else {
       router.push(defaultTabUrl);
@@ -291,12 +295,12 @@ export const SidebarProjectsListItem = observer(function SidebarProjectsListItem
       if (window.innerWidth < 768) toggleSidebar(true);
     }
     // close the extended sidebar if it is open
-    if (isExtendedProjectSidebarOpened && !isAccordionMode) {
+    if (isExtendedProjectSidebarOpened && (!isAccordionMode || abrirDireto)) {
       toggleExtendedProjectSidebar(false);
     }
   };
 
-  const shouldHighlightProject = URLProjectId === project?.id && projectPreferences.navigationMode !== "ACCORDION";
+  const shouldHighlightProject = URLProjectId === project?.id && (!isAccordionMode || abrirDireto);
 
   return (
     <>
@@ -365,7 +369,7 @@ export const SidebarProjectsListItem = observer(function SidebarProjectsListItem
                   </ControlLink>
                 )}
                 aria-current={shouldHighlightProject ? "page" : undefined}
-                aria-expanded={isAccordionMode ? isProjectListOpen : undefined}
+                aria-expanded={isAccordionMode && !abrirDireto ? isProjectListOpen : undefined}
               >
                 <Logo logo={project.logo_props} size={16} />
                 <ListItemLabel>{project.name}</ListItemLabel>

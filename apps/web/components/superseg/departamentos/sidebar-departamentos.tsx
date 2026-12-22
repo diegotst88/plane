@@ -133,6 +133,7 @@ export const SupersegSidebarDepartamentos = observer(function SupersegSidebarDep
                   projectId={projectId}
                   handleCopyText={() => handleCopyText(projectId)}
                   projectListType="JOINED"
+                  abrirDireto
                   disableDrag
                   disableDrop
                   isLastChild={index === g.ids.length - 1}
